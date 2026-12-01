@@ -673,7 +673,7 @@ to retire something and `delete` is for mistakes.
 
 | Op | Behavior |
 | --- | --- |
-| `append` | ensure body ends in a newline, then add `content` and a newline |
+| `append` | add `content` and a newline at the end of the note's **document** (below): directly after its last line, before any Observations or Relations sections that follow it (one blank line separates `content` from them). When no such section follows, ensure the body ends in a newline, then add `content` and a newline. `content` is not separated from the line before it, so it continues a paragraph or list; start it with a blank line to begin a new paragraph |
 | `prepend` | `content`, newline, then the existing body |
 | `find_replace` | replace **all** occurrences of `find` (required, non-empty) with `content`; if `count` > 0 and the number of occurrences differs, error `expected N occurrences of "…", found M`; if none found, error saying the text was not found and that only the body (not frontmatter) is searched, pointing to `note write` for frontmatter fields |
 | `replace_section` | keep the heading line, replace the section's contents with a blank line, `content`, a blank line |

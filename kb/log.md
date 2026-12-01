@@ -1,5 +1,9 @@
 # Update Log
 
+## 2026-12-01
+
+* **Create**: [2026-12-01](/daily/2026-12-01.md)
+
 ## 2026-11-06
 
 * **Create**: [Reserve task notes for ongoing efforts](/tasks/reserve-task-notes-for-ongoing-efforts.md)

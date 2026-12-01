@@ -181,7 +181,9 @@ rit note edit decisions/auth-uses-jwt --source-id 2 --source-resource /reference
 Body ops: `append`, `prepend`, `find_replace` (`--find`, optional `--count`),
 `replace_section`, `insert_before_section`, `insert_after_section` (`--section`),
 and `replace_body`, which replaces the document but keeps the frontmatter and
-the Observations and Relations sections. `rit note view --body` prints the
+the Observations and Relations sections. `append` adds to the end of the
+document, above those sections, continuing its last paragraph or list; start
+the content with a blank line for a new paragraph. `rit note view --body` prints the
 document; `--dry-run` previews an edit; `--expect-hash` (the `hash` from
 `note read`) refuses the edit if the note changed since you read it.
 

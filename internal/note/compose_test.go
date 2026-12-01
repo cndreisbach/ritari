@@ -151,6 +151,26 @@ func TestEditBody(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "no newline\ntail\n", got)
 
+	// Appended text goes at the end of the document, before structured sections.
+	structured := "intro\n\n# Relations\n- part_of [[Plan]]\n\n# Observations\n- [fact] x\n"
+	got, err = EditBody(structured, "append", "tail", "", "", 0)
+	require.NoError(t, err)
+	assert.Equal(t, "intro\ntail\n\n# Relations\n- part_of [[Plan]]\n\n# Observations\n- [fact] x\n", got)
+	got, err = EditBody(structured, "append", "\nSecond paragraph", "", "", 0)
+	require.NoError(t, err)
+	assert.Equal(t, "intro\n\nSecond paragraph\n\n# Relations\n- part_of [[Plan]]\n\n# Observations\n- [fact] x\n", got)
+
+	// Document text after a structured section stays last.
+	trailing := "intro\n\n## Observations\n- [fact] x\n\n## Notes\nn\n"
+	got, err = EditBody(trailing, "append", "tail", "", "", 0)
+	require.NoError(t, err)
+	assert.Equal(t, trailing+"tail\n", got)
+
+	// With no document, the text comes first.
+	got, err = EditBody("# Observations\n- [fact] x\n", "append", "tail", "", "", 0)
+	require.NoError(t, err)
+	assert.Equal(t, "tail\n\n# Observations\n- [fact] x\n", got)
+
 	got, err = EditBody(body, "prepend", "head", "", "", 0)
 	require.NoError(t, err)
 	assert.Equal(t, "head\n"+body, got)
