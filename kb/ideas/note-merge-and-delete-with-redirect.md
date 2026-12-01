@@ -11,9 +11,9 @@ sources:
     title: W4G1/okf
   - id: "3"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T18:09:22Z}
+generated: {by: claude-code, at: 2026-12-01T18:22:57Z}
 priority: high
-state: accepted
+state: done
 ---
 
 # Observations
@@ -23,6 +23,7 @@ state: accepted
 - [open-thread] How should narrative prose combine: append it, or refuse when both notes have prose and leave that to the agent? [^1] [^2]
 - [context] First of the CLI changes behind the Ritari dream skill; merging keeps each observation's own source, which is hard to do by hand [^3]
 - [outcome] Clinton resolved the prose open thread: append the merged note's prose under a heading [^3]
+- [outcome] Shipped in PR 28 (v5.1.0) [^3]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)

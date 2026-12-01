@@ -1,0 +1,36 @@
+# Scenario 31: survey lists consolidation candidates and changes nothing.
+exec rit project init work $WORK/kb --default
+exec rit note write --title 'Skill routing notes' --type decision --tags skills --obs 'context: Descriptions decide routing'
+exec rit note write --title 'Skill routing' --type decision --tags skills --obs 'decision: Three skills' --rel 'relates_to: Skill routing notes'
+exec rit note write --title 'Ship v2' --type task --meta state=done --obs 'state: done'
+exec rit note write --title 'Old question' --type note --obs 'open-thread: Who owns the release?'
+
+exec rit survey
+stdout '^count: 2$'
+stdout '^kind: similar$'
+stdout '^similarity: 75$'
+stdout '^ids: \[decisions/skill-routing, decisions/skill-routing-notes\]$'
+stdout '^shared: \["title words: routing, skill", "tags: skills", link to each other\]$'
+stdout '^kind: finished$'
+stdout '^id: tasks/ship-v2$'
+stdout '^state: done$'
+! stdout 'kind: stale'
+
+# Thirty-one days later the open thread is stale.
+env RITARI_TEST_NOW=2026-08-29T12:00:00Z
+exec rit survey --kind stale -o text
+stdout '^Stale open threads$'
+stdout 'Old question  notes/old-question  \(1 open thread\(s\), unchanged since 2026-07-29\)'
+
+exec rit survey --kind overgrown --max-observations 1
+stdout '^count: 4$'
+exec rit survey --kind similar --min-similarity 80
+stdout '^count: 0$'
+! exec rit survey --kind bogus
+stderr 'unknown kind "bogus" \(known: similar, overgrown, finished, stale\)'
+
+exec rit note archive tasks/ship-v2
+exec rit survey --kind finished -o text
+stdout '^No candidates.$'
+
+okflint kb

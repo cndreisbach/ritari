@@ -35,6 +35,7 @@ type CLI struct {
 	Ls      LsCmd      `cmd:"" help:"List concept IDs."`
 	Index   IndexCmd   `cmd:"" help:"Regenerate or check index.md files."`
 	Lint    LintCmd    `cmd:"" help:"Report conformance errors and hygiene warnings."`
+	Survey  SurveyCmd  `cmd:"" help:"List candidates for consolidation: similar, overgrown, finished, and stale notes."`
 	Types   TypesCmd   `cmd:"" help:"List the type vocabulary."`
 	Project ProjectCmd `cmd:"" help:"Manage the project registry."`
 	Config  ConfigCmd  `cmd:"" help:"Get or set configuration."`

@@ -66,6 +66,7 @@ Workflow:
 | `internal/vocab` | Type vocabulary (`ritari.yaml`), slug/plural/humanize |
 | `internal/bundle` | Loading, resolving, link graph, writes, lock, atomic writes, `log.md`, `index.md`, daily notes, move/delete/archive |
 | `internal/search` | Search scoring and filters |
+| `internal/survey` | Consolidation candidates for `rit survey` |
 | `internal/lint` | Lint rules |
 | `internal/registry` | Per-user project registry (`~/.config/ritari/config.yaml`) |
 | `internal/actor` | Actor detection for `generated.by` / `verified[].by` |
