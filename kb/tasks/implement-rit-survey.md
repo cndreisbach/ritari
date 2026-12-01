@@ -5,9 +5,9 @@ description: Add the read-only rit survey command that lists consolidation candi
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T18:27:47Z}
+generated: {by: claude-code, at: 2026-12-01T18:29:08Z}
 priority: medium
-state: open
+state: done
 ---
 
 # Observations
@@ -16,6 +16,8 @@ state: open
 - [next-step] Clinton reviews; open a PR when asked. Then the ritari-dream skill [^1]
 - [outcome] Opened PR 29 https://github.com/cndreisbach/ritari/pull/29 [^1]
 - [next-step] Review and merge PR 29 (releases v5.2.0), then mark this task and the rit survey idea done and start the ritari-dream skill [^1]
+- [state] done [^1]
+- [outcome] PR 29 merged into main (v5.2.0) [^1]
 
 # Relations
 - implements [rit survey](/ideas/rit-survey.md)

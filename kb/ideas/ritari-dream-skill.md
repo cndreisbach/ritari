@@ -21,7 +21,7 @@ sources:
   - id: "6"
     resource: https://docs.openclaw.ai/concepts/dreaming
     title: OpenClaw, Dreaming
-generated: {by: claude-code, at: 2026-12-01T17:14:32Z}
+generated: {by: claude-code, at: 2026-12-01T18:29:08Z}
 priority: high
 state: accepted
 ---
@@ -97,6 +97,8 @@ do this).
 - [context] Prior art splits into generative dreaming (affect-weighted narratives that save nothing) and consolidation dreaming (orient, gather, consolidate, prune) [^3] [^4] [^5] [^6]
 - [idea] Borrowed — recurrence across notes as the gate, a cheap survey before deep reads, decisions banked, deletion only on a second pass, a run budget, a record the next dream reads [^3] [^4] [^5] [^6]
 - [idea] Borrowed from generative dreaming — association: link notes that share themes but aren't linked [^3] [^4] [^5] [^6]
+- [outcome] All three CLI prerequisites shipped: archive subdirectories (v5.0.0), note merge and delete --redirect-to (v5.1.0), rit survey (v5.2.0) [^2]
+- [next-step] Write the ritari-dream skill; first settle the open thread on renaming ritari-reflect versus a fourth skill [^2]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
