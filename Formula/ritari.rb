@@ -1,8 +1,8 @@
 class Ritari < Formula
   desc "Long-term memory for AI agents, kept as OKF markdown files"
   homepage "https://github.com/cndreisbach/ritari"
-  url "https://github.com/cndreisbach/ritari/archive/refs/tags/v4.5.0.tar.gz"
-  sha256 "c6539abad49305f5901c5c3de44b378f9a4e007dfa0b3ce0038c0b1f2e9df0f9"
+  url "https://github.com/cndreisbach/ritari/archive/refs/tags/v5.0.0.tar.gz"
+  sha256 "e1a0dbff5d57bec73e65190831a656203ad5c6adcec25551ac14e5e6d3e1e747"
   license "MIT"
 
   depends_on "go" => :build
