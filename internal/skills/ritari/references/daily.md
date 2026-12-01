@@ -38,6 +38,24 @@ rit daily --note "Debugged the token refresh race; root cause was a stale cache.
 - `--description` sets a one-line summary of the day.
 - `--obs`, `--rel`, `--source` work as in `note write`.
 
+### Revising the narrative
+
+At wrap-up, if the day's paragraphs repeat themselves, rewrite the narrative as
+a whole instead of adding another paragraph:
+
+```
+rit note read daily/2026-07-29                    # note the hash
+rit note edit daily/2026-07-29 --op replace_narrative --content - --dry-run < narrative.md
+rit note edit daily/2026-07-29 --op replace_narrative --content - --expect-hash <hash> < narrative.md
+```
+
+- It replaces only the prose above the first heading. Observations, relations,
+  sources, `# Touched`, and your own sections are kept, so pass only prose (no
+  headings).
+- Keep citations (`[^1]`) to the day's sources; don't write their definitions.
+- Don't drop open threads or facts from the record this way: those are
+  observations, and this leaves them alone.
+
 ## Structure
 
 - Prose above the first heading **is** the narrative; new `--note` paragraphs

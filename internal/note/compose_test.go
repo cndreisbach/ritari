@@ -279,3 +279,27 @@ func summaries(obs []Observation) []string {
 	}
 	return out
 }
+
+func TestReplaceNarrative(t *testing.T) {
+	src := "---\ntype: daily\ntitle: \"2026-07-29\"\nsources:\n  - id: \"1\"\n    resource: https://a\n---\n\nFirst. Then first again.\n\nSecond [^1].\n\n# Observations\n- [fact] x [^1]\n\n# Relations\n- part_of [Plan](/notes/plan.md)\n\n# Touched\n- [Plan](/notes/plan.md) — created\n\n[^1]: [https://a](https://a)\n"
+	n, err := Parse([]byte(src))
+	require.NoError(t, err)
+	require.NoError(t, n.ReplaceNarrative("\nFirst, then second [^1].\n\n[^1]: [https://a](https://a)\n\n"))
+	assert.Equal(t, "First, then second [^1].\n\n# Observations\n- [fact] x [^1]\n\n# Relations\n- part_of [Plan](/notes/plan.md)\n\n# Touched\n- [Plan](/notes/plan.md) — created\n", n.EditableBody())
+
+	// A note with no sections is all narrative.
+	n, err = Parse([]byte("---\ntype: daily\ntitle: \"2026-07-29\"\n---\n\nOld.\n"))
+	require.NoError(t, err)
+	require.NoError(t, n.ReplaceNarrative("New."))
+	assert.Equal(t, "New.\n", n.EditableBody())
+}
+
+func TestReplaceNarrativeRefuses(t *testing.T) {
+	src := "---\ntype: daily\ntitle: \"2026-07-29\"\nsources:\n  - id: \"1\"\n    resource: https://a\n---\n\nOld [^1].\n\n# Observations\n- [fact] x\n"
+	n, err := Parse([]byte(src))
+	require.NoError(t, err)
+	assert.EqualError(t, n.ReplaceNarrative(" \n"), "replace_narrative requires --content (the new narrative)")
+	assert.ErrorContains(t, n.ReplaceNarrative("New.\n\n## Later\nmore"), `replace_narrative content has a heading ("Later")`)
+	assert.ErrorContains(t, n.ReplaceNarrative("New [^1].\n\n[^1]: something else"), "replace_narrative content defines footnote [^1], but [^1] is this note's source 1; renumber the narrative's own footnotes")
+	assert.Equal(t, "Old [^1].\n\n# Observations\n- [fact] x\n", n.EditableBody())
+}

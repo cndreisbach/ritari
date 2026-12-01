@@ -144,22 +144,9 @@ func (n *Note) ReplaceDocument(content string) error {
 			return fmt.Errorf("replace_body content has a %q section, but the note keeps its own; add observations with rit note write --obs and relations with --rel", h.Text)
 		}
 	}
-	derived := map[string]string{}
-	for _, d := range derivedDefs(n.FM.Sources) {
-		label := footnoteDefRe.FindStringSubmatch(d)[1]
-		derived[label] = d
-	}
-	var doc []string
-	for _, l := range lines(content) {
-		if m := footnoteDefRe.FindStringSubmatch(l); m != nil {
-			if want, ok := derived[m[1]]; ok {
-				if strings.TrimSpace(l) != want {
-					return fmt.Errorf("replace_body content defines footnote [^%s], but [^%s] is this note's source %s; renumber the document's own footnotes, or cite the source with [^%s] and leave its definition out", m[1], m[1], m[1], m[1])
-				}
-				continue
-			}
-		}
-		doc = append(doc, l)
+	doc, err := n.withoutDerivedDefs("replace_body", "document's", content)
+	if err != nil {
+		return err
 	}
 	out := trimBlankEdges(doc)
 	ls := lines(n.EditableBody())
@@ -185,4 +172,54 @@ func trimBlankEdges(ls []string) []string {
 		ls = ls[1:]
 	}
 	return trimBlank(ls)
+}
+
+// withoutDerivedDefs returns content's lines without the footnote definitions
+// derived from the note's sources, refusing a definition that reuses a
+// source's label for anything else (§5.7).
+func (n *Note) withoutDerivedDefs(op, owner, content string) ([]string, error) {
+	derived := map[string]string{}
+	for _, d := range derivedDefs(n.FM.Sources) {
+		label := footnoteDefRe.FindStringSubmatch(d)[1]
+		derived[label] = d
+	}
+	var doc []string
+	for _, l := range lines(content) {
+		if m := footnoteDefRe.FindStringSubmatch(l); m != nil {
+			if want, ok := derived[m[1]]; ok {
+				if strings.TrimSpace(l) != want {
+					return nil, fmt.Errorf("%s content defines footnote [^%s], but [^%s] is this note's source %s; renumber the %s own footnotes, or cite the source with [^%s] and leave its definition out", op, m[1], m[1], m[1], owner, m[1])
+				}
+				continue
+			}
+		}
+		doc = append(doc, l)
+	}
+	return doc, nil
+}
+
+// ReplaceNarrative is the `replace_narrative` edit for daily notes (§5.7):
+// content becomes the narrative, the prose before the first heading, and
+// every section from the first heading on is kept verbatim.
+func (n *Note) ReplaceNarrative(content string) error {
+	if strings.TrimSpace(content) == "" {
+		return fmt.Errorf("replace_narrative requires --content (the new narrative)")
+	}
+	if hs := Headings(content); len(hs) > 0 {
+		return fmt.Errorf("replace_narrative content has a heading (%q), but the narrative is the prose before the first heading and the note keeps its sections; pass only the prose", hs[0].Text)
+	}
+	doc, err := n.withoutDerivedDefs("replace_narrative", "narrative's", content)
+	if err != nil {
+		return err
+	}
+	out := trimBlankEdges(doc)
+	ls := lines(n.EditableBody())
+	for i, l := range ls {
+		if _, ok := parseHeading(l); ok {
+			out = append(append(out, ""), trimBlank(ls[i:])...)
+			break
+		}
+	}
+	n.Body = join(out)
+	return nil
 }

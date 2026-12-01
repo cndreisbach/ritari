@@ -131,7 +131,7 @@ func Edit(root string, env Env, ref string, o EditOpts) (Result, error) {
 		var warning string
 		if o.Op == "replace_body" {
 			if c.IsDaily() {
-				return nil, fmt.Errorf("replace_body does not apply to daily notes; add to the narrative with rit daily --note")
+				return nil, fmt.Errorf("replace_body does not apply to daily notes; revise the narrative with --op replace_narrative, or add to it with rit daily --note")
 			}
 			before, rels := n.EditableBody(), note.Relations(n.Body, c.ID)
 			if err := n.ReplaceDocument(o.Content); err != nil {
@@ -140,7 +140,19 @@ func Edit(root string, env Env, ref string, o EditOpts) (Result, error) {
 			if n.EditableBody() != before {
 				n.Restamp(env.Actor, env.Stamp())
 			}
-			warning = lostRelations(rels, note.Relations(n.Body, c.ID))
+			warning = lostRelations(o.Op, rels, note.Relations(n.Body, c.ID))
+		} else if o.Op == "replace_narrative" {
+			if !c.IsDaily() {
+				return nil, fmt.Errorf("replace_narrative applies only to daily notes; revise another note's document with --op replace_body")
+			}
+			before, rels := n.EditableBody(), note.Relations(n.Body, c.ID)
+			if err := n.ReplaceNarrative(o.Content); err != nil {
+				return nil, err
+			}
+			if n.EditableBody() != before {
+				n.Restamp(env.Actor, env.Stamp())
+			}
+			warning = lostRelations(o.Op, rels, note.Relations(n.Body, c.ID))
 		} else if o.Op != "" {
 			before := n.EditableBody()
 			body, err := note.EditBody(before, o.Op, o.Content, o.Section, o.Find, o.Count)
@@ -194,7 +206,7 @@ func Edit(root string, env Env, ref string, o EditOpts) (Result, error) {
 
 // lostRelations describes the relations in before that are missing from
 // after, or returns "" if none are.
-func lostRelations(before, after []note.Relation) string {
+func lostRelations(op string, before, after []note.Relation) string {
 	var lost []string
 	for _, r := range before {
 		if !slices.ContainsFunc(after, func(a note.Relation) bool { return a.Type == r.Type && a.Href == r.Href }) {
@@ -208,8 +220,8 @@ func lostRelations(before, after []note.Relation) string {
 	if len(lost) == 0 {
 		return ""
 	}
-	return fmt.Sprintf("replace_body removed %d relation(s) written outside the Relations section: %s; add back any you need with rit note write --rel",
-		len(lost), strings.Join(lost, ", "))
+	return fmt.Sprintf("%s removed %d relation(s) written outside the Relations section: %s; add back any you need with rit note write --rel",
+		op, len(lost), strings.Join(lost, ", "))
 }
 
 // VerifyResult reports a verification.

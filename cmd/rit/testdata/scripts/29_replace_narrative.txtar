@@ -1,0 +1,66 @@
+# Scenario 29: replace a daily note's narrative, keeping its sections.
+exec rit project init work $WORK/kb --default
+exec rit note write --title Plan --content 'The plan.'
+exec rit daily --note 'Started the plan.' --note 'Started the plan again.' --obs 'open-thread: finish the plan' --rel 'relates_to: Plan' --source 'PR 1 https://example.com/pr/1'
+cp kb/daily/2026-07-29.md before.md
+
+# Refusals leave the note alone.
+! exec rit note edit daily/2026-07-29 --op replace_narrative
+stderr 'replace_narrative requires --content \(the new narrative\)'
+! exec rit note edit daily/2026-07-29 --op replace_narrative '--content=## Later'
+stderr 'replace_narrative content has a heading \("Later"\)'
+! exec rit note edit notes/plan --op replace_narrative --content 'x'
+stderr 'replace_narrative applies only to daily notes; revise another note''s document with --op replace_body'
+! exec rit note edit daily/2026-07-29 --op replace_body --content 'x'
+stderr 'replace_body does not apply to daily notes; revise the narrative with --op replace_narrative'
+! exec rit note edit daily/2026-07-29 --op replace_narrative --content 'x' --expect-hash 0000
+stderr 'note "daily/2026-07-29" changed since it was read'
+cmp kb/daily/2026-07-29.md before.md
+
+# A dry run previews the revision and writes nothing.
+stdin narrative.md
+exec rit note edit daily/2026-07-29 --op replace_narrative --content - --dry-run
+stdout '^status: dry-run$'
+stdout 'Started and finished the plan'
+cmp kb/daily/2026-07-29.md before.md
+
+# The narrative is replaced; observations, relations, sources, and Touched stay.
+stdin narrative.md
+exec rit note edit daily/2026-07-29 --op replace_narrative --content -
+stdout '^status: updated$'
+stdout '^op: replace_narrative$'
+! stdout warning
+cmp kb/daily/2026-07-29.md want/day.md
+
+# Adding to the narrative afterwards still works.
+exec rit daily --note 'One more thing.'
+grep '^One more thing.$' kb/daily/2026-07-29.md
+grep -count=1 '^# Observations$' kb/daily/2026-07-29.md
+
+okflint kb
+
+-- narrative.md --
+Started and finished the plan [^1].
+-- want/day.md --
+---
+type: daily
+title: "2026-07-29"
+sources:
+  - id: "1"
+    resource: https://example.com/pr/1
+    title: PR 1
+generated: {by: claude-code, at: 2026-07-29T12:00:00Z}
+---
+
+Started and finished the plan [^1].
+
+# Observations
+- [open-thread] finish the plan [^1]
+
+# Relations
+- relates_to [Plan](/notes/plan.md)
+
+# Touched
+- [Plan](/notes/plan.md) — created
+
+[^1]: [PR 1](https://example.com/pr/1)

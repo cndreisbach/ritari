@@ -208,7 +208,7 @@ func (cmd *NoteReadCmd) Run(c *Ctx) error {
 // NoteEditCmd is `note edit`.
 type NoteEditCmd struct {
 	Ref            string   `arg:"" help:"Note ID, path, or title."`
-	Op             string   `enum:"append,prepend,find_replace,replace_section,insert_before_section,insert_after_section,replace_body," default:"" help:"Body operation: append, prepend, find_replace, replace_section, insert_before_section, insert_after_section, replace_body (replace the document, keeping metadata, observations, and relations)."`
+	Op             string   `enum:"append,prepend,find_replace,replace_section,insert_before_section,insert_after_section,replace_body,replace_narrative," default:"" help:"Body operation: append, prepend, find_replace, replace_section, insert_before_section, insert_after_section, replace_body (replace the document, keeping metadata, observations, and relations), replace_narrative (replace a daily note's narrative, keeping its sections)."`
 	Content        string   `help:"Content for the operation, or - for stdin."`
 	Section        string   `help:"Section heading for section operations."`
 	Find           string   `help:"Text to find (find_replace)."`

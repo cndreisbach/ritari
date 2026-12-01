@@ -180,8 +180,9 @@ rit note edit decisions/auth-uses-jwt --source-id 2 --source-resource /reference
 
 Body ops: `append`, `prepend`, `find_replace` (`--find`, optional `--count`),
 `replace_section`, `insert_before_section`, `insert_after_section` (`--section`),
-and `replace_body`, which replaces the document but keeps the frontmatter and
-the Observations and Relations sections. `rit note view --body` prints the
+`replace_body`, which replaces the document but keeps the frontmatter and
+the Observations and Relations sections, and `replace_narrative`, which
+replaces a daily note's narrative and keeps all its sections. `rit note view --body` prints the
 document; `--dry-run` previews an edit; `--expect-hash` (the `hash` from
 `note read`) refuses the edit if the note changed since you read it.
 
