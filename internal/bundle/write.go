@@ -1,7 +1,6 @@
 package bundle
 
 import (
-	"errors"
 	"fmt"
 	"path"
 	"regexp"
@@ -49,6 +48,8 @@ func (b *Bundle) relationTarget(target string) (text, href string, err error) {
 		text := path.Base(id)
 		if c, ok := b.Get(id); ok {
 			text = c.Title()
+		} else if c := b.archivedFallback(id); c != nil {
+			return c.Title(), "/" + c.ID + ".md", nil
 		}
 		return text, "/" + id + ".md", nil
 	}
@@ -135,12 +136,23 @@ func (b *Bundle) parseAdditions(o WriteOpts) (note.Additions, error) {
 	return add, nil
 }
 
+// findExisting finds the note a write adds to: the one at the new note's ID,
+// else a live note with the same title. Archived notes are skipped, so a new
+// note can take a retired note's title (§9.5); one still at the ID itself,
+// archived in place, stops the write rather than being replaced.
 func (b *Bundle) findExisting(id, title string) (*Concept, error) {
-	c, err := b.Resolve(id)
-	if errors.Is(err, ErrNotFound) {
-		return b.ByTitle(title), nil
+	c, err := b.resolveExact(id)
+	if err != nil {
+		return nil, err
 	}
-	return c, err
+	if c == nil {
+		return b.byTitle(title, false), nil
+	}
+	if c.Note.FM.Archived {
+		return nil, fmt.Errorf("note %s is archived; restore it to add to it (rit note unarchive %s), or move it into %s/ to write a new note with this title (rit note move %s %s)",
+			c.ID, c.ID, path.Dir(ArchivedPath(c.ID)), c.ID, ArchivedPath(c.ID))
+	}
+	return c, nil
 }
 
 func (b *Bundle) write(env Env, o WriteOpts) (WriteResult, []Event, error) {

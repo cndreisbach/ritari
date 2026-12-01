@@ -36,13 +36,14 @@ const (
 	Orphan                = "orphan"
 	MalformedField        = "malformed-field"
 	ReservedCasing        = "reserved-casing"
+	ArchiveLocation       = "archive-location"
 	HiddenContent         = screen.HiddenContent
 	HiddenInstruction     = screen.HiddenInstruction
 )
 
 // Rules lists every rule name, sorted.
 var Rules = []string{
-	DanglingLink, DuplicateTitle, HiddenContent, HiddenInstruction, MalformedField, MissingDescription, MissingTitle, MissingType, Orphan,
+	ArchiveLocation, DanglingLink, DuplicateTitle, HiddenContent, HiddenInstruction, MalformedField, MissingDescription, MissingTitle, MissingType, Orphan,
 	ReservedCasing, StaleIndex, StaleVerification, TypeDirectoryMismatch, UnknownCategory, UnknownType, Unparseable,
 }
 
@@ -143,6 +144,16 @@ func findings(b *bundle.Bundle, categories []string) ([]Finding, error) {
 		for _, f := range screen.Note(c.Note) {
 			add(Warning, f.Rule, c, f.Message)
 		}
+		if !c.IsDaily() {
+			switch {
+			case !live && !c.InArchiveDir():
+				dest := bundle.ArchivedPath(c.ID)
+				add(Warning, ArchiveLocation, c, fmt.Sprintf("archived notes belong in %s/ (fix: rit note move %s %s)", path.Dir(dest), c.ID, dest))
+			case live && c.InArchiveDir():
+				add(Warning, ArchiveLocation, c, fmt.Sprintf("this note is in %s/ but is not archived: archive it (rit note archive %s) or move it out (rit note move %s %s)",
+					c.Dir(), c.ID, c.ID, bundle.RestoredPath(c.ID)))
+			}
+		}
 		if !live {
 			continue
 		}
@@ -152,7 +163,7 @@ func findings(b *bundle.Bundle, categories []string) ([]Finding, error) {
 		if strings.TrimSpace(fm.Description) == "" {
 			add(Warning, MissingDescription, c, "no description, so it appears bare in listings")
 		}
-		if typ != "" {
+		if typ != "" && !c.InArchiveDir() {
 			if want := b.Vocab.DirFor(typ); want != c.Dir() {
 				where := c.Dir() + "/"
 				if c.Dir() == "" {

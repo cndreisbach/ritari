@@ -113,6 +113,9 @@ contract.
   <type-directory>/
     index.md               generated; one per directory holding concepts
     <slug>.md              one concept per file
+    archive/               archived notes of this directory (§5.6)
+      index.md             generated
+      <slug>.md
   daily/
     YYYY-MM-DD.md          daily notes
 ```
@@ -129,7 +132,8 @@ index would overwrite the concept. `lint` therefore reports such files as
 bundle's own directory rather than assuming it from the operating system.
 Directories whose names begin with `.` are never traversed. Concepts may exist
 in nested subdirectories or loose at the root; the tool reads them all but only
-ever *creates* concepts at `<type-directory>/<slug>.md`.
+ever *creates* concepts at `<type-directory>/<slug>.md`, and archiving moves a note
+into the `archive/` subdirectory of its directory (§5.6).
 
 ### 3.2 Concept file format
 
@@ -514,7 +518,9 @@ types:
   bundle, with the message prefixed by the config file name): a type has no
   name; a type name is declared twice; a `dir` is not equal to its own slug
   (it must be a single lowercase path segment of `[a-z0-9-]`); two types want the
-  same `dir`; a `dir` equals `sources`.
+  same `dir`; a `dir` equals `sources` (`type "<name>": dir "sources" is reserved for
+  raw material`) or `archive` (`type "<name>": dir "archive" is reserved for archived
+  notes`).
 - A malformed or invalid `ritari.yaml` is fatal, unlike a malformed *note*. Reason:
   one bad note costs that note; a bad vocabulary decides where everything belongs.
 - The file is read once per command invocation. It is not a concept (not
@@ -542,7 +548,13 @@ Commands that take a note argument accept any of: the **concept ID**, the
    existing regular file wins and is read directly from disk.
 2. Exact match on a loaded concept ID.
 3. Title match: the concept whose title's slug equals the slug of the argument.
-   When several match, the one with the lexicographically smallest ID wins.
+   When several match, a live (not archived) note wins over an archived one, then
+   the lexicographically smallest ID.
+4. Archive fallback: read the argument as a path or ID as in steps 1 and 2 (a leading
+   `/` and a trailing `.md` stripped, an absolute path inside the bundle made
+   relative), and try the ID `<dir>/archive/<name>` for `<dir>/<name>`
+   (`archive/<name>` at the root). A note archived since it was last referred to
+   is still found by its old ID (§5.6).
 
 An empty argument is an error (`no note id given`); no match is an error
 `note not found: <arg>`. If the matched file is unparseable, the command fails
@@ -657,12 +669,31 @@ trust=human-reviewed`). The tier is never stored; it is computed.
 ### 5.6 Archiving
 
 `archived: true` in frontmatter retires a note: it stays in the bundle, stays
-linkable and addressable, but drops out of search by default, is listed under an
-`# Archived` heading in its directory index, and is exempt from hygiene warnings
-(§8). It is deliberately **not** a workflow `state` value (a task can be `done`
-without being retired, or archived while its `state` records how it ended), and
-it is independent of OKF's lifecycle `status`, which the tool leaves to the
-author. Unarchiving removes the key entirely.
+linkable and addressable, but drops out of search by default, is listed in its
+directory's archive index (§6.1), and is exempt from hygiene warnings (§8). It is
+deliberately **not** a workflow `state` value (a task can be `done` without being
+retired, or archived while its `state` records how it ended), and it is independent
+of OKF's lifecycle `status`, which the tool leaves to the author. Unarchiving removes
+the key entirely.
+
+**Archive directories.** Archived notes live apart from live ones, so a person
+browsing the bundle sees what is current first. The **archive directory** of a
+directory `<dir>` is `<dir>/archive/` (`archive/` for the bundle root); any directory
+whose last path segment is `archive` is an archive directory, which is why no type may
+use `archive` as its directory (§4.5).
+
+- `note archive` moves the note from `<dir>/<name>.md` to `<dir>/archive/<name>.md`,
+  and `note unarchive` moves a note in an archive directory back to its parent. Both
+  rewrite links exactly as `note move` does (§9.9), so inbound links and source
+  resources follow the note. The note's ID therefore changes; references to the old
+  ID still resolve through the archive fallback (§5.1).
+- A **daily note** archives and restores in place: the daily directory is organized
+  by date. So does a note already in the right place (an archived note in an archive
+  directory, or a restored one outside).
+- The flag is the source of truth and the location follows from it. A note whose
+  flag and location disagree (archived in place by an earlier version, or moved by
+  hand) is still archived or live according to its flag; `lint` reports it as
+  `archive-location` (§8).
 
 Deletion removes the file and breaks inbound links; archiving is the normal way
 to retire something and `delete` is for mistakes.
@@ -755,8 +786,9 @@ the same `warning` as `replace_body`, naming `replace_narrative`.
 
 ### 6.1 `index.md` (generated)
 
-Every directory that directly holds at least one concept has an `index.md`, and
-the bundle root always has one. They are regenerated, never hand-edited, and
+Every directory that directly holds at least one concept has an `index.md`, as
+does every directory whose archive directory (§5.6) holds one, and the bundle root
+always has one. They are regenerated, never hand-edited, and
 progressively disclose the bundle: an agent reads the root, picks a directory,
 and reads descriptions rather than documents.
 
@@ -775,11 +807,15 @@ okf_version: "0.2"
 # Concepts
 
 * [Loose Note](/loose-note.md) - its description
+
+# Archived
+
+* [Archived](/archive/index.md) - 2 notes
 ```
 
 - Frontmatter is exactly `okf_version: "0.2"`.
-- `# Directories` lists every concept-bearing directory (excluding the root),
-  sorted lexicographically by path. Each line is
+- `# Directories` lists every directory that has an index (excluding the root and
+  archive directories), sorted lexicographically by path. Each line is
   `* [<Humanized>](/<dir>/index.md)`, then, if the bundle's vocabulary maps that
   directory to a type, ` (\`<type>\`)`, then, if that type has a summary,
   ` - <summary>`. The type is *named* here because this listing is the first thing
@@ -788,6 +824,8 @@ okf_version: "0.2"
   letter of each word, join with spaces.
 - `# Concepts` appears only if concepts sit directly at the root; entries sorted
   by title.
+- `# Archived` appears only if the root's archive directory holds concepts: one
+  archive link (below).
 - Sections are separated by a blank line. A bundle with nothing in it produces
   only the frontmatter block followed by a blank line.
 
@@ -800,18 +838,25 @@ okf_version: "0.2"
 
 # Archived
 
-* [Old approach](/decisions/old-approach.md) - description
+* [Archived Decisions](/decisions/archive/index.md) - 3 notes
 ```
 
 - Heading is the humanized directory name; entries sorted by title (ties by ID);
   each entry `* [Title](/<id>.md)` plus ` - <description>` when the description is
-  non-blank. Archived notes are listed under `# Archived` (preceded by a blank
-  line), omitted if none.
+  non-blank. `# Archived` (preceded by a blank line, omitted if empty) lists any
+  archived notes still in the directory itself, then the **archive link** when its
+  archive directory holds concepts: `* [Archived <Humanized>](/<dir>/archive/index.md)
+  - <N> notes` (`1 note` for one; at the root the text is just `Archived`). A
+  directory with no concepts of its own but an archive gets an index with only the
+  heading and this section.
+- An **archive directory's index** is headed `# Archived <Humanized parent>`
+  (`# Archived` for the root's), then lists every concept in it, sorted by title.
 - The **daily directory** (the directory the bundle's vocabulary assigns to type
   `daily`) differs: no top heading; one `# <YYYY>` heading per year, newest year
   first (year taken from the first four digits of the title, else of the last ID
   segment, else the bucket `Undated`), days within a year newest-first by ID, groups
-  separated by a blank line. Archived daily notes are not separated.
+  separated by a blank line. Archived daily notes are not separated (they archive in
+  place); an archive link, if any, follows under `# Archived`.
 
 **Synchronization.** After computing the desired content of every index, the tool
 writes only the files whose bytes differ (keeping mtimes and VCS diffs quiet), and
@@ -846,7 +891,8 @@ An append-only, newest-day-first change history:
   Subject is a bundle-absolute link `[Title](/<id>.md)` (title falls back to the ID),
   except for `Delete`, whose subject is the bare concept ID (it would not resolve).
 - Actions: `Create`, `Update`, `Delete`, `Move` (detail `was <old id>`, subject is the
-  new ID), `Archive`, `Restore`.
+  new ID), `Archive`, `Restore` (each with detail `was <old id>` when it moved the
+  note, the subject being its new ID).
 - An event is **skipped** if an identical rendered bullet is already present in
   today's group, so repeated no-op writes do not pile up lines.
 - Reading: the entries of a given date are recoverable by parsing these bullets
@@ -897,10 +943,10 @@ appearance:
 - If the concept's *latest* relevant event is a delete (not followed by a create or
   update), the entry is the deletion. A create/update after a delete "resurrects" it
   and the first action after the resurrection is reported.
-- A `Move` event retargets the entry already recorded for the old ID (taken from the
-  event's `was <old id>` detail) to the new ID/title, keeping its original action
-  (created-then-moved reads as created, at the new path). A move with no earlier entry
-  becomes its own `moved` entry.
+- A `Move` event, or an `Archive` or `Restore` event with a `was <old id>` detail,
+  retargets the entry already recorded for the old ID to the new ID/title, keeping its
+  original action (created-then-moved reads as created, at the new path). A move with
+  no earlier entry becomes its own `moved` entry.
 
 Lines: `- [Title](/<id>.md) — <action>` (action past tense: `created`, `updated`,
 `moved`; other actions are the lower-cased action name, e.g. `archive`, `restore`),
@@ -908,7 +954,8 @@ and for deletions `- <id> — deleted` (named, not linked). Note the action trai
 link so the line is a real link (a graph edge) but **not** a typed relation. An entry
 whose concept no longer exists at refresh time (deleted or moved after that day) keeps
 its historical action but is named, not linked: `- <id> — <action>`. Archived concepts
-still exist, so they stay linked.
+still exist, so they stay linked: an entry whose ID is gone but resolves through the
+archive fallback (§5.1) links to the archived note.
 
 Refreshing rewrites the note only if the section text changed, and does so without
 recording and without restamping `generated`. Refreshing a date with no daily note is
@@ -930,7 +977,7 @@ bundle over a missing optional field.
 | `unknown-type` | warning | `type` is non-blank but not in the vocabulary. Message names the vocabulary. |
 | `missing-title` | warning | Frontmatter `title` blank. |
 | `missing-description` | warning | `description` blank (the note appears bare in listings). |
-| `type-directory-mismatch` | warning | The note's directory differs from the directory its type implies. Message includes the fix: the move command with the proposed destination `<expected-dir>/<current-basename>`. |
+| `type-directory-mismatch` | warning | The note's directory differs from the directory its type implies (a note in an archive directory is left to `archive-location`). Message includes the fix: the move command with the proposed destination `<expected-dir>/<current-basename>`. |
 | `duplicate-title` | warning | Two or more notes share a title (case-insensitive, trimmed; title falls back to the last path segment). One finding per involved note naming the others. |
 | `dangling-link` | warning | A note links to an in-bundle target that does not exist, or a file link points at a missing file (§3.6) (one finding per distinct (note, target) pair). Message: `links to <target>, which does not exist`. |
 | `stale-index` | warning | A generated listing is out of date or should be removed; the path is the index file. Message points at the regenerate command. |
@@ -940,11 +987,12 @@ bundle over a missing optional field.
 | `malformed-field` | warning | A recognized frontmatter field has the wrong shape and is being ignored (§3.2). One finding per field. Message: `<field> is malformed (<detail>) and is ignored`. |
 | `hidden-content` | warning | The note holds content a human reader of the rendered note does not see (§8.1). One finding per hidden span, and one per field for invisible characters or mixed-script words. |
 | `hidden-instruction` | warning | Hidden text in the note matches the pattern bank: it reads like an instruction to a model (§8.1). One finding per span. |
+| `archive-location` | warning | Not a daily note, and the archived flag and the directory disagree (§5.6). An archived note outside an archive directory: `archived notes belong in <dir>/archive/ (fix: rit note move <id> <dir>/archive/<name>)`. A live note in an archive directory: `this note is in <dir>/archive/ but is not archived: archive it (rit note archive <id>) or move it out (rit note move <id> <dir>/<name>)`. |
 | `reserved-casing` | warning | Only on a case-insensitive file system: a file whose name equals `index.md` or `log.md` ignoring case, but not exactly (§3.1). The path is that file. Message: `<name> collides with the reserved <reserved> on this case-insensitive file system; rename it`. |
 
 **Archived notes** are exempt from every hygiene warning: they still receive
 `missing-type`/`unknown-type` (conformance applies), `malformed-field`,
-`reserved-casing`, `dangling-link`, `hidden-content`, `hidden-instruction`, and graph-level checks, but skip `missing-title`, `missing-description`, `type-directory-mismatch`,
+`archive-location`, `reserved-casing`, `dangling-link`, `hidden-content`, `hidden-instruction`, and graph-level checks, but skip `missing-title`, `missing-description`, `type-directory-mismatch`,
 `duplicate-title`, `unknown-category`, `stale-verification`, and `orphan`.
 
 Findings are sorted by path, then errors before warnings, then rule name. A finding
@@ -1254,8 +1302,13 @@ rit note write --title T [--type TYPE] [--description D] [--tags a,b]
   `--meta` is repeatable `key=value`.
 - The new note's ID is `IDFor(type, title)` (§4.1). If the title has an empty slug:
   error `note requires a title that slugifies to something`.
-- **Existing-note detection:** look up that ID (§5.1); if not found, look up the title
-  (so re-capturing under a different type still finds it instead of forking).
+- **Existing-note detection:** look up that ID as a path or ID (§5.1 steps 1–2); if not
+  found, look up the title among **live** notes (so re-capturing under a different type
+  still finds it instead of forking). Archived notes are skipped, so a new note can take
+  a retired note's title. If the note at the ID itself is archived (archived in place,
+  §5.6), the write fails: `note <id> is archived; restore it to add to it (rit note
+  unarchive <id>), or move it into <dir>/archive/ to write a new note with this title
+  (rit note move <id> <dir>/archive/<name>)`.
 - **`--expect-hash H`:** guards against a concurrent change (§9.7). With no existing note:
   error `--expect-hash given, but note "<id>" does not exist`; otherwise the existing
   file must have hash `H`, checked under the writer lock.
@@ -1417,9 +1470,15 @@ explicit `[]` if none). Text: `Moved A -> B`, then
 
 - `archive`/`unarchive` take a ref. Archiving an archived note errors `<id> is already
   archived`; unarchiving a live one errors `<id> is not archived`. Sets/removes
-  `archived`; does not restamp `generated`. Recorded as `Archive` / `Restore`. Result:
-  `success`, `status` (`archived`|`restored`), `id`, `path`. Text: `Archived <id>` /
-  `Restored <id>`.
+  `archived`, does not restamp `generated`, and moves the note into or out of its
+  archive directory (§5.6), rewriting links as `note move` does. If the destination
+  exists, nothing changes and the command errors `cannot archive <id>: <dest id> already
+  exists; move one of them first (rit note move)` (`cannot restore …` for unarchive).
+  Recorded as `Archive` / `Restore`, with detail `was <old id>` when the note moved.
+  Result: `success`, `status` (`archived`|`restored`), `id` and `path` (where the note
+  is now), `from` (its ID before), `rewrote_links_in` (sorted IDs; explicit `[]` if
+  none). Text: `Archived <id>` / `Restored <id>`, or `Archived <from> -> <id>` when it
+  moved, then `Rewrote links in N note(s): …` when any.
 - `delete` resolves the note, computes the concepts that currently link to it, removes the
   file, and records a `Delete`. Result: `success`, `status: deleted`, `id`, `path`,
   `broke_links_in` (IDs; explicit `[]` if none). Text additionally prints
@@ -1820,7 +1879,9 @@ implementer's.
      underscores, title or ID targets, forward references are fine, prose links are edges
      too); recording sources (`--source`, `--resource`) and updating one by id (`--source-id`,
      keeping a gone file's provenance as a descriptor, and that a single token still renders as a link); trust signals (`generated` is
-     automatic, `verified` is deliberate and not to be called reflexively); archiving; writing
+     automatic, `verified` is deliberate and not to be called reflexively); archiving (it moves
+     the note into its directory's `archive/`, its old ID still resolves, and a new note may
+     reuse the title); writing
      again adds; **`--tags` merges but `--description`/`--resource` replace and `--meta`
      replaces per key**, with a warning about batch loops that would clobber existing
      descriptions; that `--force` replaces the whole note, losing its metadata, observations,
@@ -1862,13 +1923,15 @@ implementer's.
    - **`references/lint.md`** (read before running `lint`, or when asked to check or clean
      up a knowledge base). Lint finds problems; judgment belongs to the user. Workflow: run,
      triage, fix mechanical ones (and say so), ask about the rest, log. Mechanical fixes:
-     `stale-index` (regenerate) and `type-directory-mismatch` (the move the message names).
+     `stale-index` (regenerate), `type-directory-mismatch` (the move the message names), and
+     `archive-location` for an archived note outside `archive/` (the move the message names).
      For every other finding, present 2–4 concrete options with consequences using the
      harness's structured multiple-choice tool if available, else a numbered list — with
      per-rule guidance for `orphan`, `duplicate-title`, `unknown-type`/`unknown-category`,
      `dangling-link` (in a daily note's `# Touched`, refresh that day rather than editing; in a
      source's footnote, update the source by id),
-     `stale-verification`, `malformed-field`, `reserved-casing`,
+     `stale-verification`, `malformed-field`, `reserved-casing`, `archive-location` for a live
+     note inside `archive/` (archive it or move it out),
      `missing-title`/`missing-description`, `missing-type`/`unparseable`. Batch related
      questions and offer "skip the rest". Never guess at a merge or a relation; report
      mechanical fixes; an unresolved finding is fine; read the note before proposing.
@@ -1931,9 +1994,11 @@ machine mode.)
 6. **Move rewrites links.** After `note move decisions/auth-uses-jwt references/auth-uses-jwt`,
    every note that linked to the old path now links to the new one, `rewrote_links_in` lists
    them, and the old directory's index is removed if it is now empty.
-7. **Archive.** `note archive <id>` → excluded from `search`, included with `--include-archived`,
-   listed under `# Archived` in its directory index, file contains `archived: true`, `lint` raises
-   no hygiene warnings for it; `unarchive` removes the key.
+7. **Archive.** `note archive <id>` → the note moves to `<dir>/archive/`, inbound links follow it,
+   excluded from `search`, included with `--include-archived`, listed in the archive directory's
+   index and linked from its directory's `# Archived`, file contains `archived: true`, its old ID
+   still resolves, `lint` raises no hygiene warnings for it; a new note can take its title;
+   archiving onto an existing archived note errors; `unarchive` moves it back and removes the key.
 8. **Malformed file.** A concept with broken YAML frontmatter is invisible to `search`/`recent`
    (but still named by `ls`), does not fail those commands, and `lint` reports an `unparseable`
    **error** (exit 1).

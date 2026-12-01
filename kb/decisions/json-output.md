@@ -20,7 +20,7 @@ state: accepted
 - [outcome] the pi-ritari client parses the stream line by line and turns a failure document into an error [^1]
 
 # Relations
-- affects [Build the pi-ritari package](/tasks/build-the-pi-ritari-package.md)
+- affects [Build the pi-ritari package](/tasks/archive/build-the-pi-ritari-package.md)
 - affects [Pi extension](/ideas/pi-extension.md)
 
 [^1]: Clinton, development session 2026-10-31

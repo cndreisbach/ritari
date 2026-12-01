@@ -145,7 +145,7 @@ func touchedEntries(events []Event, dailyID string) []*touchedEntry {
 		if e.ID == "" || e.ID == dailyID {
 			continue
 		}
-		if e.Action == ActMove {
+		if e.Action == ActMove || e.Action == ActArchive || e.Action == ActRestore {
 			if old := movedFrom(e.Detail); old != "" && byID[old] != nil {
 				t := byID[old]
 				delete(byID, old)
@@ -209,8 +209,13 @@ func RefreshTouched(root, id, date string) (int, error) {
 			continue
 		}
 		if _, ok := b.Get(t.id); !ok {
-			lines = append(lines, "- "+t.id+" — "+pastTense(t.action))
-			continue
+			// A note archived since still exists, under its directory's archive.
+			c := b.archivedFallback(t.id)
+			if c == nil {
+				lines = append(lines, "- "+t.id+" — "+pastTense(t.action))
+				continue
+			}
+			t.id = c.ID
 		}
 		title := t.title
 		if title == "" {

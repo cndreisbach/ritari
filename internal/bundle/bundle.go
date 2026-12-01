@@ -43,6 +43,39 @@ func (c *Concept) Dir() string {
 	return ""
 }
 
+// InArchiveDir reports whether the concept sits directly in an archive
+// directory (§5.6).
+func (c *Concept) InArchiveDir() bool {
+	return IsArchiveDir(c.Dir())
+}
+
+// IsArchiveDir reports whether dir (bundle-relative, '/'-delimited) is an
+// archive directory: one named archive, which holds its parent's archived notes.
+func IsArchiveDir(dir string) bool {
+	return dir != "" && path.Base(dir) == vocab.ArchiveDir
+}
+
+// archiveParent is the directory an archive directory belongs to ("" for the
+// root's).
+func archiveParent(dir string) string {
+	if p := path.Dir(dir); p != "." {
+		return p
+	}
+	return ""
+}
+
+// ArchivedPath is where archiving moves the note at rel: the archive
+// subdirectory of its directory (§5.6). It works on IDs as well as paths.
+func ArchivedPath(rel string) string {
+	return path.Join(path.Dir(rel), vocab.ArchiveDir, path.Base(rel))
+}
+
+// RestoredPath is where restoring the note at rel, in an archive directory,
+// moves it: the archive directory's parent. It works on IDs as well as paths.
+func RestoredPath(rel string) string {
+	return path.Join(archiveParent(path.Dir(rel)), path.Base(rel))
+}
+
 // IsDaily reports whether the concept is a daily note.
 func (c *Concept) IsDaily() bool {
 	return strings.EqualFold(strings.TrimSpace(c.Note.FM.Type), vocab.Daily)
@@ -249,7 +282,42 @@ func (b *Bundle) Resolve(ref string) (*Concept, error) {
 	if c := b.ByTitle(ref); c != nil {
 		return c, nil
 	}
+	if c := b.archivedFallback(ref); c != nil {
+		return c, nil
+	}
 	return nil, fmt.Errorf("%w: %s", ErrNotFound, ref)
+}
+
+// resolveExact finds the concept a path or ID names, without title matching or
+// the archive fallback. It returns nil when nothing matches.
+func (b *Bundle) resolveExact(ref string) (*Concept, error) {
+	if rel, ok := b.pathRef(ref); ok {
+		if c, ok := b.byID[idOf(rel)]; ok {
+			return c, nil
+		}
+		for _, p := range b.Problems {
+			if p.Path == rel {
+				return nil, fmt.Errorf("%s: %w", rel, p.Err)
+			}
+		}
+	}
+	return b.byID[ref], nil
+}
+
+// archivedFallback finds the note archived from the ID or path ref names: when
+// <dir>/<name> no longer exists, it may now be <dir>/archive/<name> (§5.1).
+func (b *Bundle) archivedFallback(ref string) *Concept {
+	rel := ref
+	if filepath.IsAbs(ref) {
+		if r, err := filepath.Rel(b.Root, filepath.Clean(ref)); err == nil && !strings.HasPrefix(r, "..") {
+			rel = r
+		}
+	}
+	id := normalizeID(filepath.ToSlash(rel))
+	if id == "" {
+		return nil
+	}
+	return b.byID[ArchivedPath(id)]
 }
 
 // pathRef interprets ref as a file path, returning its bundle-relative path if
@@ -280,17 +348,29 @@ func (b *Bundle) pathRef(ref string) (string, bool) {
 	return "", false
 }
 
-// ByTitle finds the concept whose title slugifies like s, preferring the
-// smallest ID.
+// ByTitle finds the concept whose title slugifies like s, preferring a live
+// note to an archived one, then the smallest ID.
 func (b *Bundle) ByTitle(s string) *Concept {
+	return b.byTitle(s, true)
+}
+
+// byTitle is ByTitle, leaving archived notes out unless withArchived is set.
+func (b *Bundle) byTitle(s string, withArchived bool) *Concept {
 	want := vocab.Slug(s)
 	if want == "" {
 		return nil
 	}
+	var archived *Concept
 	for _, c := range b.Concepts {
-		if vocab.Slug(c.Title()) == want {
+		if vocab.Slug(c.Title()) != want {
+			continue
+		}
+		if !c.Note.FM.Archived {
 			return c
 		}
+		if archived == nil && withArchived {
+			archived = c
+		}
 	}
-	return nil
+	return archived
 }

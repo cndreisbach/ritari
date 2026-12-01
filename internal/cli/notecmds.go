@@ -20,8 +20,8 @@ type NoteCmd struct {
 	Edit      NoteEditCmd      `cmd:"" help:"Edit a note's body and/or set frontmatter fields."`
 	Verify    NoteVerifyCmd    `cmd:"" help:"Record an independent confirmation of a note."`
 	Move      NoteMoveCmd      `cmd:"" help:"Relocate a note, rewriting links to it."`
-	Archive   NoteArchiveCmd   `cmd:"" help:"Retire a note (keeps it linkable)."`
-	Unarchive NoteUnarchiveCmd `cmd:"" help:"Restore an archived note."`
+	Archive   NoteArchiveCmd   `cmd:"" help:"Retire a note into its directory's archive/ (keeps it linkable)."`
+	Unarchive NoteUnarchiveCmd `cmd:"" help:"Restore an archived note out of archive/."`
 	Delete    NoteDeleteCmd    `cmd:"" help:"Remove a note, reporting broken links."`
 }
 
@@ -351,12 +351,20 @@ func setArchived(c *Ctx, ref string, archive bool) error {
 	if err != nil {
 		return err
 	}
-	if archive {
-		c.Printf("Archived %s\n", res.ID)
-	} else {
-		c.Printf("Restored %s\n", res.ID)
+	verb := "Archived"
+	if !archive {
+		verb = "Restored"
 	}
-	return c.Emit(output.New().Set("success", true).Set("status", res.Status).Set("id", res.ID).Set("path", res.Path))
+	if res.From != res.ID {
+		c.Printf("%s %s -> %s\n", verb, res.From, res.ID)
+	} else {
+		c.Printf("%s %s\n", verb, res.ID)
+	}
+	if len(res.RewroteLinksIn) > 0 {
+		c.Printf("Rewrote links in %d note(s): %s\n", len(res.RewroteLinksIn), strings.Join(res.RewroteLinksIn, ", "))
+	}
+	return c.Emit(output.New().Set("success", true).Set("status", res.Status).Set("id", res.ID).Set("path", res.Path).
+		Set("from", res.From).Set("rewrote_links_in", output.ExplicitList(res.RewroteLinksIn)))
 }
 
 // NoteDeleteCmd is `note delete`.

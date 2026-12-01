@@ -20,6 +20,9 @@ warnings are hygiene opinions and never block anything.
 - `stale-index` → `rit index`.
 - `type-directory-mismatch` → run exactly the move the message names
   (`rit note move people/ann decisions/ann`); `move` rewrites inbound links.
+- `archive-location` for an **archived** note outside `archive/` (archived
+  before archive directories existed) → run the move the message names
+  (`rit note move notes/old notes/archive/old`).
 
 Report each mechanical fix you made.
 
@@ -61,6 +64,10 @@ Per-rule guidance:
   would overwrite on this case-insensitive file system): propose a new name
   and rename it with `rit note move <id> <dest>`, which rewrites links to it.
   Recommend fixing it soon; the next index regeneration destroys the note.
+- **`archive-location`** for a **live** note inside an `archive/` directory
+  (someone moved it there, or unarchived it by hand): archive it
+  (`rit note archive <id>`, which leaves it where it is), or move it out with
+  the command the message names.
 - **`missing-title` / `missing-description`**: propose a title or one-sentence
   description drawn from the note's content, for the user to accept or edit.
 - **`missing-type` / `unparseable`** (errors): show the frontmatter problem and

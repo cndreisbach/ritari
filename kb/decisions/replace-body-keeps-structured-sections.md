@@ -19,6 +19,6 @@ generated: {by: claude-code, at: 2026-10-31T02:25:11Z}
 
 # Relations
 - affects [Observations only under the Observations section](/ideas/observations-only-under-the-observations-section.md)
-- affects [Store whole documents in Ritari](/tasks/store-whole-documents-in-ritari.md)
+- affects [Store whole documents in Ritari](/tasks/archive/store-whole-documents-in-ritari.md)
 
 [^1]: Clinton, development session 2026-10-31

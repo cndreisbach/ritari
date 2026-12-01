@@ -23,6 +23,6 @@ state: done
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
-- relates_to [Store whole documents in Ritari](/tasks/store-whole-documents-in-ritari.md)
+- relates_to [Store whole documents in Ritari](/tasks/archive/store-whole-documents-in-ritari.md)
 
 [^1]: Clinton, development session 2026-10-31

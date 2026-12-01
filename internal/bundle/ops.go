@@ -102,6 +102,11 @@ type Result struct {
 	Warning  string
 	Hash     string // of the file as written; edit only
 	Rendered string // dry-run only
+	// From is the note's ID before the operation; archive and unarchive only.
+	From string
+	// RewroteLinksIn lists the notes whose links followed the note when it
+	// moved; archive and unarchive only.
+	RewroteLinksIn []string
 }
 
 // Edit implements `note edit` (§9.7).
@@ -254,7 +259,10 @@ func Verify(root string, env Env, ref, by string) (VerifyResult, error) {
 	return res, err
 }
 
-// SetArchived implements `note archive` and `note unarchive` (§9.10).
+// SetArchived implements `note archive` and `note unarchive` (§9.10). Archiving
+// moves a note into the archive subdirectory of its directory, and restoring
+// moves it back out (§5.6); a daily note, or one already in the right place,
+// stays where it is.
 func SetArchived(root string, env Env, ref string, archived bool) (Result, error) {
 	var res Result
 	err := Update(root, env, func(b *Bundle) ([]Event, error) {
@@ -269,17 +277,48 @@ func SetArchived(root string, env Env, ref string, archived bool) (Result, error
 		case !archived && !n.FM.Archived:
 			return nil, fmt.Errorf("%s is not archived", c.ID)
 		}
+		newRel := c.Path
+		if !c.IsDaily() {
+			switch {
+			case archived && !c.InArchiveDir():
+				newRel = ArchivedPath(c.Path)
+			case !archived && c.InArchiveDir():
+				newRel = RestoredPath(c.Path)
+			}
+		}
+		newID := idOf(newRel)
+		if newRel != c.Path {
+			verb := "archive"
+			if !archived {
+				verb = "restore"
+			}
+			if _, err := os.Stat(b.Abs(newRel)); err == nil {
+				return nil, fmt.Errorf("cannot %s %s: %s already exists; move one of them first (rit note move)", verb, c.ID, newID)
+			} else if !errors.Is(err, fs.ErrNotExist) {
+				return nil, err
+			}
+		}
 		n.FM.Archived = archived
 		n.FillGenerated(env.Actor, env.Stamp())
 		if err := b.saveNote(c.Path, n); err != nil {
 			return nil, err
 		}
+		rewrote := []string{}
+		if newRel != c.Path {
+			if rewrote, err = b.relocate(c, newRel); err != nil {
+				return nil, err
+			}
+		}
 		status, action := "archived", ActArchive
 		if !archived {
 			status, action = "restored", ActRestore
 		}
-		res = Result{Status: status, ID: c.ID, Path: b.Abs(c.Path)}
-		return []Event{{Action: action, ID: c.ID, Title: titleOf(n, c.ID)}}, nil
+		res = Result{Status: status, ID: newID, Path: b.Abs(newRel), From: c.ID, RewroteLinksIn: rewrote}
+		e := Event{Action: action, ID: newID, Title: titleOf(n, newID)}
+		if newID != c.ID {
+			e.Detail = "was " + c.ID
+		}
+		return []Event{e}, nil
 	})
 	return res, err
 }
@@ -348,51 +387,62 @@ func Move(root string, env Env, ref, dest string) (MoveResult, error) {
 		} else if !errors.Is(err, fs.ErrNotExist) {
 			return nil, err
 		}
-		inbound := referrers(b, c.ID)
+		rewrote, err := b.relocate(c, newRel)
+		if err != nil {
+			return nil, err
+		}
+		res = MoveResult{From: c.ID, To: newID, RewroteLinksIn: rewrote}
+		return []Event{{Action: ActMove, ID: newID, Title: c.Title(), Detail: "was " + c.ID}}, nil
+	})
+	return res, err
+}
 
-		if err := os.MkdirAll(filepath.Dir(b.Abs(newRel)), 0o755); err != nil {
-			return nil, err
+// relocate moves c's file to newRel, which must be free, and rewrites links to
+// it: its own relative links, and every inbound link and source. It returns the
+// IDs of the notes whose links it rewrote, sorted.
+func (b *Bundle) relocate(c *Concept, newRel string) ([]string, error) {
+	newID := idOf(newRel)
+	inbound := referrers(b, c.ID)
+	if err := os.MkdirAll(filepath.Dir(b.Abs(newRel)), 0o755); err != nil {
+		return nil, err
+	}
+	if err := os.Rename(b.Abs(c.Path), b.Abs(newRel)); err != nil {
+		return nil, err
+	}
+	// The moved note's own relative links would break: make them absolute,
+	// and point any self-links at the new location.
+	if err := rewriteLinks(b.Abs(newRel), func(href string) (string, bool) {
+		if target, ok := note.ResolveLink(href, c.ID); ok && target == c.ID {
+			return "/" + newID + ".md" + fragment(href), true
 		}
-		if err := os.Rename(b.Abs(c.Path), b.Abs(newRel)); err != nil {
-			return nil, err
+		if p, ok := note.BundlePath(href, c.ID); ok && !strings.HasPrefix(href, "/") {
+			return "/" + p + fragment(href), true
 		}
-		// The moved note's own relative links would break: make them absolute,
-		// and point any self-links at the new location.
-		if err := rewriteLinks(b.Abs(newRel), func(href string) (string, bool) {
-			if target, ok := note.ResolveLink(href, c.ID); ok && target == c.ID {
+		return "", false
+	}); err != nil {
+		return nil, err
+	}
+	rewrote := []string{}
+	for _, id := range inbound {
+		if id == c.ID {
+			continue
+		}
+		src, ok := b.Get(id)
+		if !ok {
+			continue
+		}
+		if err := rewriteLinks(b.Abs(src.Path), func(href string) (string, bool) {
+			if target, ok := note.ResolveLink(href, id); ok && target == c.ID {
 				return "/" + newID + ".md" + fragment(href), true
-			}
-			if p, ok := note.BundlePath(href, c.ID); ok && !strings.HasPrefix(href, "/") {
-				return "/" + p + fragment(href), true
 			}
 			return "", false
 		}); err != nil {
 			return nil, err
 		}
-		rewrote := []string{}
-		for _, id := range inbound {
-			if id == c.ID {
-				continue
-			}
-			src, ok := b.Get(id)
-			if !ok {
-				continue
-			}
-			if err := rewriteLinks(b.Abs(src.Path), func(href string) (string, bool) {
-				if target, ok := note.ResolveLink(href, id); ok && target == c.ID {
-					return "/" + newID + ".md" + fragment(href), true
-				}
-				return "", false
-			}); err != nil {
-				return nil, err
-			}
-			rewrote = append(rewrote, id)
-		}
-		sort.Strings(rewrote)
-		res = MoveResult{From: c.ID, To: newID, RewroteLinksIn: rewrote}
-		return []Event{{Action: ActMove, ID: newID, Title: c.Title(), Detail: "was " + c.ID}}, nil
-	})
-	return res, err
+		rewrote = append(rewrote, id)
+	}
+	sort.Strings(rewrote)
+	return rewrote, nil
 }
 
 // referrers lists the notes that link to id or cite it as a source. A source

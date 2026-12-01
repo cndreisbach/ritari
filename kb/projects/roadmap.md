@@ -6,7 +6,7 @@ tags: [roadmap]
 sources:
   - id: "1"
     resource: Clinton, development session 2026-10-18
-generated: {by: claude-code, at: 2026-10-31T02:14:43Z}
+generated: {by: claude-code, at: 2026-12-01T17:14:22Z}
 ---
 
 The roadmap is a list of [idea](/ideas/index.md) notes linked from here. Ideas are possibilities, not commitments; an idea that gets committed to becomes a task.
@@ -29,5 +29,8 @@ The roadmap is a list of [idea](/ideas/index.md) notes linked from here. Ideas a
 - includes [Rank notes that match every search term higher](/ideas/rank-notes-that-match-every-search-term-higher.md)
 - includes [Skill routing](/ideas/skill-routing.md)
 - includes [Observations only under the Observations section](/ideas/observations-only-under-the-observations-section.md)
+- includes [Ritari dream skill](/ideas/ritari-dream-skill.md)
+- includes [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
+- includes [rit survey](/ideas/rit-survey.md)
 
 [^1]: Clinton, development session 2026-10-18

@@ -3,6 +3,31 @@
 ## 2026-12-01
 
 * **Create**: [2026-12-01](/daily/2026-12-01.md)
+* **Create**: [Ritari dream skill](/ideas/ritari-dream-skill.md)
+* **Update**: [Ritari dream skill](/ideas/ritari-dream-skill.md)
+* **Create**: [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
+* **Create**: [rit survey](/ideas/rit-survey.md)
+* **Update**: [Roadmap](/projects/roadmap.md)
+* **Update**: [Note merge and delete with redirect](/ideas/note-merge-and-delete-with-redirect.md)
+* **Update**: [Allow nested type directories](/ideas/allow-nested-type-directories.md)
+* **Update**: [Provenance and lifecycle lint rules](/ideas/provenance-and-lifecycle-lint-rules.md)
+* **Update**: [2026-12-01](/daily/2026-12-01.md)
+* **Create**: [Archiving moves notes into archive subdirectories](/decisions/archiving-moves-notes-into-archive-subdirectories.md)
+* **Update**: [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
+* **Create**: [Implement archive subdirectories](/tasks/implement-archive-subdirectories.md)
+* **Update**: [Implement archive subdirectories](/tasks/implement-archive-subdirectories.md)
+* **Move**: [Build the pi-ritari package](/tasks/archive/build-the-pi-ritari-package.md) (was tasks/build-the-pi-ritari-package)
+* **Move**: [Check links to non-markdown files by existence](/tasks/archive/check-links-to-non-markdown-files-by-existence.md) (was tasks/check-links-to-non-markdown-files-by-existence)
+* **Move**: [Detect Pi as an agent](/tasks/archive/detect-pi-as-an-agent.md) (was tasks/detect-pi-as-an-agent)
+* **Move**: [Make reserved-name tests portable to case-insensitive filesystems](/tasks/archive/make-reserved-name-tests-portable-to-case-insensitive-filesystems.md) (was tasks/make-reserved-name-tests-portable-to-case-insensitive-filesystems)
+* **Move**: [Mark notes with hidden content in read, search, context, and brief](/tasks/archive/mark-notes-with-hidden-content-in-read-search-context-and-brief.md) (was tasks/mark-notes-with-hidden-content-in-read-search-context-and-brief)
+* **Move**: [Match reserved file names exactly](/tasks/archive/match-reserved-file-names-exactly.md) (was tasks/match-reserved-file-names-exactly)
+* **Move**: [Normalize the configured author identity](/tasks/archive/normalize-the-configured-author-identity.md) (was tasks/normalize-the-configured-author-identity)
+* **Move**: [Screen notes for hidden content and instructions](/tasks/archive/screen-notes-for-hidden-content-and-instructions.md) (was tasks/screen-notes-for-hidden-content-and-instructions)
+* **Move**: [Stop flagging links to index files as dangling](/tasks/archive/stop-flagging-links-to-index-files-as-dangling.md) (was tasks/stop-flagging-links-to-index-files-as-dangling)
+* **Move**: [Store whole documents in Ritari](/tasks/archive/store-whole-documents-in-ritari.md) (was tasks/store-whole-documents-in-ritari)
+* **Move**: [Test against the upstream OKF example bundles](/tasks/archive/test-against-the-upstream-okf-example-bundles.md) (was tasks/test-against-the-upstream-okf-example-bundles)
+* **Move**: [Treat malformed frontmatter fields as warnings](/tasks/archive/treat-malformed-frontmatter-fields-as-warnings.md) (was tasks/treat-malformed-frontmatter-fields-as-warnings)
 
 ## 2026-11-06
 

@@ -143,7 +143,7 @@ is stored as `human:you@example.com`, so a person is never mistaken for an agent
 | `rit note read` / `rit note view` | Show a note parsed, or as raw markdown |
 | `rit note edit` | Edit the body (append, find/replace, replace a section or the whole document…) or set frontmatter |
 | `rit note move` | Move a note, rewriting every link to it |
-| `rit note archive` / `unarchive` | Retire a note while keeping it linkable |
+| `rit note archive` / `unarchive` | Retire a note into its directory's `archive/`, keeping it linkable |
 | `rit note verify` | Record that someone checked a note |
 | `rit note delete` | Delete a note, reporting the links it breaks |
 | `rit search` | Search by text, type, tags, observation category, relation, or any frontmatter field |

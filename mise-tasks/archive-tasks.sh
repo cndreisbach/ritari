@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #MISE description="Archive task notes whose state is done (pass --dry-run to preview)"
 #MISE depends=["build"]
-# Archive every task note with `state: done`. Archived notes stay linkable but
-# drop out of search and move under `# Archived` in tasks/index.md (§5.6).
+# Archive every task note with `state: done`. Archived notes move to
+# tasks/archive/, stay linkable, and drop out of search (§5.6).
 set -euo pipefail
 
 dry_run=false

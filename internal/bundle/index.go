@@ -1,6 +1,7 @@
 package bundle
 
 import (
+	"fmt"
 	"io/fs"
 	"os"
 	"path"
@@ -24,19 +25,70 @@ func (b *Bundle) Indexes() map[string]string {
 	for _, c := range b.Concepts {
 		byDir[c.Dir()] = append(byDir[c.Dir()], c)
 	}
-	out := map[string]string{}
-	var dirs []string
+	// A directory gets an index when it holds concepts, or when its archive
+	// directory does, so the archive stays reachable from it.
+	need := map[string]bool{}
 	for d := range byDir {
-		if d != "" {
-			dirs = append(dirs, d)
+		need[d] = true
+		if IsArchiveDir(d) {
+			need[archiveParent(d)] = true
+		}
+	}
+	out := map[string]string{}
+	var dirs, listed []string
+	for d := range need {
+		if d == "" {
+			continue
+		}
+		dirs = append(dirs, d)
+		if !IsArchiveDir(d) {
+			listed = append(listed, d)
 		}
 	}
 	sort.Strings(dirs)
-	out[IndexName] = b.rootIndex(dirs, byDir[""])
+	sort.Strings(listed)
+	out[IndexName] = b.rootIndex(listed, byDir[""], len(byDir[vocab.ArchiveDir]))
 	for _, d := range dirs {
-		out[d+"/"+IndexName] = b.dirIndex(d, byDir[d])
+		if IsArchiveDir(d) {
+			out[d+"/"+IndexName] = archiveIndex(d, byDir[d])
+		} else {
+			out[d+"/"+IndexName] = b.dirIndex(d, byDir[d], len(byDir[d+"/"+vocab.ArchiveDir]))
+		}
 	}
 	return out
+}
+
+// archiveTitle names the archive directory of dir ("" for the root).
+func archiveTitle(dir string) string {
+	if dir == "" {
+		return "Archived"
+	}
+	return "Archived " + vocab.Humanize(dir)
+}
+
+// archiveLink is the entry pointing a directory's index at its archive's, which
+// holds n notes.
+func archiveLink(dir string, n int) string {
+	href := "/" + vocab.ArchiveDir + "/" + IndexName
+	if dir != "" {
+		href = "/" + dir + href
+	}
+	count := fmt.Sprintf("%d notes", n)
+	if n == 1 {
+		count = "1 note"
+	}
+	return "* [" + escapeLinkText(archiveTitle(dir)) + "](" + href + ") - " + count
+}
+
+// archiveIndex lists an archive directory's notes.
+func archiveIndex(dir string, cs []*Concept) string {
+	cs = append([]*Concept(nil), cs...)
+	sortByTitle(cs)
+	var items []string
+	for _, c := range cs {
+		items = append(items, entry(c))
+	}
+	return section("# "+archiveTitle(archiveParent(dir)), items)
 }
 
 func entry(c *Concept) string {
@@ -61,7 +113,7 @@ func section(heading string, items []string) string {
 	return heading + "\n\n" + strings.Join(items, "\n") + "\n"
 }
 
-func (b *Bundle) rootIndex(dirs []string, loose []*Concept) string {
+func (b *Bundle) rootIndex(dirs []string, loose []*Concept, archived int) string {
 	var sections []string
 	if len(dirs) > 0 {
 		var items []string
@@ -86,6 +138,9 @@ func (b *Bundle) rootIndex(dirs []string, loose []*Concept) string {
 		}
 		sections = append(sections, section("# Concepts", items))
 	}
+	if archived > 0 {
+		sections = append(sections, section("# Archived", []string{archiveLink("", archived)}))
+	}
 	head := "---\nokf_version: \"" + OKFVersion + "\"\n---\n"
 	if len(sections) == 0 {
 		return head + "\n"
@@ -93,26 +148,35 @@ func (b *Bundle) rootIndex(dirs []string, loose []*Concept) string {
 	return head + "\n" + strings.Join(sections, "\n")
 }
 
-func (b *Bundle) dirIndex(dir string, cs []*Concept) string {
+func (b *Bundle) dirIndex(dir string, cs []*Concept, archive int) string {
 	cs = append([]*Concept(nil), cs...)
+	var out string
+	var archived []string
 	if dir == b.Vocab.DailyDir() {
-		return dailyIndex(cs)
-	}
-	sortByTitle(cs)
-	var live, archived []string
-	for _, c := range cs {
-		if c.Note.FM.Archived {
-			archived = append(archived, entry(c))
-		} else {
-			live = append(live, entry(c))
+		out = dailyIndex(cs)
+	} else {
+		sortByTitle(cs)
+		var live []string
+		for _, c := range cs {
+			if c.Note.FM.Archived {
+				archived = append(archived, entry(c))
+			} else {
+				live = append(live, entry(c))
+			}
+		}
+		out = "# " + vocab.Humanize(dir) + "\n"
+		if len(live) > 0 {
+			out += "\n" + strings.Join(live, "\n") + "\n"
 		}
 	}
-	out := "# " + vocab.Humanize(dir) + "\n"
-	if len(live) > 0 {
-		out += "\n" + strings.Join(live, "\n") + "\n"
+	if archive > 0 {
+		archived = append(archived, archiveLink(dir, archive))
 	}
 	if len(archived) > 0 {
-		out += "\n" + section("# Archived", archived)
+		if out != "" {
+			out += "\n"
+		}
+		out += section("# Archived", archived)
 	}
 	return out
 }
