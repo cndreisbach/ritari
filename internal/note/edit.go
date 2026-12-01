@@ -10,10 +10,7 @@ import (
 func EditBody(body, op, content, section, find string, count int) (string, error) {
 	switch op {
 	case "append":
-		if body != "" && !strings.HasSuffix(body, "\n") {
-			body += "\n"
-		}
-		return body + content + "\n", nil
+		return appendToDocument(body, content), nil
 	case "prepend":
 		return content + "\n" + body, nil
 	case "find_replace":
@@ -49,6 +46,28 @@ func EditBody(body, op, content, section, find string, count int) (string, error
 		return join(ls), nil
 	}
 	return "", fmt.Errorf("unknown edit op: %q", op)
+}
+
+// appendToDocument adds content at the end of the body's document (§5.7):
+// directly after its last line, as a plain append would, but before any
+// Observations or Relations sections that follow it.
+func appendToDocument(body, content string) string {
+	ls := lines(body)
+	kept := sectionMask(ls, ObservationsSection, RelationsSection)
+	last := -1
+	for i, l := range ls {
+		if !kept[i] && strings.TrimSpace(l) != "" {
+			last = i
+		}
+	}
+	if !slices.Contains(kept[last+1:], true) {
+		if body != "" && !strings.HasSuffix(body, "\n") {
+			body += "\n"
+		}
+		return body + content + "\n"
+	}
+	out := slices.Concat(ls[:last+1], trimBlank(lines(content+"\n")), []string{""}, trimBlankEdges(ls[last+1:]))
+	return join(out)
 }
 
 // AppendNarrative adds paragraphs at the end of the prose before the first

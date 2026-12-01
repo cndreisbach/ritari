@@ -243,7 +243,12 @@ function editTool(exec: Exec) {
 					description: "New markdown body, replacing the document. Requires expect_hash from ritari_read.",
 				}),
 			),
-			append: Type.Optional(Type.String({ description: "Markdown to append to the end of the note." })),
+			append: Type.Optional(
+				Type.String({
+					description:
+						"Markdown to append to the end of the document, above the observations and relations. It continues the last paragraph or list; start it with a blank line for a new paragraph.",
+				}),
+			),
 			expect_hash: Type.Optional(
 				Type.String({ description: "The hash ritari_read returned; the edit fails if the file changed since." }),
 			),
