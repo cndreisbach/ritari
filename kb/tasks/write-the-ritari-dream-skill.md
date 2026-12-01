@@ -5,7 +5,7 @@ description: "Replace ritari-reflect with ritari-dream: a light pass from daily 
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T18:32:12Z}
+generated: {by: claude-code, at: 2026-12-01T18:50:27Z}
 priority: high
 state: open
 ---
@@ -22,7 +22,8 @@ state: open
 - [context] The deep pass uses rit survey, rit note merge, note edit replace_section, and archive subdirectories, all shipped in v5.0.0 to v5.2.0 [^1]
 - [decision] Release the rename as a breaking change (v6.0.0), as the earlier skill consolidation was [^1]
 - [outcome] Implemented on claude/amazing-wright-q68woy; all checks clean [^1]
-- [next-step] Clinton reviews; open a PR when asked. A first deep pass over this kb would test the skill [^1]
+- [outcome] Opened PR 30 https://github.com/cndreisbach/ritari/pull/30, which closes issue 23 [^1]
+- [next-step] Review and merge PR 30 (releases v6.0.0), then mark this task and the Ritari dream skill idea done [^1]
 
 # Relations
 - implements [Ritari dream skill](/ideas/ritari-dream-skill.md)
