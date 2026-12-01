@@ -119,24 +119,6 @@ func TestVerify(t *testing.T) {
 	assert.Contains(t, readFile(t, root, "projects/login-flow.md"), "verified:\n  - {by: process:nightly, at: 2026-07-29T12:00:00Z}\n")
 }
 
-func TestArchive(t *testing.T) {
-	root := seed(t)
-	_, err := SetArchived(root, testEnv(), "projects/login-flow", false)
-	assert.EqualError(t, err, "projects/login-flow is not archived")
-	res, err := SetArchived(root, testEnv(), "projects/login-flow", true)
-	require.NoError(t, err)
-	assert.Equal(t, "archived", res.Status)
-	assert.Contains(t, readFile(t, root, "projects/login-flow.md"), "archived: true\n")
-	assert.Contains(t, readFile(t, root, "projects/index.md"), "# Archived\n\n* [Login flow]")
-	_, err = SetArchived(root, testEnv(), "projects/login-flow", true)
-	assert.EqualError(t, err, "projects/login-flow is already archived")
-	res, err = SetArchived(root, testEnv(), "projects/login-flow", false)
-	require.NoError(t, err)
-	assert.Equal(t, "restored", res.Status)
-	assert.NotContains(t, readFile(t, root, "projects/login-flow.md"), "archived")
-	assert.Contains(t, readFile(t, root, "log.md"), "* **Archive**: [Login flow](/projects/login-flow.md)\n* **Restore**: [Login flow](/projects/login-flow.md)\n")
-}
-
 func TestDelete(t *testing.T) {
 	root := seed(t)
 	res, err := Delete(root, testEnv(), "decisions/auth-uses-jwt")
@@ -260,7 +242,7 @@ func TestRefreshTouchedAfterLaterChanges(t *testing.T) {
 
 	want := `# Touched
 - [Kept](/notes/kept.md) — created
-- [Shelved](/notes/shelved.md) — created
+- [Shelved](/notes/archive/shelved.md) — created
 - notes/gone — created
 `
 	first, err := Daily(root, nextDay, DailyOpts{Date: "2026-07-29", Refresh: true})

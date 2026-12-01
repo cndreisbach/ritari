@@ -79,6 +79,7 @@ func TestLoadErrors(t *testing.T) {
 		"types: [{name: a, dir: x/y}]\n":                  `dir "x/y"`,
 		"types: [{name: a, dir: x}, {name: b, dir: x}]\n": `types "a" and "b" both use dir "x"`,
 		"types: [{name: a, dir: sources}]\n":              `dir "sources" is reserved`,
+		"types: [{name: a, dir: archive}]\n":              `dir "archive" is reserved for archived notes`,
 		"types: [{name: a, dir: notes}]\n":                `types "a" and "note" both use dir "notes"`,
 		"types: [unclosed\n":                              "ritari.yaml: ",
 	} {

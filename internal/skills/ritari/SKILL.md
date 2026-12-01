@@ -193,8 +193,10 @@ document; `--dry-run` previews an edit; `--expect-hash` (the `hash` from
 rewrites every link and source that pointed at the old path. Never rename files
 by hand.
 
-Retire notes with `rit note archive` (still linkable, out of search). Use
-`rit note delete` only for mistakes — it breaks inbound links.
+Retire notes with `rit note archive`: it moves the note into its directory's
+`archive/` (`decisions/archive/…`), rewrites links to it, and takes it out of
+search. Its old ID still resolves. Use `rit note delete` only for mistakes — it
+breaks inbound links.
 
 ## Projects
 

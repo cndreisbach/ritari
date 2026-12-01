@@ -1,23 +1,72 @@
-# Scenario 7: archive.
+# Scenario 7: archive moves a note into its directory's archive/ and back.
 exec rit project init work $WORK/kb --default
 exec rit note write --title 'Old approach' --type decision --obs 'decision: sessions'
+exec rit note write --title 'Login flow' --type project --rel 'uses: Old approach'
 exec rit note archive 'Old approach'
 stdout '^status: archived$'
-grep '^archived: true$' kb/decisions/old-approach.md
-grep '^# Archived$' kb/decisions/index.md
+stdout '^id: decisions/archive/old-approach$'
+stdout '^from: decisions/old-approach$'
+stdout '^rewrote_links_in: \[projects/login-flow\]$'
+! exists kb/decisions/old-approach.md
+grep '^archived: true$' kb/decisions/archive/old-approach.md
+grep '^- uses \[Old approach\]\(/decisions/archive/old-approach.md\)$' kb/projects/login-flow.md
+grep '^\* \[Archived Decisions\]\(/decisions/archive/index.md\) - 1 note$' kb/decisions/index.md
+grep '^# Archived Decisions$' kb/decisions/archive/index.md
+! grep 'decisions/archive' kb/index.md
+grep '\(was decisions/old-approach\)$' kb/log.md
+
+exec rit note archive 'Login flow' -o text
+stdout '^Archived projects/login-flow -> projects/archive/login-flow$'
 
 exec rit search sessions
 stdout '^count: 0$'
 exec rit search sessions --include-archived
 stdout '^count: 1$'
 
+# The old ID still resolves, and lint raises no hygiene warnings for archived notes.
+exec rit note read decisions/old-approach
+stdout '^id: decisions/archive/old-approach$'
 exec rit lint
-! stdout 'id: decisions/old-approach'
+! stdout 'id: decisions/'
+! stdout 'rule: '
 
 ! exec rit note archive decisions/old-approach
-stderr 'decisions/old-approach is already archived'
-exec rit note unarchive decisions/old-approach
+stderr 'decisions/archive/old-approach is already archived'
+
+# A new note can take a retired note's title.
+exec rit note write --title 'Old approach' --type decision --obs 'decision: tokens'
+stdout '^status: created$'
+stdout '^id: decisions/old-approach$'
+! exec rit note archive decisions/old-approach
+stderr 'cannot archive decisions/old-approach: decisions/archive/old-approach already exists; move one of them first \(rit note move\)'
+! exec rit note unarchive decisions/archive/old-approach
+stderr 'cannot restore decisions/archive/old-approach: decisions/old-approach already exists'
+
+exec rit note move decisions/old-approach decisions/new-approach
+exec rit note unarchive decisions/archive/old-approach
 stdout '^status: restored$'
+stdout '^id: decisions/old-approach$'
 ! grep archived kb/decisions/old-approach.md
+! exists kb/decisions/archive/index.md
+
+# A note archived in place by an older version: lint names the move, and a write refuses it.
+mkdir kb/notes
+cp legacy.md kb/notes/legacy.md
+exec rit index
+exec rit lint --rule archive-location
+stdout 'archived notes belong in notes/archive/ \(fix: rit note move notes/legacy notes/archive/legacy\)'
+! exec rit note write --title Legacy --obs 'a: b'
+stderr 'note notes/legacy is archived; restore it to add to it'
+exec rit note move notes/legacy notes/archive/legacy
+exec rit lint --rule archive-location
+stdout '^warnings: 0$'
 
 okflint kb
+
+-- legacy.md --
+---
+type: note
+title: Legacy
+description: Archived before archive directories.
+archived: true
+---

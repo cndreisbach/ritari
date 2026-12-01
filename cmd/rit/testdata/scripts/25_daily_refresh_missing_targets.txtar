@@ -21,7 +21,7 @@ exec rit daily 2026-07-29 --refresh
 stdout '^status: refreshed$'
 stdout '^touched: 4$'
 grep '^- \[Kept\]\(/notes/kept.md\) — created$' kb/daily/2026-07-29.md
-grep '^- \[Shelved\]\(/notes/shelved.md\) — created$' kb/daily/2026-07-29.md
+grep '^- \[Shelved\]\(/notes/archive/shelved.md\) — created$' kb/daily/2026-07-29.md
 grep '^- notes/gone — created$' kb/daily/2026-07-29.md
 grep '^- notes/mover — created$' kb/daily/2026-07-29.md
 

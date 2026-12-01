@@ -122,6 +122,16 @@ without one appears bare and is hard to choose from a list.
 When something is superseded, `rit note archive <ref>`: it stays linkable but
 leaves search and hygiene checks. Delete only mistakes.
 
+- Archiving moves the note into the `archive/` subdirectory of its directory
+  (`ideas/foo` becomes `ideas/archive/foo`) and rewrites every link to it.
+  `rit note unarchive` moves it back. Daily notes stay where they are.
+- The old ID still finds the note, so `rit note read ideas/foo` keeps working.
+- Writing skips archived notes: `note write --title Foo` after archiving Foo
+  creates a new note rather than adding to the retired one. To add to the
+  retired note instead, unarchive it first.
+- If `archive/` already holds a note of that name, archiving refuses. Rename
+  one of them with `rit note move` first.
+
 ## Writing again adds — but not everything merges
 
 Repeating `note write` with an existing title adds observations, relations, and

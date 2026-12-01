@@ -16,6 +16,10 @@ import (
 // FileName is the per-bundle vocabulary file.
 const FileName = "ritari.yaml"
 
+// ArchiveDir is the subdirectory of a directory that holds its archived notes
+// (§5.6), so no type may use it as its directory.
+const ArchiveDir = "archive"
+
 // Type is one entry in a vocabulary.
 type Type struct {
 	Name    string
@@ -112,6 +116,9 @@ func parse(data []byte) (*Vocab, error) {
 		}
 		if dir == "sources" {
 			return nil, fmt.Errorf("type %q: dir %q is reserved for raw material", name, dir)
+		}
+		if dir == ArchiveDir {
+			return nil, fmt.Errorf("type %q: dir %q is reserved for archived notes", name, dir)
 		}
 		if other, ok := byDir[dir]; ok {
 			return nil, fmt.Errorf("types %q and %q both use dir %q", other, name, dir)
