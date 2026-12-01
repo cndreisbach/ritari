@@ -10,7 +10,7 @@ stdout '^author: human:me@example.com$'
 grep '^author: human:me@example.com$' config.yaml
 
 exec rit install skills
-stdout '^installed: \[ritari, ritari-ingest, ritari-reflect\]$'
+stdout '^installed: \[ritari, ritari-dream, ritari-ingest\]$'
 stdout '^outdated: \[\]$'
 exists .agents/skills/ritari/SKILL.md
 exists .agents/skills/ritari/references/writing.md

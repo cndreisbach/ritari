@@ -21,7 +21,7 @@ Requirement words (MUST, SHOULD, MAY) are used in their usual sense.
 | `ritari.yaml` | the per-bundle configuration file name (§4.5) |
 | `RITARI_CONFIG`, `RITARI_PROJECT`, `RITARI_OUTPUT`, `RITARI_AGENT` | environment variables (§9) |
 | `<config-dir>/ritari/config.yaml` | the project registry location (§9.3) |
-| `ritari`, `ritari-ingest`, `ritari-reflect` | the agent skills (§11) |
+| `ritari`, `ritari-dream`, `ritari-ingest` | the agent skills (§11) |
 
 ---
 
@@ -1961,7 +1961,7 @@ implementer's.
    decide"), being asked to remember or record something, picking up earlier work or a task,
    writing the day's notes, and checking or cleaning up a knowledge base.
    `SKILL.md`: a table of its references and when to read each; that ingesting material and
-   consolidating daily notes are the other two skills; that an agent with native Ritari tools
+   consolidating memory (dreaming) are the other two skills; that an agent with native Ritari tools
    (such as the Pi package's, §13) prefers them over the CLI for what they support and falls
    back to `rit` for the rest, the CLI examples being that fallback; a session's shape (start with `brief`,
    or with its output when a hook already ran it; work, keeping a task only for an ongoing effort that needs resumption context; finish by
@@ -2069,18 +2069,36 @@ implementer's.
    descriptor (`--source "Email from …, 2026-07-29"`); raw material kept in `sources/` is
    cited by bundle path (`/sources/<file>`); `sources/` rules (never `.md`, never hidden
    directories); hedge inferences; do not re-ingest.
-3. **`ritari-reflect`** (consolidation). Its description covers being asked to reflect on,
-   consolidate, or review recent work, and scheduled reflection. Daily notes accumulate;
-   reflection turns them into durable memory. When to run (end of session, on a schedule,
-   after compaction). Workflow: gather (`recent`, `brief` over several days, open threads,
-   active tasks), evaluate (will this still be true next month? durability not importance),
-   promote (observations on **typed** notes, cited with a link to the day, search first,
-   additive), log (record the reflection in today's note). Resolving open threads. **Never
-   rewrite daily notes** (they are the raw record). Guidelines: distil, be selective, prefer
-   updating over creating, propose merging notes that cover the same thing (`note merge`;
-   `survey` lists candidates),
-   flag uncertainty, archive what is superseded, run lint
-   occasionally (per `references/lint.md`).
+3. **`ritari-dream`** (consolidation). Its description covers being asked to dream, reflect,
+   consolidate, compact, or deduplicate memory, or to review recent work, and a scheduled dream
+   or reflection. Two depths, with when to run each: a **light pass** (end of session, after
+   compaction, daily) promotes recent daily notes into durable memory, and a **deep pass**
+   (weekly, when asked to dream, or when `survey` lists candidates) also merges, condenses, and
+   archives. `SKILL.md` teaches the light pass: gather (`recent`, `brief` over several days,
+   open threads, active tasks), evaluate (will this still be true next month? durability not
+   importance), promote (observations on **typed** notes, cited with a link to the day, search
+   first, additive), log (record it in today's note); resolving open threads; **never rewrite
+   daily notes** (they are the raw record); guidelines: distil, be selective, prefer updating
+   over creating, propose merging notes that cover the same thing (`note merge`; `survey` lists
+   candidates), flag uncertainty, archive what is superseded, run lint occasionally (per
+   `references/lint.md`).
+   - **`references/deep.md`** (read before a deep pass). The goal: fewer notes that say what is
+     true now, with history kept by the archive, sources, `log.md`, and version control. Gate
+     and window (find the last dream by its `dream` observations; a light pass suffices if a
+     deep one ran within the week and little changed; start version-controlled bundles from a
+     clean tree); run a light pass first; survey (`survey`, `lint`), picking at most five groups
+     that recur, are durable, and are not already consolidated; read every note in a group in
+     full, then merge (`note merge`, `--dry-run` first), condense (rewrite the Observations
+     section with `replace_section` and `--expect-hash`, one current fact per line, folding a
+     history into an outcome and keeping every citation), archive finished notes once their
+     outcome is recorded, settle or keep stale open threads, and link related notes. Rules:
+     never rewrite daily notes; never merge or condense away a decision (supersede it and
+     archive the old one); propose rather than change a `human-reviewed` note; keep provenance;
+     at most five groups, and ask before archiving more than ten notes; mark inferred patterns
+     and keep them out of the notes. With a person present, show the plan and apply what is
+     approved; on a schedule, do only additive work and leave the rest as `open-thread`
+     proposals on the daily note, which `brief` surfaces. Record the dream in today's note with
+     `dream` observations and run lint.
 
 ---
 

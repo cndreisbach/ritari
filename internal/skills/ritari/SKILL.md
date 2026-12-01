@@ -36,8 +36,9 @@ moment named here, not before.
 | run `rit lint`, or check or clean up a knowledge base | `references/lint.md`: which findings to fix and which to ask about |
 
 Two jobs have their own skills: **`ritari-ingest`** for turning a document,
-transcript, email, or page into notes, and **`ritari-reflect`** for
-consolidating recent daily notes into durable ones.
+transcript, email, or page into notes, and **`ritari-dream`** for
+consolidating memory: promoting recent daily notes into durable ones, and
+merging, condensing, and archiving notes that have piled up.
 
 ## A session
 
