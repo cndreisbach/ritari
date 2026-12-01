@@ -21,7 +21,7 @@ sources:
   - id: "6"
     resource: https://docs.openclaw.ai/concepts/dreaming
     title: OpenClaw, Dreaming
-generated: {by: claude-code, at: 2026-12-01T18:29:08Z}
+generated: {by: claude-code, at: 2026-12-01T18:30:29Z}
 priority: high
 state: accepted
 ---
@@ -99,6 +99,7 @@ do this).
 - [idea] Borrowed from generative dreaming — association: link notes that share themes but aren't linked [^3] [^4] [^5] [^6]
 - [outcome] All three CLI prerequisites shipped: archive subdirectories (v5.0.0), note merge and delete --redirect-to (v5.1.0), rit survey (v5.2.0) [^2]
 - [next-step] Write the ritari-dream skill; first settle the open thread on renaming ritari-reflect versus a fourth skill [^2]
+- [outcome] Clinton chose to rename ritari-reflect to ritari-dream, resolving the open thread [^2]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
@@ -107,6 +108,7 @@ do this).
 - depends_on [rit survey](/ideas/rit-survey.md)
 - revisits [Skill set after routing review](/decisions/skill-set-after-routing-review.md)
 - relates_to [Provenance and lifecycle lint rules](/ideas/provenance-and-lifecycle-lint-rules.md)
+- decided_by [ritari-dream replaces ritari-reflect](/decisions/ritari-dream-replaces-ritari-reflect.md)
 
 [^1]: [GitHub issue 23](https://github.com/cndreisbach/ritari/issues/23)
 [^2]: Clinton, development session 2026-12-01

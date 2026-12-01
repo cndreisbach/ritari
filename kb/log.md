@@ -35,6 +35,10 @@
 * **Create**: [Implement rit survey](/tasks/implement-rit-survey.md)
 * **Update**: [rit survey](/ideas/rit-survey.md)
 * **Update**: [Implement rit survey](/tasks/implement-rit-survey.md)
+* **Create**: [ritari-dream replaces ritari-reflect](/decisions/ritari-dream-replaces-ritari-reflect.md)
+* **Create**: [Write the ritari-dream skill](/tasks/write-the-ritari-dream-skill.md)
+* **Update**: [Write the ritari-dream skill](/tasks/write-the-ritari-dream-skill.md)
+* **Update**: [ritari-dream replaces ritari-reflect](/decisions/ritari-dream-replaces-ritari-reflect.md)
 
 ## 2026-11-06
 
