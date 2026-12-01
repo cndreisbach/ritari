@@ -12,7 +12,9 @@ sources:
   - id: "3"
     resource: https://openknowledge.ai/docs/plugins/okf
     title: OpenKnowledge OKF plugin rules
-generated: {by: claude-code, at: 2026-10-18T18:38:31Z}
+  - id: "4"
+    resource: Clinton, development session 2026-12-01
+generated: {by: claude-code, at: 2026-12-01T17:14:22Z}
 priority: medium
 state: proposed
 ---
@@ -26,10 +28,13 @@ state: proposed
 - [idea] Check the shape of usage_window, and of title, description, resource, and tags (OpenKnowledge's frontmatter-recommended) [^3]
 - [open-thread] rit makes a known field with the wrong shape (title: {a: b}) unparseable, an error that hides the note, but OKF only requires parseable YAML and a type; should wrong shapes be warnings instead? [^3]
 - [decision] Resolved the shape open thread: malformed known fields become warnings (tasks/treat-malformed-frontmatter-fields-as-warnings) [^1]
+- [context] Condensing observations can leave a source nothing cites; the sources-never-cited rule here would catch it [^4]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
+- relates_to [Ritari dream skill](/ideas/ritari-dream-skill.md)
 
 [^1]: Clinton, development session 2026-10-18
 [^2]: [W4G1/okf](https://github.com/W4G1/okf)
 [^3]: [OpenKnowledge OKF plugin rules](https://openknowledge.ai/docs/plugins/okf)
+[^4]: Clinton, development session 2026-12-01

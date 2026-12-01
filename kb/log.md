@@ -3,6 +3,15 @@
 ## 2026-12-01
 
 * **Create**: [2026-12-01](/daily/2026-12-01.md)
+* **Create**: [Ritari dream skill](/ideas/ritari-dream-skill.md)
+* **Update**: [Ritari dream skill](/ideas/ritari-dream-skill.md)
+* **Create**: [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
+* **Create**: [rit survey](/ideas/rit-survey.md)
+* **Update**: [Roadmap](/projects/roadmap.md)
+* **Update**: [Note merge and delete with redirect](/ideas/note-merge-and-delete-with-redirect.md)
+* **Update**: [Allow nested type directories](/ideas/allow-nested-type-directories.md)
+* **Update**: [Provenance and lifecycle lint rules](/ideas/provenance-and-lifecycle-lint-rules.md)
+* **Update**: [2026-12-01](/daily/2026-12-01.md)
 
 ## 2026-11-06
 
