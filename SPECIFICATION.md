@@ -2077,7 +2077,9 @@ implementer's.
    archives. `SKILL.md` teaches the light pass: gather (`recent`, `brief` over several days,
    open threads, active tasks), evaluate (will this still be true next month? durability not
    importance), promote (observations on **typed** notes, cited with a link to the day, search
-   first, additive), log (record it in today's note); resolving open threads; **never rewrite
+   first, additive), log (record it in today's note); resolving open threads (record the outcome,
+   then remove a settled `open-thread` line from a typed note, including its newline, but never
+   from a daily note); **never rewrite
    daily notes** (they are the raw record); guidelines: distil, be selective, prefer updating
    over creating, propose merging notes that cover the same thing (`note merge`; `survey` lists
    candidates), flag uncertainty, archive what is superseded, run lint occasionally (per
