@@ -889,10 +889,12 @@ An append-only, newest-day-first change history:
   the day's group. Groups are separated by blank lines.
 - Entry: `* **<Action>**: <subject>` plus ` (<detail>)` if there is a detail.
   Subject is a bundle-absolute link `[Title](/<id>.md)` (title falls back to the ID),
-  except for `Delete`, whose subject is the bare concept ID (it would not resolve).
-- Actions: `Create`, `Update`, `Delete`, `Move` (detail `was <old id>`, subject is the
-  new ID), `Archive`, `Restore` (each with detail `was <old id>` when it moved the
-  note, the subject being its new ID).
+  except for `Delete` and `Merge`, whose subject is the bare concept ID (it would not
+  resolve).
+- Actions: `Create`, `Update`, `Delete` (detail `redirected to <id>` with
+  `--redirect-to`), `Move` (detail `was <old id>`, subject is the new ID), `Archive`,
+  `Restore` (each with detail `was <old id>` when it moved the note, the subject being
+  its new ID), `Merge` (subject the merged-away note's bare ID, detail `into <id>`).
 - An event is **skipped** if an identical rendered bullet is already present in
   today's group, so repeated no-op writes do not pile up lines.
 - Reading: the entries of a given date are recoverable by parsing these bullets
@@ -950,7 +952,9 @@ appearance:
 
 Lines: `- [Title](/<id>.md) — <action>` (action past tense: `created`, `updated`,
 `moved`; other actions are the lower-cased action name, e.g. `archive`, `restore`),
-and for deletions `- <id> — deleted` (named, not linked). Note the action trails the
+and for deletions `- <id> — deleted` (named, not linked). A `Merge` event counts as a
+deletion whose entry reads `- <id> — merged into [Title](/<into id>.md)`, or `- <id> —
+merged into <into id>` when that note no longer exists. Note the action trails the
 link so the line is a real link (a graph edge) but **not** a typed relation. An entry
 whose concept no longer exists at refresh time (deleted or moved after that day) keeps
 its historical action but is named, not linked: `- <id> — <action>`. Archived concepts
@@ -1202,7 +1206,8 @@ nothing nests.
 | `note verify` | record an independent confirmation |
 | `note move` | relocate, rewriting inbound links |
 | `note archive` / `note unarchive` | retire / restore |
-| `note delete` | remove, reporting broken links |
+| `note delete` | remove, reporting broken links, or redirecting them to another note |
+| `note merge` | fold one note into another, redirect links to it, and remove it |
 | `search` | text + structured filters |
 | `context` | follow links outward from a note |
 | `daily` | open or write a day's note |
@@ -1466,7 +1471,7 @@ explicit `[]` if none). Text: `Moved A -> B`, then
 
 `move` is the **only** correct way to relocate a note.
 
-### 9.10 `note archive`, `note unarchive`, `note delete`
+### 9.10 `note archive`, `note unarchive`, `note delete`, `note merge`
 
 - `archive`/`unarchive` take a ref. Archiving an archived note errors `<id> is already
   archived`; unarchiving a live one errors `<id> is not archived`. Sets/removes
@@ -1483,6 +1488,61 @@ explicit `[]` if none). Text: `Moved A -> B`, then
   file, and records a `Delete`. Result: `success`, `status: deleted`, `id`, `path`,
   `broke_links_in` (IDs; explicit `[]` if none). Text additionally prints
   `Broke N inbound link(s): …` and a hint that archiving would have kept them working.
+- `delete <ref> --redirect-to <ref2>` first **redirects** to the note `ref2` resolves to
+  (§5.1; the same note errors `cannot redirect <id> to itself`): every note that links to
+  the deleted note or cites it as a source (as `move` collects them, §9.9) has those links
+  and source resources rewritten to `/<target id>.md`, keeping any fragment, as `move`
+  does. A link whose text was the deleted note's title takes the target's title; in the
+  target itself, relation lines (§3.5) to the deleted note are removed rather than becoming
+  relations to itself (a Relations section left empty goes too); and relation lines that
+  now repeat one another exactly are collapsed into one. The `Delete` event's detail is
+  `redirected to <target id>`. Result additionally: `redirected_to` and
+  `redirected_links_in` (sorted IDs; explicit `[]` if none), with `broke_links_in` `[]`.
+  Text: `Redirected links to <id> in N note(s): …` when any.
+
+```
+rit note merge <from> <into> [--dry-run]
+```
+
+`merge` folds the note `from` into the note `into`, redirects links to `from`, and
+deletes `from`. It is lossless: everything `from` held ends up in `into`, which the
+agent can condense afterwards with `note edit`.
+
+- Errors: the same note (`cannot merge <id> into itself`); either a daily note (`daily
+  notes cannot be merged; promote what matters to a typed note instead`); a live `from`
+  into an archived `into` (`<into> is archived; restore it (rit note unarchive <into>)
+  before merging a live note into it`).
+- **Links.** `from`'s own relative in-bundle links become bundle-absolute, and its links
+  to itself point at `into`. In `into`, relation lines to `from` are removed and its other
+  links to `from` point at itself.
+- **Sources.** Each of `from`'s sources is added to `into`'s as a single `--source` would
+  be (§3.7): an equal source reuses its id, a new one gets the next free id. Every
+  citation of a `from` source (in observations and in prose) is renumbered to that id.
+- **Observations.** Each of `from`'s observations is added to `into` with its own
+  (renumbered) citations, by the additive-merge rules of §5.3: one whose text matches an
+  existing observation unions its citations into that line instead.
+- **Relations.** `from`'s relation-section lines are added unless already present;
+  relations to `into` are dropped.
+- **Prose.** If `from` has a document (§5.7) it is appended to the end of `into`'s
+  document, before its Observations and Relations sections, under the heading `# <from
+  title>` (`# From <title>` when the title is `Observations` or `Relations`), separated by
+  a blank line.
+- **Frontmatter.** `into` keeps its title, type, description, resource, `verified`, and
+  every other key; its tags gain `from`'s; a blank description or resource takes
+  `from`'s. Keys `from` has that `into` lacks are not carried over and are named in a
+  warning: `<into> keeps its own frontmatter; not carried over from <from>: <keys>`.
+  `generated` is restamped when the content changed. Screen warnings (§8.1) apply as for
+  any write.
+- Then every other note that links to `from` or cites it as a source is redirected to
+  `into` exactly as `delete --redirect-to` does, and `from`'s file is removed. Recorded as
+  `Merge` (subject `from`'s bare ID, detail `into <into id>`) and `Update` of `into`.
+- Result: `success`, `status: merged`, `from`, `into`, `path` (of `into`),
+  `added_observations`, `added_relations`, `added_sources`, `rewrote_links_in` (sorted
+  IDs; explicit `[]` if none), `warning` when there is one. Text: `Merged <from> into
+  <into> (+N obs, +N rel, +N sources)`, then `Rewrote links in N note(s): …` when any.
+- `--dry-run` writes and records nothing; the result has `status: dry-run`, no `path`, and
+  `rendered` (the merged `into` file), and `rewrote_links_in` names the notes that would
+  change.
 
 ### 9.11 `search`
 
@@ -1865,7 +1925,9 @@ implementer's.
    ways to address a note). Editing and moving, and that **`move` is the only correct way to
    relocate a note**; the difference between `note edit`'s *set* semantics and `note write`'s
    *merge* semantics for frontmatter flags; the body ops, including `replace_body`,
-   `note view --body`, `--dry-run`, and `--expect-hash`; updating a source with `--source-id`; archive rather than delete. Projects and their
+   `note view --body`, `--dry-run`, and `--expect-hash`; updating a source with `--source-id`; archive rather than delete; `note merge` to fold
+   one note into another (lossless, links redirected, the merged note deleted; preview with
+   `--dry-run`) and `delete --redirect-to` to retire a note in favor of another. Projects and their
    resolution order. Housekeeping (`index`, `index --check`; never hand-edit generated files).
    Principles: files are the source of truth; search before writing; one fact per
    observation; link generously.
@@ -1927,7 +1989,8 @@ implementer's.
      `archive-location` for an archived note outside `archive/` (the move the message names).
      For every other finding, present 2–4 concrete options with consequences using the
      harness's structured multiple-choice tool if available, else a numbered list — with
-     per-rule guidance for `orphan`, `duplicate-title`, `unknown-type`/`unknown-category`,
+     per-rule guidance for `orphan`, `duplicate-title` (merge with `note merge`, rename, or
+     leave), `unknown-type`/`unknown-category`,
      `dangling-link` (in a daily note's `# Touched`, refresh that day rather than editing; in a
      source's footnote, update the source by id),
      `stale-verification`, `malformed-field`, `reserved-casing`, `archive-location` for a live
@@ -1957,7 +2020,8 @@ implementer's.
    promote (observations on **typed** notes, cited with a link to the day, search first,
    additive), log (record the reflection in today's note). Resolving open threads. **Never
    rewrite daily notes** (they are the raw record). Guidelines: distil, be selective, prefer
-   updating over creating, flag uncertainty, archive what is superseded, run lint
+   updating over creating, propose merging notes that cover the same thing (`note merge`),
+   flag uncertainty, archive what is superseded, run lint
    occasionally (per `references/lint.md`).
 
 ---
@@ -2051,6 +2115,12 @@ machine mode.)
     for byte and a warning on stderr, escaped; `daily` marks its note; and `brief` omits a
     comment, a link title, an `alt` attribute, an unused `[//]: #` definition, and a
     zero-width space from a daily note and a task description while marking both.
+21. **Merge.** `note merge` of a note into another with a shared observation, its own source,
+    a relation to the target, and a `state` key: the shared observation cites both sources,
+    the new one cites the renumbered source, the relation between the two is gone, the
+    warning names `state`, a note that linked to both now has one relation to the target,
+    the merged note is gone, and the day's `# Touched` reads `merged into`. `note delete
+    --redirect-to` rewrites links to the deleted note, retitled, and breaks none.
 
 ## 13. Pi package (`pi-ritari`)
 

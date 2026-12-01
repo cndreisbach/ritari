@@ -23,6 +23,7 @@ const (
 	ActMove    = "Move"
 	ActArchive = "Archive"
 	ActRestore = "Restore"
+	ActMerge   = "Merge"
 )
 
 // Event is one change-log entry.
@@ -36,7 +37,7 @@ type Event struct {
 // Bullet renders the event as a log line.
 func (e Event) Bullet() string {
 	subject := e.ID
-	if e.Action != ActDelete {
+	if e.Action != ActDelete && e.Action != ActMerge {
 		title := e.Title
 		if title == "" {
 			title = e.ID

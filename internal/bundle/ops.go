@@ -327,22 +327,44 @@ func SetArchived(root string, env Env, ref string, archived bool) (Result, error
 type DeleteResult struct {
 	Result
 	BrokeLinksIn []string
+	// RedirectedTo is the note inbound links now point at, if any.
+	RedirectedTo      string
+	RedirectedLinksIn []string
 }
 
-// Delete implements `note delete` (§9.10).
-func Delete(root string, env Env, ref string) (DeleteResult, error) {
+// Delete implements `note delete` (§9.10). With redirectTo, links and sources
+// that pointed at the note are pointed at that note instead.
+func Delete(root string, env Env, ref, redirectTo string) (DeleteResult, error) {
 	var res DeleteResult
 	err := Update(root, env, func(b *Bundle) ([]Event, error) {
 		c, err := b.Resolve(ref)
 		if err != nil {
 			return nil, err
 		}
+		var target *Concept
+		if redirectTo != "" {
+			if target, err = b.Resolve(redirectTo); err != nil {
+				return nil, err
+			}
+			if target.ID == c.ID {
+				return nil, fmt.Errorf("cannot redirect %s to itself", c.ID)
+			}
+		}
 		inbound := others(b.Graph().In[c.ID], c.ID)
+		res = DeleteResult{Result: Result{Status: "deleted", ID: c.ID, Path: b.Abs(c.Path)}, BrokeLinksIn: inbound, RedirectedLinksIn: []string{}}
+		e := Event{Action: ActDelete, ID: c.ID}
+		if target != nil {
+			ids := others(referrers(b, c.ID), c.ID)
+			if err := b.redirect(c.ID, target.ID, ids); err != nil {
+				return nil, err
+			}
+			res.BrokeLinksIn, res.RedirectedTo, res.RedirectedLinksIn = []string{}, target.ID, ids
+			e.Detail = "redirected to " + target.ID
+		}
 		if err := os.Remove(b.Abs(c.Path)); err != nil {
 			return nil, err
 		}
-		res = DeleteResult{Result: Result{Status: "deleted", ID: c.ID, Path: b.Abs(c.Path)}, BrokeLinksIn: inbound}
-		return []Event{{Action: ActDelete, ID: c.ID}}, nil
+		return []Event{e}, nil
 	})
 	return res, err
 }
@@ -479,9 +501,19 @@ func rewriteLinks(file string, fn func(href string) (string, bool)) error {
 	if err != nil {
 		return err
 	}
-	n, err := note.Parse(data)
+	out, err := rewriteData(data, fn)
 	if err != nil {
 		return err
+	}
+	_, err = writeIfChanged(file, out)
+	return err
+}
+
+// rewriteData is rewriteLinks on a concept file's bytes.
+func rewriteData(data []byte, fn func(href string) (string, bool)) ([]byte, error) {
+	n, err := note.Parse(data)
+	if err != nil {
+		return nil, err
 	}
 	text := string(data)
 	for _, l := range note.Links(n.Body) {
@@ -494,7 +526,7 @@ func rewriteLinks(file string, fn func(href string) (string, bool)) error {
 	}
 	out := []byte(text)
 	if n, err = note.Parse(out); err != nil {
-		return err
+		return nil, err
 	}
 	changed := false
 	for i, s := range n.FM.Sources {
@@ -509,6 +541,70 @@ func rewriteLinks(file string, fn func(href string) (string, bool)) error {
 	if changed {
 		out = note.Render(n)
 	}
-	_, err = writeIfChanged(file, out)
-	return err
+	return out, nil
+}
+
+// retarget maps links, written in the note ownerID, that point at the concept
+// from to the concept to, keeping any fragment.
+func retarget(ownerID, from, to string) func(href string) (string, bool) {
+	return func(href string) (string, bool) {
+		if target, ok := note.ResolveLink(href, ownerID); ok && target == from {
+			return "/" + to + ".md" + fragment(href), true
+		}
+		return "", false
+	}
+}
+
+// redirect points every link and source in the notes ids at from to the
+// concept to instead. A link whose text was from's title takes to's title. A
+// note that is to itself loses its relations to from rather than gaining
+// relations to itself.
+func (b *Bundle) redirect(from, to string, ids []string) error {
+	var oldText, newText string
+	if c, ok := b.Get(from); ok {
+		oldText = "[" + escapeLinkText(c.Title()) + "](/" + to + ".md"
+	}
+	if c, ok := b.Get(to); ok {
+		newText = "[" + escapeLinkText(c.Title()) + "](/" + to + ".md"
+	}
+	for _, id := range ids {
+		c, ok := b.Get(id)
+		if !ok {
+			continue
+		}
+		if id == to {
+			n := c.Note
+			body, dropped := note.DropRelationsTo(n.EditableBody(), id, from)
+			if dropped > 0 {
+				n.Body = body
+				if err := b.saveNote(c.Path, n); err != nil {
+					return err
+				}
+			}
+		}
+		file := b.Abs(c.Path)
+		if err := rewriteLinks(file, retarget(id, from, to)); err != nil {
+			return err
+		}
+		data, err := os.ReadFile(file)
+		if err != nil {
+			return err
+		}
+		if oldText != "" && newText != "" {
+			data = []byte(strings.ReplaceAll(string(data), oldText, newText))
+		}
+		// Two relations that now say the same thing become one.
+		n, err := note.Parse(data)
+		if err != nil {
+			return err
+		}
+		if body, removed := note.DedupeRelations(n.EditableBody()); removed > 0 {
+			n.Body = body
+			data = note.Render(n)
+		}
+		if _, err := writeIfChanged(file, data); err != nil {
+			return err
+		}
+	}
+	return nil
 }

@@ -1,0 +1,46 @@
+# Scenario 30: merge folds one note into another; delete --redirect-to points links elsewhere.
+exec rit project init work $WORK/kb --default
+exec rit note write --title Routing --type decision --obs 'decision: Ship three skills' --source 'Session A'
+exec rit note write --title 'Routing notes' --type decision --obs 'context: Descriptions decide routing' --obs 'decision: Ship three skills' --source 'Session B' --rel 'relates_to: Routing' --meta state=open
+exec rit note write --title 'Skill roadmap' --type project --rel 'includes: Routing notes' --rel 'includes: Routing'
+
+exec rit note merge 'Routing notes' Routing --dry-run
+stdout '^status: dry-run$'
+stdout '^rewrote_links_in: \[projects/skill-roadmap\]$'
+exists kb/decisions/routing-notes.md
+
+exec rit note merge 'Routing notes' Routing
+stdout '^status: merged$'
+stdout '^from: decisions/routing-notes$'
+stdout '^into: decisions/routing$'
+stdout '^added_observations: 1$'
+stdout '^added_sources: 1$'
+stdout '^rewrote_links_in: \[projects/skill-roadmap\]$'
+stdout '^warning: .*not carried over from decisions/routing-notes: state'
+! exists kb/decisions/routing-notes.md
+grep '^- \[decision\] Ship three skills \[\^1\] \[\^2\]$' kb/decisions/routing.md
+grep '^- \[context\] Descriptions decide routing \[\^2\]$' kb/decisions/routing.md
+! grep 'relates_to' kb/decisions/routing.md
+grep -count=1 'includes \[Routing\]\(/decisions/routing.md\)' kb/projects/skill-roadmap.md
+grep 'Merge\*\*: decisions/routing-notes \(into decisions/routing\)' kb/log.md
+
+exec rit daily --note 'Merged routing notes.'
+grep '^- decisions/routing-notes — merged into \[Routing\]\(/decisions/routing.md\)$' kb/daily/2026-07-29.md
+
+! exec rit note merge Routing Routing
+stderr 'cannot merge decisions/routing into itself'
+
+# delete --redirect-to
+exec rit note write --title 'Old plan' --type note --obs 'a: b'
+exec rit note write --title Plan --type note --rel 'replaces: Old plan'
+exec rit note write --title Reader --type note --rel 'reads: Old plan'
+exec rit note delete 'Old plan' --redirect-to Plan
+stdout '^redirected_to: notes/plan$'
+stdout '^redirected_links_in: \[notes/plan, notes/reader\]$'
+stdout '^broke_links_in: \[\]$'
+grep '^- reads \[Plan\]\(/notes/plan.md\)$' kb/notes/reader.md
+! grep 'replaces' kb/notes/plan.md
+exec rit lint --rule dangling-link
+stdout '^warnings: 0$'
+
+okflint kb

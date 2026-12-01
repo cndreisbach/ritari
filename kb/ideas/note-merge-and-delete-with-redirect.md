@@ -11,7 +11,7 @@ sources:
     title: W4G1/okf
   - id: "3"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T17:14:22Z}
+generated: {by: claude-code, at: 2026-12-01T18:09:22Z}
 priority: high
 state: accepted
 ---
@@ -22,10 +22,12 @@ state: accepted
 - [context] lint flags duplicate-title and the ritari-lint skill suggests merging, but no command does it; agents create near-duplicates often [^1] [^2]
 - [open-thread] How should narrative prose combine: append it, or refuse when both notes have prose and leave that to the agent? [^1] [^2]
 - [context] First of the CLI changes behind the Ritari dream skill; merging keeps each observation's own source, which is hard to do by hand [^3]
+- [outcome] Clinton resolved the prose open thread: append the merged note's prose under a heading [^3]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
 - supports [Ritari dream skill](/ideas/ritari-dream-skill.md)
+- decided_by [Note merge deletes the merged note and keeps its prose](/decisions/note-merge-deletes-the-merged-note-and-keeps-its-prose.md)
 
 [^1]: Clinton, development session 2026-10-18
 [^2]: [W4G1/okf](https://github.com/W4G1/okf)

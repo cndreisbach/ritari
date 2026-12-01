@@ -145,7 +145,8 @@ is stored as `human:you@example.com`, so a person is never mistaken for an agent
 | `rit note move` | Move a note, rewriting every link to it |
 | `rit note archive` / `unarchive` | Retire a note into its directory's `archive/`, keeping it linkable |
 | `rit note verify` | Record that someone checked a note |
-| `rit note delete` | Delete a note, reporting the links it breaks |
+| `rit note delete` | Delete a note, reporting the links it breaks (or `--redirect-to` another note) |
+| `rit note merge` | Fold one note into another, redirect links to it, and delete it |
 | `rit search` | Search by text, type, tags, observation category, relation, or any frontmatter field |
 | `rit context` | Follow links outward from a note |
 | `rit daily` | Read or write today's (or any day's) note |

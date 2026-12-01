@@ -6,9 +6,9 @@ tags: [lifecycle, archive, navigation]
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T17:19:28Z}
+generated: {by: claude-code, at: 2026-12-01T18:01:10Z}
 priority: high
-state: accepted
+state: done
 ---
 
 `rit note archive` moves the note into an `archive/` subdirectory of the directory
@@ -60,6 +60,7 @@ rewritten exactly as `rit note move` rewrites them today.
 - [open-thread] Archiving onto an existing archive/<slug>: refuse, or add a suffix? [^1]
 - [open-thread] Should note write's title lookup skip archived notes, so a new note can reuse a retired title instead of adding to the archived one? [^1]
 - [outcome] Clinton resolved the open threads: breaking change, collisions error, writes skip archived notes [^1]
+- [outcome] Shipped in PR 27 (v5.0.0) [^1]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)

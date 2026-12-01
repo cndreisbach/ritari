@@ -38,9 +38,10 @@ Per-rule guidance:
 
 - **`orphan`** (no links in or out): link it to related notes (name which),
   archive it if it's stale, or leave it.
-- **`duplicate-title`**: merge into one note (say which survives and what moves
-  over), rename one with `note edit --title` (the ID doesn't change), or leave
-  both if they're genuinely different.
+- **`duplicate-title`**: merge into one note with `rit note merge <from> <into>`
+  (say which survives; `--dry-run` shows the result, and the merged note is
+  deleted with its links redirected), rename one with `note edit --title` (the
+  ID doesn't change), or leave both if they're genuinely different.
 - **`unknown-type` / `unknown-category`**: change the note's type (move it to
   the declared type's directory), add the type to `ritari.yaml` (start from
   `rit types --yaml`; a declared list *replaces* the defaults), or leave it.

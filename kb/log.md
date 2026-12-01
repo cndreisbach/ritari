@@ -28,6 +28,9 @@
 * **Move**: [Store whole documents in Ritari](/tasks/archive/store-whole-documents-in-ritari.md) (was tasks/store-whole-documents-in-ritari)
 * **Move**: [Test against the upstream OKF example bundles](/tasks/archive/test-against-the-upstream-okf-example-bundles.md) (was tasks/test-against-the-upstream-okf-example-bundles)
 * **Move**: [Treat malformed frontmatter fields as warnings](/tasks/archive/treat-malformed-frontmatter-fields-as-warnings.md) (was tasks/treat-malformed-frontmatter-fields-as-warnings)
+* **Create**: [Note merge deletes the merged note and keeps its prose](/decisions/note-merge-deletes-the-merged-note-and-keeps-its-prose.md)
+* **Create**: [Implement note merge and delete redirect](/tasks/implement-note-merge-and-delete-redirect.md)
+* **Update**: [Implement note merge and delete redirect](/tasks/implement-note-merge-and-delete-redirect.md)
 
 ## 2026-11-06
 

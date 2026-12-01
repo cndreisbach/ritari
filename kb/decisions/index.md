@@ -8,6 +8,7 @@
 * [JSON output](/decisions/json-output.md) - Add rit --output json as newline-delimited JSON documents mirroring the flat YAML stream.
 * [Link titles are scanned, not flagged](/decisions/link-titles-are-scanned-not-flagged.md) - Link titles and unused reference definitions are scanned for instructions but are not hidden-content on their own.
 * [Mark notes by their worst hidden finding](/decisions/mark-notes-by-their-worst-hidden-finding.md) - Results that return note content carry hidden: hidden-instruction or hidden-content, omitted when the note is clean.
+* [Note merge deletes the merged note and keeps its prose](/decisions/note-merge-deletes-the-merged-note-and-keeps-its-prose.md) - rit note merge folds one note into another losslessly, redirects links, and deletes the merged-away note; delete --redirect-to ships with it.
 * [Pi extension scope](/decisions/pi-extension-scope.md) - Build only the parts of a Pi extension a skill cannot do; no auto-triggered memory writes.
 * [pi-ritari lives in this repo](/decisions/pi-ritari-lives-in-this-repo.md) - Ship the Pi extension as pi-ritari/ in the Ritari repo, named pi-ritari on npm, with its version coupled to the CLI release tag.
 * [Raw reads warn on stderr](/decisions/raw-reads-warn-on-stderr.md) - note view and read keep stdout byte for byte and print a one-line hidden-content warning on stderr.
