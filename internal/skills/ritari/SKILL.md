@@ -36,8 +36,9 @@ moment named here, not before.
 | run `rit lint`, or check or clean up a knowledge base | `references/lint.md`: which findings to fix and which to ask about |
 
 Two jobs have their own skills: **`ritari-ingest`** for turning a document,
-transcript, email, or page into notes, and **`ritari-reflect`** for
-consolidating recent daily notes into durable ones.
+transcript, email, or page into notes, and **`ritari-dream`** for
+consolidating memory: promoting recent daily notes into durable ones, and
+merging, condensing, and archiving notes that have piled up.
 
 ## A session
 
@@ -174,6 +175,7 @@ rit context decisions/auth-uses-jwt --depth 2   # follow links outward
 
 ```
 rit note edit tasks/ship-v2 --op replace_section --section Steps --content="- [x] build"
+rit note edit projects/api-v2 --op remove_observation --find "open-thread: Who signs off?"
 rit note edit decisions/auth-uses-jwt --description "Updated summary."
 rit note edit decisions/auth-uses-jwt --source-id 2 --source-resource /references/auth-guide.md
 ```
@@ -182,7 +184,10 @@ Body ops: `append`, `prepend`, `find_replace` (`--find`, optional `--count`),
 `replace_section`, `insert_before_section`, `insert_after_section` (`--section`),
 `replace_body`, which replaces the document but keeps the frontmatter and
 the Observations and Relations sections, and `replace_narrative`, which
-replaces a daily note's narrative and keeps all its sections. `append` adds to
+replaces a daily note's narrative and keeps all its sections, and
+`remove_observation`, which removes the observation `--find` names, written as
+for `--obs` (citations and the category's case don't matter); use it to close an
+open thread once its outcome is recorded. `append` adds to
 the end of the document, above those sections, continuing its last paragraph
 or list; start the content with a blank line for a new paragraph.
 `rit note view --body` prints the

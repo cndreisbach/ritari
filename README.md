@@ -93,7 +93,7 @@ rit install skills --agent claude  # ~/.claude/skills
 
 There are three: `ritari` (the core skill, with reference files it reads
 before writing notes, tasks, and daily notes, and before linting),
-`ritari-ingest`, and `ritari-reflect`. Run `rit install skills` again after
+`ritari-ingest`, and `ritari-dream`. Run `rit install skills` again after
 upgrading: it adds missing files and warns about skills whose installed files
 differ from this version or that this version no longer ships.
 `rit install skills --force --cleanup` brings an install fully up to date.

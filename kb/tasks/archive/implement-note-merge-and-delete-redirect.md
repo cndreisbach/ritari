@@ -6,6 +6,7 @@ sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
 generated: {by: claude-code, at: 2026-12-01T18:22:57Z}
+archived: true
 priority: high
 state: done
 ---
@@ -36,7 +37,7 @@ state: done
 - [outcome] PR 28 merged into main (v5.1.0) [^1]
 
 # Relations
-- implements [Note merge and delete with redirect](/ideas/note-merge-and-delete-with-redirect.md)
+- implements [Note merge and delete with redirect](/ideas/archive/note-merge-and-delete-with-redirect.md)
 - decided_by [Note merge deletes the merged note and keeps its prose](/decisions/note-merge-deletes-the-merged-note-and-keeps-its-prose.md)
 
 [^1]: Clinton, development session 2026-12-01

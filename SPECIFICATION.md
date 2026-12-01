@@ -21,7 +21,7 @@ Requirement words (MUST, SHOULD, MAY) are used in their usual sense.
 | `ritari.yaml` | the per-bundle configuration file name (§4.5) |
 | `RITARI_CONFIG`, `RITARI_PROJECT`, `RITARI_OUTPUT`, `RITARI_AGENT` | environment variables (§9) |
 | `<config-dir>/ritari/config.yaml` | the project registry location (§9.3) |
-| `ritari`, `ritari-ingest`, `ritari-reflect` | the agent skills (§11) |
+| `ritari`, `ritari-dream`, `ritari-ingest` | the agent skills (§11) |
 
 ---
 
@@ -707,11 +707,12 @@ to retire something and `delete` is for mistakes.
 | `append` | add `content` and a newline at the end of the note's **document** (below): directly after its last line, before any Observations or Relations sections that follow it (one blank line separates `content` from them). When no such section follows, ensure the body ends in a newline, then add `content` and a newline. `content` is not separated from the line before it, so it continues a paragraph or list; start it with a blank line to begin a new paragraph |
 | `prepend` | `content`, newline, then the existing body |
 | `find_replace` | replace **all** occurrences of `find` (required, non-empty) with `content`; if `count` > 0 and the number of occurrences differs, error `expected N occurrences of "…", found M`; if none found, error saying the text was not found and that only the body (not frontmatter) is searched, pointing to `note write` for frontmatter fields |
-| `replace_section` | keep the heading line, replace the section's contents with a blank line, `content`, a blank line |
+| `replace_section` | keep the heading line, replace the section's contents with a blank line, `content`, a blank line; for a section headed `Observations` or `Relations` (case-insensitively), no blank line follows the heading and `content`'s leading and trailing blank lines are trimmed, as writes compose those sections (§5.3) |
 | `insert_before_section` | insert `content` and a blank line immediately before the heading |
 | `insert_after_section` | insert `content` and a blank line immediately after the section ends |
 | `replace_body` | replace the note's **document** with `content`, keeping everything structured (below) |
 | `replace_narrative` | daily notes only: replace the **narrative** (the prose before the first heading) with `content`, keeping every section (below) |
+| `remove_observation` | remove every observation (§3.4) that matches `find`, written as an `--obs` value (§5.2): the same category (compared case-insensitively) and the same text after the category, ignoring trailing source references. Lines outside Observations sections are never touched, and an Observations section left with only blank lines is removed. Errors: no `find` (`remove_observation requires --find (the observation, written as for --obs)`); non-empty `content` (`remove_observation takes no --content; --find names the observation to remove`); no match (`no observation matches "<find>" (looked for [<category>] <text> in the Observations sections)`); with `count` > 0, a different number of matches (`expected N observations matching "<find>", found M`) |
 
 Section ops require a section name (heading text, leading `#`s and spaces
 ignored, matched case-insensitively at any level); a missing name is an error
@@ -1961,7 +1962,7 @@ implementer's.
    decide"), being asked to remember or record something, picking up earlier work or a task,
    writing the day's notes, and checking or cleaning up a knowledge base.
    `SKILL.md`: a table of its references and when to read each; that ingesting material and
-   consolidating daily notes are the other two skills; that an agent with native Ritari tools
+   consolidating memory (dreaming) are the other two skills; that an agent with native Ritari tools
    (such as the Pi package's, §13) prefers them over the CLI for what they support and falls
    back to `rit` for the rest, the CLI examples being that fallback; a session's shape (start with `brief`,
    or with its output when a hook already ran it; work, keeping a task only for an ongoing effort that needs resumption context; finish by
@@ -1980,7 +1981,8 @@ implementer's.
    ways to address a note). Editing and moving, and that **`move` is the only correct way to
    relocate a note**; the difference between `note edit`'s *set* semantics and `note write`'s
    *merge* semantics for frontmatter flags; the body ops, including `replace_body`,
-   `note view --body`, `--dry-run`, and `--expect-hash`; updating a source with `--source-id`; archive rather than delete; `note merge` to fold
+   `note view --body`, `--dry-run`, and `--expect-hash`; `remove_observation` to close a settled
+   open thread; updating a source with `--source-id`; archive rather than delete; `note merge` to fold
    one note into another (lossless, links redirected, the merged note deleted; preview with
    `--dry-run`) and `delete --redirect-to` to retire a note in favor of another. Projects and their
    resolution order. Housekeeping (`index`, `index --check`; never hand-edit generated files;
@@ -2069,18 +2071,38 @@ implementer's.
    descriptor (`--source "Email from …, 2026-07-29"`); raw material kept in `sources/` is
    cited by bundle path (`/sources/<file>`); `sources/` rules (never `.md`, never hidden
    directories); hedge inferences; do not re-ingest.
-3. **`ritari-reflect`** (consolidation). Its description covers being asked to reflect on,
-   consolidate, or review recent work, and scheduled reflection. Daily notes accumulate;
-   reflection turns them into durable memory. When to run (end of session, on a schedule,
-   after compaction). Workflow: gather (`recent`, `brief` over several days, open threads,
-   active tasks), evaluate (will this still be true next month? durability not importance),
-   promote (observations on **typed** notes, cited with a link to the day, search first,
-   additive), log (record the reflection in today's note). Resolving open threads. **Never
-   rewrite daily notes** (they are the raw record). Guidelines: distil, be selective, prefer
-   updating over creating, propose merging notes that cover the same thing (`note merge`;
-   `survey` lists candidates),
-   flag uncertainty, archive what is superseded, run lint
-   occasionally (per `references/lint.md`).
+3. **`ritari-dream`** (consolidation). Its description covers being asked to dream, reflect,
+   consolidate, compact, or deduplicate memory, or to review recent work, and a scheduled dream
+   or reflection. Two depths, with when to run each: a **light pass** (end of session, after
+   compaction, daily) promotes recent daily notes into durable memory, and a **deep pass**
+   (weekly, when asked to dream, or when `survey` lists candidates) also merges, condenses, and
+   archives. `SKILL.md` teaches the light pass: gather (`recent`, `brief` over several days,
+   open threads, active tasks), evaluate (will this still be true next month? durability not
+   importance), promote (observations on **typed** notes, cited with a link to the day, search
+   first, additive), log (record it in today's note); resolving open threads (record the outcome,
+   then remove a settled `open-thread` observation from a typed note with `remove_observation`,
+   but never from a daily note); **never rewrite
+   daily notes** (they are the raw record); guidelines: distil, be selective, prefer updating
+   over creating, propose merging notes that cover the same thing (`note merge`; `survey` lists
+   candidates), flag uncertainty, archive what is superseded, run lint occasionally (per
+   `references/lint.md`).
+   - **`references/deep.md`** (read before a deep pass). The goal: fewer notes that say what is
+     true now, with history kept by the archive, sources, `log.md`, and version control. Gate
+     and window (find the last dream by its `dream` observations; a light pass suffices if a
+     deep one ran within the week and little changed; start version-controlled bundles from a
+     clean tree); run a light pass first; survey (`survey`, `lint`), picking at most five groups
+     that recur, are durable, and are not already consolidated; read every note in a group in
+     full, then merge (`note merge`, `--dry-run` first), condense (rewrite the Observations
+     section with `replace_section` and `--expect-hash`, one current fact per line, folding a
+     history into an outcome and keeping every citation), archive finished notes once their
+     outcome is recorded, settle or keep stale open threads, and link related notes. Rules:
+     never rewrite daily notes; never merge or condense away a decision (supersede it and
+     archive the old one); propose rather than change a `human-reviewed` note; keep provenance;
+     at most five groups, and ask before archiving more than ten notes; mark inferred patterns
+     and keep them out of the notes. With a person present, show the plan and apply what is
+     approved; on a schedule, do only additive work and leave the rest as `open-thread`
+     proposals on the daily note, which `brief` surfaces. Record the dream in today's note with
+     `dream` observations and run lint.
 
 ---
 

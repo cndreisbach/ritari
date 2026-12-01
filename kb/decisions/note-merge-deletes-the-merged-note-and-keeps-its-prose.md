@@ -17,7 +17,7 @@ generated: {by: claude-code, at: 2026-12-01T18:09:22Z}
 - [decision] The target keeps its own title, type, description, and metadata; tags are unioned; verified entries are not carried over [^1]
 
 # Relations
-- decides [Note merge and delete with redirect](/ideas/note-merge-and-delete-with-redirect.md)
+- decides [Note merge and delete with redirect](/ideas/archive/note-merge-and-delete-with-redirect.md)
 - supports [Ritari dream skill](/ideas/ritari-dream-skill.md)
 
 [^1]: Clinton, development session 2026-12-01

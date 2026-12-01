@@ -6,6 +6,7 @@ sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
 generated: {by: claude-code, at: 2026-12-01T18:01:10Z}
+archived: true
 priority: high
 state: done
 ---
@@ -40,7 +41,7 @@ state: done
 - [outcome] PR 27 merged into main; the release workflow publishes it as v5.0.0 [^1]
 
 # Relations
-- implements [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
+- implements [Archive into a subdirectory](/ideas/archive/archive-into-a-subdirectory.md)
 - decided_by [Archiving moves notes into archive subdirectories](/decisions/archiving-moves-notes-into-archive-subdirectories.md)
 
 [^1]: Clinton, development session 2026-12-01

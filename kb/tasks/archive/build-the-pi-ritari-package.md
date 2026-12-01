@@ -45,7 +45,7 @@ state: done
 - [next-step] on the local machine, brew upgrade ritari and replace the local package with npm:pi-ritari [^1]
 
 # Relations
-- implements [Pi extension](/ideas/pi-extension.md)
+- implements [Pi extension](/ideas/archive/pi-extension.md)
 - part_of [Roadmap](/projects/roadmap.md)
 
 [^1]: Clinton, development session 2026-10-31

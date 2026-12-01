@@ -19,7 +19,7 @@ generated: {by: human:cndreisbach, at: 2026-10-18T19:18:34Z}
 - [constraint] MCP remains the wider integration bet because it serves every agent, not just Pi; the extension can later be a thin skin over rit mcp [^1]
 
 # Relations
-- affects [Pi extension](/ideas/pi-extension.md)
+- affects [Pi extension](/ideas/archive/pi-extension.md)
 - affects [Skill routing](/ideas/skill-routing.md)
 - affects [MCP server](/ideas/mcp-server.md)
 

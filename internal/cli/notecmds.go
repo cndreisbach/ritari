@@ -209,11 +209,11 @@ func (cmd *NoteReadCmd) Run(c *Ctx) error {
 // NoteEditCmd is `note edit`.
 type NoteEditCmd struct {
 	Ref            string   `arg:"" help:"Note ID, path, or title."`
-	Op             string   `enum:"append,prepend,find_replace,replace_section,insert_before_section,insert_after_section,replace_body,replace_narrative," default:"" help:"Body operation: append, prepend, find_replace, replace_section, insert_before_section, insert_after_section, replace_body (replace the document, keeping metadata, observations, and relations), replace_narrative (replace a daily note's narrative, keeping its sections)."`
+	Op             string   `enum:"append,prepend,find_replace,replace_section,insert_before_section,insert_after_section,replace_body,replace_narrative,remove_observation," default:"" help:"Body operation: append, prepend, find_replace, replace_section, insert_before_section, insert_after_section, replace_body (replace the document, keeping metadata, observations, and relations), replace_narrative (replace a daily note's narrative, keeping its sections), remove_observation (remove the observation --find names, written as for --obs)."`
 	Content        string   `help:"Content for the operation, or - for stdin."`
 	Section        string   `help:"Section heading for section operations."`
-	Find           string   `help:"Text to find (find_replace)."`
-	Count          int      `help:"Expected number of occurrences (find_replace)."`
+	Find           string   `help:"Text to find (find_replace), or the observation to remove, as for --obs (remove_observation)."`
+	Count          int      `help:"Expected number of occurrences (find_replace) or matching observations (remove_observation)."`
 	Title          *string  `help:"Set the title (does not move the file)."`
 	Description    *string  `help:"Set the description."`
 	Tags           *string  `help:"Replace the tags (comma-separated)."`

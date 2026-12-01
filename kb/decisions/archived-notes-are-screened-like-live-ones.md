@@ -12,6 +12,6 @@ generated: {by: claude-code, at: 2026-11-01T02:56:52Z}
 - [rationale] Screening is a safety check, not hygiene, and archived notes are still returned to agents [^1]
 
 # Relations
-- relates_to [Screen notes for hidden instructions](/ideas/screen-notes-for-hidden-instructions.md)
+- relates_to [Screen notes for hidden instructions](/ideas/archive/screen-notes-for-hidden-instructions.md)
 
 [^1]: Clinton, development session 2026-11-01

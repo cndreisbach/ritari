@@ -9,9 +9,10 @@ sources:
   - id: "2"
     resource: https://arlabs.tech/skills/dream
     title: AR Labs, Dream
-generated: {by: claude-code, at: 2026-12-01T18:22:57Z}
+generated: {by: claude-code, at: 2026-12-01T18:44:07Z}
+archived: true
 priority: medium
-state: accepted
+state: done
 ---
 
 A read-only command that gives an agent (or a person) a compact map of where a
@@ -35,8 +36,8 @@ Output follows §9.1: a header, then one document per finding.
 # Observations
 - [idea] rit survey lists clusters of related notes, overgrown notes, done or rejected notes still live, and old notes with open threads [^1] [^2]
 - [constraint] Deterministic and offline; the tool computes candidates and the agent judges them [^1] [^2]
-- [open-thread] A command of its own, or new lint rules (near-duplicate, overgrown)? [^1] [^2]
 - [outcome] Resolved the open thread: a command of its own, not lint rules [^1]
+- [outcome] Shipped in PR 29 (v5.2.0) [^1]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)

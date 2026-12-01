@@ -32,7 +32,7 @@ state: done
 - [context] Left as known limits: goldmark's own parse is quadratic on huge runs of definitions or nested quotes; removing a whole-line comment between paragraph lines can join them in brief; lookalike letters are marked, not changed [^2]
 
 # Relations
-- implements [Screen notes for hidden instructions](/ideas/screen-notes-for-hidden-instructions.md)
+- implements [Screen notes for hidden instructions](/ideas/archive/screen-notes-for-hidden-instructions.md)
 
 [^1]: Clinton, development session 2026-11-01
 [^2]: Review rounds 1-3 of Phase 3

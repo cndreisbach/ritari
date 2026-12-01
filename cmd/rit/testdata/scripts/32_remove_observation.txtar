@@ -1,0 +1,42 @@
+# Scenario 32: remove_observation closes one observation; replace_section keeps Observations compact.
+exec rit project init work $WORK/kb --default
+exec rit note write --title Plan --obs 'decision: Ship in March' --obs 'open-thread: Who signs off?' --source 'Call with Ana'
+
+exec rit note edit Plan --op remove_observation --find 'open-thread: Who signs off?' --dry-run
+stdout '^status: dry-run$'
+grep '^- \[open-thread\] Who signs off\? \[\^1\]$' kb/notes/plan.md
+
+exec rit note edit Plan --op remove_observation --find '[Open-Thread] Who signs off?'
+stdout '^status: updated$'
+! grep 'open-thread' kb/notes/plan.md
+grep '^- \[decision\] Ship in March \[\^1\]$' kb/notes/plan.md
+
+! exec rit note edit Plan --op remove_observation --find 'open-thread: Who signs off?'
+stderr 'no observation matches "open-thread: Who signs off\?"'
+! exec rit note edit Plan --op remove_observation --find 'decision: Ship in March' --content x
+stderr 'remove_observation takes no --content'
+
+stdin obs.md
+exec rit note edit Plan --op replace_section --section Observations --content -
+cmp kb/notes/plan.md want.md
+
+okflint kb
+
+-- obs.md --
+- [decision] Ship in April [^1]
+- [outcome] Ana signed off [^1]
+-- want.md --
+---
+type: note
+title: Plan
+sources:
+  - id: "1"
+    resource: Call with Ana
+generated: {by: claude-code, at: 2026-07-29T12:00:00Z}
+---
+
+# Observations
+- [decision] Ship in April [^1]
+- [outcome] Ana signed off [^1]
+
+[^1]: Call with Ana

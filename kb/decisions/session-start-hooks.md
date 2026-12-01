@@ -25,7 +25,7 @@ generated: {by: pi/~deepseek/deepseek-flash-latest, at: 2026-10-31T03:02:26Z}
 
 # Relations
 - affects [Skill routing](/ideas/skill-routing.md)
-- affects [Pi extension](/ideas/pi-extension.md)
+- affects [Pi extension](/ideas/archive/pi-extension.md)
 - affects [Skill set after routing review](/decisions/skill-set-after-routing-review.md)
 
 [^1]: Clinton, development session 2026-10-19

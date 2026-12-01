@@ -14,6 +14,7 @@
 * [Raw reads warn on stderr](/decisions/raw-reads-warn-on-stderr.md) - note view and read keep stdout byte for byte and print a one-line hidden-content warning on stderr.
 * [replace_body keeps structured sections](/decisions/replace-body-keeps-structured-sections.md) - note edit --op replace_body replaces only the document and keeps frontmatter, Observations, Relations, and derived footnotes.
 * [rit survey is a command, not lint rules](/decisions/rit-survey-is-a-command-not-lint-rules.md) - Consolidation candidates come from a read-only rit survey command with four kinds, not from new lint warnings.
+* [ritari-dream replaces ritari-reflect](/decisions/ritari-dream-replaces-ritari-reflect.md) - Rename ritari-reflect to ritari-dream with a light pass and a deep pass, keeping three skills.
 * [Session-start hooks](/decisions/session-start-hooks.md) - rit install hooks writes project-scoped hooks that run the read-only rit brief at session start.
 * [Skill set after routing review](/decisions/skill-set-after-routing-review.md) - Keep ritari, ritari-ingest and ritari-reflect; fold the rest into references; move session start/end out of routing.
 * [Sources are updated by ID with note edit flags](/decisions/sources-are-updated-by-id-with-note-edit-flags.md) - note edit --source-id updates a source in place, using flags rather than an op, so --op stays body-only.

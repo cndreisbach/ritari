@@ -12,7 +12,7 @@ import (
 )
 
 func TestSkillsHaveFrontmatter(t *testing.T) {
-	assert.Equal(t, []string{"ritari", "ritari-ingest", "ritari-reflect"}, Names())
+	assert.Equal(t, []string{"ritari", "ritari-dream", "ritari-ingest"}, Names())
 	for _, n := range Names() {
 		data, err := Content(n)
 		require.NoError(t, err)
@@ -31,9 +31,18 @@ func TestReferencesAreNamedInTheirSkill(t *testing.T) {
 	got, err := Files("ritari")
 	require.NoError(t, err)
 	assert.Equal(t, []string{"SKILL.md", "references/daily.md", "references/lint.md", "references/tasks.md", "references/writing.md"}, got)
-	skill, _ := Content("ritari")
-	for _, f := range got[1:] {
-		assert.Contains(t, string(skill), "`"+f+"`", "SKILL.md must say when to read %s", f)
+	got, err = Files("ritari-dream")
+	require.NoError(t, err)
+	assert.Equal(t, []string{"SKILL.md", "references/deep.md"}, got)
+	for _, name := range Names() {
+		files, err := Files(name)
+		require.NoError(t, err)
+		skill, _ := Content(name)
+		for _, f := range files {
+			if f != "SKILL.md" {
+				assert.Contains(t, string(skill), "`"+f+"`", "%s/SKILL.md must say when to read %s", name, f)
+			}
+		}
 	}
 }
 
