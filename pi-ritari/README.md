@@ -1,6 +1,6 @@
 # pi-ritari
 
-Ritari long-term memory for [Pi](https://pi.dev): four typed tools over the
+Ritari long-term memory for [Pi](https://pi.dev): five typed tools over the
 `rit` CLI, plus the session-start brief.
 
 ```bash
@@ -14,8 +14,9 @@ package version matches the CLI version it ships with.
 
 | Tool | Does |
 | --- | --- |
-| `ritari_search` | Search by words, type, tag, observation category, or relation. Returns IDs, titles, and matching snippets. |
+| `ritari_search` | Search by words, type, tag, observation category, relation, or frontmatter metadata (`state=open\|blocked`), optionally including daily notes. Returns IDs, titles, and matching snippets. |
 | `ritari_read` | Read a note (frontmatter, observations, relations, sources, hash) or just its markdown body. |
+| `ritari_daily` | Read daily notes by date: the three most recent, or an inclusive date range, with narratives or full bodies. Never creates a missing day. |
 | `ritari_write` | Create a note, or add observations, relations, tags, and sources to an existing one. |
 | `ritari_edit` | Replace a body (with the hash you last read), append to it, change its description or state, or update a cited source by its number. |
 
