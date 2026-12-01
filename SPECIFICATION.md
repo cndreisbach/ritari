@@ -680,6 +680,7 @@ to retire something and `delete` is for mistakes.
 | `insert_before_section` | insert `content` and a blank line immediately before the heading |
 | `insert_after_section` | insert `content` and a blank line immediately after the section ends |
 | `replace_body` | replace the note's **document** with `content`, keeping everything structured (below) |
+| `replace_narrative` | daily notes only: replace the **narrative** (the prose before the first heading) with `content`, keeping every section (below) |
 
 Section ops require a section name (heading text, leading `#`s and spaces
 ignored, matched case-insensitively at any level); a missing name is an error
@@ -714,8 +715,8 @@ order (the note is left unchanged):
   `replace_body content defines footnote [^<id>], but [^<id>] is this note's
   source <id>; renumber the document's own footnotes, or cite the source with
   [^<id>] and leave its definition out`;
-- a daily note: `replace_body does not apply to daily notes; add to the
-  narrative with rit daily --note`.
+- a daily note: `replace_body does not apply to daily notes; revise the
+  narrative with --op replace_narrative, or add to it with rit daily --note`.
 
 Relation lines (§3.5) can sit outside the Relations section, and those go with
 the old document. When relations present before are missing afterwards
@@ -723,6 +724,30 @@ the old document. When relations present before are missing afterwards
 carries a `warning`: `replace_body removed <n> relation(s) written outside the
 Relations section: <type> -> <target>, …; add back any you need with rit note
 write --rel`.
+
+`replace_narrative` is the way to revise a daily note's narrative (§7) as a
+whole, where `rit daily --note` only adds to it. Frontmatter is untouched, and
+everything from the first heading on (Observations, Relations, `# Touched`, and
+any other section) is kept verbatim. The new body is `content`, with leading
+and trailing blank lines trimmed and one newline added, then one blank line and
+the kept sections (trailing blank lines trimmed); the footnote definitions are
+re-appended as on every render. Errors, in this order (the note is left
+unchanged):
+
+- blank content: `replace_narrative requires --content (the new narrative)`;
+- content with a heading: `replace_narrative content has a heading
+  ("<heading>"), but the narrative is the prose before the first heading and
+  the note keeps its sections; pass only the prose`;
+- content defining a footnote whose label is a numbered source's `id`, other
+  than with exactly the derived definition (which is dropped and regenerated):
+  `replace_narrative content defines footnote [^<id>], but [^<id>] is this
+  note's source <id>; renumber the narrative's own footnotes, or cite the
+  source with [^<id>] and leave its definition out`;
+- a note that is not a daily note: `replace_narrative applies only to daily
+  notes; revise another note's document with --op replace_body`.
+
+Relation lines written in the old narrative go with it, and are reported with
+the same `warning` as `replace_body`, naming `replace_narrative`.
 
 ---
 
@@ -1339,7 +1364,7 @@ rit note edit <ref> [--op OP] [--content C|-] [--section S] [--find F] [--count 
   `dry-run` with the full rendered file.
 - Always recorded as an `Update` (a dry run records nothing).
 - Result: `success`, `status: updated`, `id`, `path`, `hash`, `op` (if given), `warning`
-  (omitted when empty; see `replace_body`, §5.7, and screening, §8.1). A dry run reports `status: dry-run` and
+  (omitted when empty; see `replace_body` and `replace_narrative`, §5.7, and screening, §8.1). A dry run reports `status: dry-run` and
   replaces `path`/`hash` with `rendered`. Text: `warning: <msg>` (if any), then
   `Edited <path>`, or for a dry run `--- dry-run (<id>) ---` then the rendered file.
 
