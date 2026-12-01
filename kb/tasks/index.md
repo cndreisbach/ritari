@@ -1,6 +1,7 @@
 # Tasks
 
 * [Implement archive subdirectories](/tasks/implement-archive-subdirectories.md) - Make note archive move notes into <dir>/archive/, with resolution, write, index, lint, spec, and skill changes.
+* [Implement note merge and delete redirect](/tasks/implement-note-merge-and-delete-redirect.md) - Add rit note merge <from> <into> and rit note delete --redirect-to, with spec, skill, and test changes.
 * [Reserve task notes for ongoing efforts](/tasks/reserve-task-notes-for-ongoing-efforts.md) - Change the skill guidance so task notes are for ongoing efforts that need resumption context, per GitHub issue 12.
 
 # Archived
