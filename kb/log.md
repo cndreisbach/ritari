@@ -34,6 +34,7 @@
 * **Create**: [rit survey is a command, not lint rules](/decisions/rit-survey-is-a-command-not-lint-rules.md)
 * **Create**: [Implement rit survey](/tasks/implement-rit-survey.md)
 * **Update**: [rit survey](/ideas/rit-survey.md)
+* **Update**: [Implement rit survey](/tasks/implement-rit-survey.md)
 
 ## 2026-11-06
 
