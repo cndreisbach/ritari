@@ -50,7 +50,7 @@ file). Survey finds candidates; you decide.
 | Two notes of the same type on one topic | `rit note merge <from> <into> --dry-run`, then without `--dry-run`. Keep the note with the better title and more inbound links as `into`. Then condense `into` (below). |
 | A note grown long with history | Condense it in place (below). |
 | A note whose `state` is `done` or `rejected` | Check that its outcome is recorded (an `outcome` observation, or a linked decision) and nothing in it is still open, then `rit note archive <id>`. |
-| A stale open thread | Find out whether it was settled (search, later notes, the code). If so, record the outcome where it belongs and remove the thread line; if not, leave it and list it in the record. |
+| A stale open thread | Find out whether it was settled (search, later notes, the code). If so, record the outcome where it belongs and remove the thread (`--op remove_observation`); if not, leave it and list it in the record. |
 | Related notes that don't link to each other | Add a relation: `rit note write --title "<A>" --rel "relates_to: <B>"`. |
 
 ### Condensing a note

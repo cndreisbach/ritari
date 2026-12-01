@@ -142,11 +142,7 @@ func DropRelationsTo(body, selfID, target string) (string, int) {
 		return body, 0
 	}
 	// A Relations section left with nothing in it goes too.
-	if start, end, ok := findSection(out, RelationsSection); ok && len(trimBlank(slices.Clone(out[start+1:end]))) == 0 {
-		out = slices.Concat(out[:start], out[end:])
-		out = trimBlankEdges(out)
-	}
-	return join(out), dropped
+	return join(removeEmptySections(out, RelationsSection)), dropped
 }
 
 // DedupeRelations removes relation-section lines that repeat an earlier one

@@ -707,11 +707,12 @@ to retire something and `delete` is for mistakes.
 | `append` | add `content` and a newline at the end of the note's **document** (below): directly after its last line, before any Observations or Relations sections that follow it (one blank line separates `content` from them). When no such section follows, ensure the body ends in a newline, then add `content` and a newline. `content` is not separated from the line before it, so it continues a paragraph or list; start it with a blank line to begin a new paragraph |
 | `prepend` | `content`, newline, then the existing body |
 | `find_replace` | replace **all** occurrences of `find` (required, non-empty) with `content`; if `count` > 0 and the number of occurrences differs, error `expected N occurrences of "…", found M`; if none found, error saying the text was not found and that only the body (not frontmatter) is searched, pointing to `note write` for frontmatter fields |
-| `replace_section` | keep the heading line, replace the section's contents with a blank line, `content`, a blank line |
+| `replace_section` | keep the heading line, replace the section's contents with a blank line, `content`, a blank line; for a section headed `Observations` or `Relations` (case-insensitively), no blank line follows the heading and `content`'s leading and trailing blank lines are trimmed, as writes compose those sections (§5.3) |
 | `insert_before_section` | insert `content` and a blank line immediately before the heading |
 | `insert_after_section` | insert `content` and a blank line immediately after the section ends |
 | `replace_body` | replace the note's **document** with `content`, keeping everything structured (below) |
 | `replace_narrative` | daily notes only: replace the **narrative** (the prose before the first heading) with `content`, keeping every section (below) |
+| `remove_observation` | remove every observation (§3.4) that matches `find`, written as an `--obs` value (§5.2): the same category (compared case-insensitively) and the same text after the category, ignoring trailing source references. Lines outside Observations sections are never touched, and an Observations section left with only blank lines is removed. Errors: no `find` (`remove_observation requires --find (the observation, written as for --obs)`); non-empty `content` (`remove_observation takes no --content; --find names the observation to remove`); no match (`no observation matches "<find>" (looked for [<category>] <text> in the Observations sections)`); with `count` > 0, a different number of matches (`expected N observations matching "<find>", found M`) |
 
 Section ops require a section name (heading text, leading `#`s and spaces
 ignored, matched case-insensitively at any level); a missing name is an error
@@ -1980,7 +1981,8 @@ implementer's.
    ways to address a note). Editing and moving, and that **`move` is the only correct way to
    relocate a note**; the difference between `note edit`'s *set* semantics and `note write`'s
    *merge* semantics for frontmatter flags; the body ops, including `replace_body`,
-   `note view --body`, `--dry-run`, and `--expect-hash`; updating a source with `--source-id`; archive rather than delete; `note merge` to fold
+   `note view --body`, `--dry-run`, and `--expect-hash`; `remove_observation` to close a settled
+   open thread; updating a source with `--source-id`; archive rather than delete; `note merge` to fold
    one note into another (lossless, links redirected, the merged note deleted; preview with
    `--dry-run`) and `delete --redirect-to` to retire a note in favor of another. Projects and their
    resolution order. Housekeeping (`index`, `index --check`; never hand-edit generated files;
@@ -2078,8 +2080,8 @@ implementer's.
    open threads, active tasks), evaluate (will this still be true next month? durability not
    importance), promote (observations on **typed** notes, cited with a link to the day, search
    first, additive), log (record it in today's note); resolving open threads (record the outcome,
-   then remove a settled `open-thread` line from a typed note, including its newline, but never
-   from a daily note); **never rewrite
+   then remove a settled `open-thread` observation from a typed note with `remove_observation`,
+   but never from a daily note); **never rewrite
    daily notes** (they are the raw record); guidelines: distil, be selective, prefer updating
    over creating, propose merging notes that cover the same thing (`note merge`; `survey` lists
    candidates), flag uncertainty, archive what is superseded, run lint occasionally (per

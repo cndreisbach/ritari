@@ -42,16 +42,13 @@ needs only what follows.
 When a thread from an earlier day has been settled, record the outcome where it
 belongs (often a decision note), and mention it in today's narrative so the
 thread visibly closes. If the thread is an `open-thread` observation on a typed
-note, remove that line once the outcome is recorded, or it keeps showing up as
-open:
+note, remove it once the outcome is recorded, or it keeps showing up as open:
 
 ```
-rit note edit <id> --op find_replace --find="- [open-thread] <the line as written>
-" --content=""
+rit note edit <id> --op remove_observation --find "open-thread: <the thread's text>"
 ```
 
-Include the line's newline in `--find` so no blank line is left. A thread on a
-daily note stays where it is (see below).
+A thread on a daily note stays where it is (see below).
 
 ## Never rewrite daily notes
 

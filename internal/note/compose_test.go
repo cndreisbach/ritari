@@ -323,3 +323,37 @@ func TestReplaceNarrativeRefuses(t *testing.T) {
 	assert.ErrorContains(t, n.ReplaceNarrative("New [^1].\n\n[^1]: something else"), "replace_narrative content defines footnote [^1], but [^1] is this note's source 1; renumber the narrative's own footnotes")
 	assert.Equal(t, "Old [^1].\n\n# Observations\n- [fact] x\n", n.EditableBody())
 }
+
+func TestReplaceSectionKeepsStructuredSectionsCompact(t *testing.T) {
+	body := "Prose.\n\n# Observations\n- [a] old\n\n# Relations\n- uses [X](/x.md)\n"
+	got, err := EditBody(body, "replace_section", "\n- [a] new\n- [b] two\n", "Observations", "", 0)
+	require.NoError(t, err)
+	assert.Equal(t, "Prose.\n\n# Observations\n- [a] new\n- [b] two\n\n# Relations\n- uses [X](/x.md)\n", got,
+		"no blank line under an Observations heading, as note write composes it")
+	got, err = EditBody(body, "replace_section", "- uses [Y](/y.md)", "relations", "", 0)
+	require.NoError(t, err)
+	assert.Equal(t, "Prose.\n\n# Observations\n- [a] old\n\n# Relations\n- uses [Y](/y.md)\n\n", got)
+}
+
+func TestRemoveObservation(t *testing.T) {
+	body := "Prose with - [open-thread] Settled thing as text.\n\n# Observations\n- [fact] Keep this [^1]\n- [Open-Thread] Settled thing [^1] [^2]\n- [open-thread] Still open\n\n# Relations\n- uses [X](/x.md)\n"
+	for _, find := range []string{"open-thread: Settled thing", "[open-thread] Settled thing", "- [OPEN-THREAD] Settled thing [^3]"} {
+		got, err := EditBody(body, "remove_observation", "", "", find, 0)
+		require.NoError(t, err, find)
+		assert.Equal(t, "Prose with - [open-thread] Settled thing as text.\n\n# Observations\n- [fact] Keep this [^1]\n- [open-thread] Still open\n\n# Relations\n- uses [X](/x.md)\n", got,
+			"%s: category case and citations are ignored; prose is untouched", find)
+	}
+
+	_, err := EditBody(body, "remove_observation", "", "", "open-thread: Settled", 0)
+	assert.EqualError(t, err, `no observation matches "open-thread: Settled" (looked for [open-thread] Settled in the Observations sections)`)
+	_, err = EditBody(body, "remove_observation", "", "", "fact: Keep this", 2)
+	assert.EqualError(t, err, `expected 2 observations matching "fact: Keep this", found 1`)
+	_, err = EditBody(body, "remove_observation", "", "", "", 0)
+	assert.EqualError(t, err, "remove_observation requires --find (the observation, written as for --obs)")
+	_, err = EditBody(body, "remove_observation", "x", "", "fact: Keep this", 0)
+	assert.EqualError(t, err, "remove_observation takes no --content; --find names the observation to remove")
+
+	got, err := EditBody("Prose.\n\n# Observations\n- [a] only\n\n# Relations\n- uses [X](/x.md)\n", "remove_observation", "", "", "a: only", 0)
+	require.NoError(t, err)
+	assert.Equal(t, "Prose.\n\n# Relations\n- uses [X](/x.md)\n", got, "an emptied Observations section goes")
+}

@@ -37,15 +37,92 @@ func EditBody(body, op, content, section, find string, count int) (string, error
 		c := lines(content)
 		switch op {
 		case "replace_section":
-			ls = slices.Concat(ls[:start+1], []string{""}, c, []string{""}, ls[end:])
+			if h, _ := parseHeading(ls[start]); isStructured(h.Text) {
+				// Observations and Relations sections are written compactly,
+				// as note write composes them (§5.3).
+				ls = slices.Concat(ls[:start+1], trimBlankEdges(c), []string{""}, ls[end:])
+			} else {
+				ls = slices.Concat(ls[:start+1], []string{""}, c, []string{""}, ls[end:])
+			}
 		case "insert_before_section":
 			ls = slices.Concat(ls[:start], c, []string{""}, ls[start:])
 		case "insert_after_section":
 			ls = slices.Concat(ls[:end], c, []string{""}, ls[end:])
 		}
 		return join(ls), nil
+	case "remove_observation":
+		if strings.TrimSpace(find) == "" {
+			return "", fmt.Errorf("remove_observation requires --find (the observation, written as for --obs)")
+		}
+		if content != "" {
+			return "", fmt.Errorf("remove_observation takes no --content; --find names the observation to remove")
+		}
+		return removeObservation(body, find, count)
 	}
 	return "", fmt.Errorf("unknown edit op: %q", op)
+}
+
+// isStructured reports whether a heading names an Observations or Relations
+// section.
+func isStructured(heading string) bool {
+	return strings.EqualFold(heading, ObservationsSection) || strings.EqualFold(heading, RelationsSection)
+}
+
+// removeObservation removes the observations in body's Observations sections
+// that match find, written as an --obs value: the same category (ignoring
+// case) and the same text, ignoring citations. A section left empty goes too.
+func removeObservation(body, find string, count int) (string, error) {
+	line, err := ComposeObservation(find, nil)
+	if err != nil {
+		return "", fmt.Errorf("remove_observation: %w", err)
+	}
+	want, _ := ParseObservation(line)
+	wantText, _ := stripRefs(want.Raw)
+	wantText = strings.TrimSpace(wantText)
+	ls := lines(body)
+	in := sectionMask(ls, ObservationsSection)
+	var out []string
+	n := 0
+	for i, l := range ls {
+		if in[i] {
+			if o, ok := ParseObservation(l); ok && strings.EqualFold(o.Category, want.Category) {
+				if text, _ := stripRefs(o.Raw); strings.TrimSpace(text) == wantText {
+					n++
+					continue
+				}
+			}
+		}
+		out = append(out, l)
+	}
+	if n == 0 {
+		return "", fmt.Errorf("no observation matches %q (looked for [%s] %s in the Observations sections)", find, want.Category, wantText)
+	}
+	if count > 0 && n != count {
+		return "", fmt.Errorf("expected %d observations matching %q, found %d", count, find, n)
+	}
+	return join(removeEmptySections(out, ObservationsSection)), nil
+}
+
+// removeEmptySections drops every section named name (at any level) that
+// holds only blank lines, with the blank lines around it.
+func removeEmptySections(ls []string, name string) []string {
+	for i := len(ls) - 1; i >= 0; i-- {
+		h, ok := parseHeading(ls[i])
+		if !ok || !strings.EqualFold(h.Text, name) {
+			continue
+		}
+		end := len(ls)
+		for j := i + 1; j < len(ls); j++ {
+			if h2, ok := parseHeading(ls[j]); ok && h2.Level <= h.Level {
+				end = j
+				break
+			}
+		}
+		if len(trimBlankEdges(slices.Clone(ls[i+1:end]))) == 0 {
+			ls = slices.Concat(ls[:i], ls[end:])
+		}
+	}
+	return trimBlankEdges(ls)
 }
 
 // appendToDocument adds content at the end of the body's document (§5.7):

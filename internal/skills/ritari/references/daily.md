@@ -91,4 +91,7 @@ rit note edit daily/2026-07-29 --op replace_narrative --content - --expect-hash 
   the day: `--source "Daily note /daily/2026-07-29.md"` (the `ritari-dream` skill does
   this in bulk).
 - When an open thread is resolved, say so in today's narrative and record the
-  outcome where it belongs (often a decision note).
+  outcome where it belongs (often a decision note). If the thread was an
+  observation on a typed note, remove it there:
+  `rit note edit <id> --op remove_observation --find "open-thread: …"`. Threads on
+  past daily notes stay as they are.
