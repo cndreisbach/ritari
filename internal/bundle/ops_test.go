@@ -103,7 +103,8 @@ func TestEdit(t *testing.T) {
 	require.NoError(t, err)
 	got = readFile(t, root, "decisions/auth-uses-jwt.md")
 	assert.Contains(t, got, "at: 2026-07-29T13:00:00Z")
-	assert.Contains(t, got, "More prose.\n\n[^1]: ", "derived footnotes stay at the end")
+	assert.Contains(t, got, "More prose.\n\n# Observations\n", "appended prose goes before the structured sections")
+	assert.True(t, strings.HasSuffix(got, "\n\n[^1]: [PR #1234](https://github.com/acme/api/pull/1234)\n"), "derived footnotes stay at the end")
 }
 
 func TestVerify(t *testing.T) {

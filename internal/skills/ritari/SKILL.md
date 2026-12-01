@@ -13,10 +13,10 @@ is computed from the files on demand. The files are the source of truth.
 ## Native tools first
 
 If your agent has native Ritari tools (for example `ritari_search`,
-`ritari_read`, `ritari_write`, and `ritari_edit` in Pi), prefer them over
+`ritari_read`, `ritari_daily`, `ritari_write`, and `ritari_edit` in Pi), prefer them over
 running `rit` in a shell whenever they support the operation. Use the CLI for
-operations or options those tools do not expose: daily notes, listings,
-metadata filters, moving and archiving, projects, and maintenance. Both go
+operations or options those tools do not expose: writing daily notes, listings,
+moving and archiving, projects, and maintenance. Both go
 through Ritari, so never edit knowledge-base files directly either way, and
 search before you write.
 
@@ -182,7 +182,10 @@ Body ops: `append`, `prepend`, `find_replace` (`--find`, optional `--count`),
 `replace_section`, `insert_before_section`, `insert_after_section` (`--section`),
 `replace_body`, which replaces the document but keeps the frontmatter and
 the Observations and Relations sections, and `replace_narrative`, which
-replaces a daily note's narrative and keeps all its sections. `rit note view --body` prints the
+replaces a daily note's narrative and keeps all its sections. `append` adds to
+the end of the document, above those sections, continuing its last paragraph
+or list; start the content with a blank line for a new paragraph.
+`rit note view --body` prints the
 document; `--dry-run` previews an edit; `--expect-hash` (the `hash` from
 `note read`) refuses the edit if the note changed since you read it.
 

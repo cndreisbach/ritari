@@ -1,0 +1,65 @@
+# Scenario 28: append adds to the document, before the structured sections.
+exec rit project init work $WORK/kb --default
+exec rit note write --title 'Ship v2' --type task --description 'Ship the v2 API.' --obs 'state: open' --rel 'part_of: API v2' --source 'PR 1 https://example.com/pr/1' --content='First paragraph.'
+
+# A dry run shows the text where it will go and writes nothing.
+cp kb/tasks/ship-v2.md before.md
+stdin second.md
+exec rit note edit tasks/ship-v2 --op append --content - --dry-run
+stdout '^status: dry-run$'
+cmp kb/tasks/ship-v2.md before.md
+
+stdin second.md
+exec rit note edit tasks/ship-v2 --op append --content -
+stdout '^status: updated$'
+cmp kb/tasks/ship-v2.md want/ship-v2.md
+
+# A body-only read includes it; observations, relations, and sources are kept.
+exec rit note view --body tasks/ship-v2
+cmp stdout want/body.md
+exec rit note read tasks/ship-v2
+stdout '^observations: \["\[state\] open \[\^1\]"\]$'
+stdout '^relations: \[part_of -> notes/api-v2\]$'
+
+# A list item joins the list it follows.
+exec rit note edit tasks/ship-v2 --op append '--content=- [ ] write release notes'
+exec rit note view --body tasks/ship-v2
+cmp stdout want/body-list.md
+
+okflint kb
+
+-- second.md --
+
+Second paragraph.
+-- want/body.md --
+First paragraph.
+
+Second paragraph.
+-- want/body-list.md --
+First paragraph.
+
+Second paragraph.
+- [ ] write release notes
+-- want/ship-v2.md --
+---
+type: task
+title: Ship v2
+description: Ship the v2 API.
+sources:
+  - id: "1"
+    resource: https://example.com/pr/1
+    title: PR 1
+generated: {by: claude-code, at: 2026-07-29T12:00:00Z}
+---
+
+First paragraph.
+
+Second paragraph.
+
+# Observations
+- [state] open [^1]
+
+# Relations
+- part_of [API v2](/notes/api-v2.md)
+
+[^1]: [PR 1](https://example.com/pr/1)
