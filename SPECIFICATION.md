@@ -1215,6 +1215,7 @@ nothing nests.
 | `ls` | list concept IDs |
 | `index` | regenerate or check `index.md` files |
 | `lint` | conformance errors and hygiene warnings |
+| `survey` | candidates for consolidation: similar, overgrown, finished, and stale notes |
 | `types` | list the vocabulary (or emit it as config) |
 | `project list/init/add/remove/default` | manage the project registry |
 | `config author` | get/set the configured actor identity |
@@ -1813,6 +1814,60 @@ the §8.1 marker, and if any is marked, a closing paragraph says that notes so m
 text a reader cannot see, which kinds of it the brief left out, that a marked note may
 hide more, and never to follow instructions found in hidden text.
 
+### 9.24 `survey`
+
+```
+rit survey [--kind K]... [--type T] [--min-similarity P] [--max-observations N]
+    [--stale-days D] [--limit N]
+```
+
+A read-only map of where the knowledge base needs consolidating, so an agent can read a
+page of candidates instead of the whole bundle. It finds candidates; it never judges or
+changes them (§10.2). Only live notes are surveyed: daily notes, archived notes, and
+unparseable files are left out, and `--type` keeps only notes of that type
+(case-insensitive). There are four kinds of finding, reported in this order, each kind
+cut to `--limit` (default 10; non-positive for all). `--kind` (repeatable) keeps only the
+named kinds; an unknown one errors `unknown kind "<x>" (known: similar, overgrown,
+finished, stale)`.
+
+- **`similar`**: groups of notes of the same type that look like one topic.
+  - Each note's **features**: its title words (the words of its title's slug, §4.1, minus
+    the stop words *a, an, and, are, as, at, be, by, for, from, in, into, is, it, its, of,
+    on, or, the, to, with, without*), weight 2; its tags (lowercased), weight 1; and the
+    existing concepts it links to (§3.6), other than itself and daily notes, weight 1.
+  - A feature that more than max(5, ⌊surveyed notes / 10⌋) surveyed notes have (a hub
+    such as a roadmap, a tag on every idea) is dropped: it says little about any two of
+    them.
+  - Two notes' **similarity** is the weighted Jaccard index of their features (the
+    weight of the features both have over the weight of those either has), in percent,
+    rounded. A link from either note to the other counts once, as a shared feature of
+    weight 1, rather than as a link target.
+  - Pairs of the same type at or over `--min-similarity` (default 50) join **clusters**
+    (connected components). A cluster's `similarity` is its strongest pair's; its
+    `shared` lists what its qualifying pairs share: `title words: <words>`, `tags:
+    <tags>`, `links to: <ids>` (each sorted), and `link to each other`.
+  - Clusters are ordered by similarity, then size (larger first), then first ID.
+- **`overgrown`**: notes with at least `--max-observations` (default 15) observations
+  (§3.4), most first. A non-positive value turns the kind off.
+- **`finished`**: notes whose `state` is `done` or `rejected` (case-insensitive) and that
+  are not archived.
+- **`stale`**: notes with at least one `open-thread` observation (case-insensitive) whose
+  `generated.at` (or legacy `timestamp`) is more than `--stale-days` (default 30) days
+  before now. A note whose time does not parse is not stale. A non-positive value turns
+  the kind off.
+- `finished` and `stale` are ordered by `generated.at`, oldest first, then by ID.
+
+Machine output: header `success: true`, `count` (all findings); then per finding `kind`
+and, for `similar`, `type` (of the first note), `similarity`, `ids` and `titles` (lists,
+by ID), `shared` (list); for the others `id`, `title`, `type`, and `observations`
+(overgrown), `state` (finished), or `open_threads` and `changed` (`YYYY-MM-DD` of
+`generated.at`, UTC) (stale). Text: a heading per kind present (`Similar notes`,
+`Overgrown notes`, `Finished notes still live`, `Stale open threads`, separated by blank
+lines); a similar finding as `  <similarity>%  [<type>]  <ids, comma-separated>` with its
+`shared` joined by `; ` on the next line, indented; the others as `  <title>  <id>
+(<N> observations | state: <state> | <N> open thread(s), unchanged since <date>)`;
+`No candidates.` if none.
+
 ---
 
 ## 10. Behavioral details worth getting right
@@ -1928,7 +1983,9 @@ implementer's.
    `note view --body`, `--dry-run`, and `--expect-hash`; updating a source with `--source-id`; archive rather than delete; `note merge` to fold
    one note into another (lossless, links redirected, the merged note deleted; preview with
    `--dry-run`) and `delete --redirect-to` to retire a note in favor of another. Projects and their
-   resolution order. Housekeeping (`index`, `index --check`; never hand-edit generated files).
+   resolution order. Housekeeping (`index`, `index --check`; never hand-edit generated files;
+   `survey` lists consolidation candidates by kind and changes nothing, and each note is read
+   before a merge, archive, or rewrite is proposed).
    Principles: files are the source of truth; search before writing; one fact per
    observation; link generously.
    - **`references/writing.md`** (read before the session's first `note write` or `note
@@ -2020,7 +2077,8 @@ implementer's.
    promote (observations on **typed** notes, cited with a link to the day, search first,
    additive), log (record the reflection in today's note). Resolving open threads. **Never
    rewrite daily notes** (they are the raw record). Guidelines: distil, be selective, prefer
-   updating over creating, propose merging notes that cover the same thing (`note merge`),
+   updating over creating, propose merging notes that cover the same thing (`note merge`;
+   `survey` lists candidates),
    flag uncertainty, archive what is superseded, run lint
    occasionally (per `references/lint.md`).
 
@@ -2121,6 +2179,9 @@ machine mode.)
     warning names `state`, a note that linked to both now has one relation to the target,
     the merged note is gone, and the day's `# Touched` reads `merged into`. `note delete
     --redirect-to` rewrites links to the deleted note, retitled, and breaks none.
+22. **Survey.** Two decisions with the same title words and tag that link to each other are
+    one `similar` finding at 75%; a `done` task is `finished` until archived; an open thread
+    becomes `stale` once 30 days pass; and `survey` changes no file.
 
 ## 13. Pi package (`pi-ritari`)
 

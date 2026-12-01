@@ -225,6 +225,15 @@ rit project add team ~/src/team-kb
 description); `rit index` regenerates. `rit lint` reports conformance errors and
 hygiene warnings; read `references/lint.md` before acting on them.
 
+`rit survey` lists candidates for consolidation:
+- notes that look like the same topic (`similar`);
+- notes with many observations (`overgrown`);
+- `done` or `rejected` notes still in search (`finished`);
+- open threads untouched for a month (`stale`).
+
+It changes nothing. Read each note before proposing a merge, an archive, or a
+rewrite, and ask before acting on notes the user wrote.
+
 ## Principles
 
 - Files are the source of truth; regenerate, don't hand-maintain, anything derived.
