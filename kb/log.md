@@ -31,6 +31,9 @@
 * **Create**: [Note merge deletes the merged note and keeps its prose](/decisions/note-merge-deletes-the-merged-note-and-keeps-its-prose.md)
 * **Create**: [Implement note merge and delete redirect](/tasks/implement-note-merge-and-delete-redirect.md)
 * **Update**: [Implement note merge and delete redirect](/tasks/implement-note-merge-and-delete-redirect.md)
+* **Create**: [rit survey is a command, not lint rules](/decisions/rit-survey-is-a-command-not-lint-rules.md)
+* **Create**: [Implement rit survey](/tasks/implement-rit-survey.md)
+* **Update**: [rit survey](/ideas/rit-survey.md)
 
 ## 2026-11-06
 

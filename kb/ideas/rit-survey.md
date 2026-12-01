@@ -9,7 +9,7 @@ sources:
   - id: "2"
     resource: https://arlabs.tech/skills/dream
     title: AR Labs, Dream
-generated: {by: claude-code, at: 2026-12-01T17:14:22Z}
+generated: {by: claude-code, at: 2026-12-01T18:22:57Z}
 priority: medium
 state: accepted
 ---
@@ -36,10 +36,12 @@ Output follows §9.1: a header, then one document per finding.
 - [idea] rit survey lists clusters of related notes, overgrown notes, done or rejected notes still live, and old notes with open threads [^1] [^2]
 - [constraint] Deterministic and offline; the tool computes candidates and the agent judges them [^1] [^2]
 - [open-thread] A command of its own, or new lint rules (near-duplicate, overgrown)? [^1] [^2]
+- [outcome] Resolved the open thread: a command of its own, not lint rules [^1]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
 - supports [Ritari dream skill](/ideas/ritari-dream-skill.md)
+- decided_by [rit survey is a command, not lint rules](/decisions/rit-survey-is-a-command-not-lint-rules.md)
 
 [^1]: Clinton, development session 2026-12-01
 [^2]: [AR Labs, Dream](https://arlabs.tech/skills/dream)
