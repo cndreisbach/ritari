@@ -121,7 +121,7 @@ func TestVerify(t *testing.T) {
 
 func TestDelete(t *testing.T) {
 	root := seed(t)
-	res, err := Delete(root, testEnv(), "decisions/auth-uses-jwt")
+	res, err := Delete(root, testEnv(), "decisions/auth-uses-jwt", "")
 	require.NoError(t, err)
 	assert.Equal(t, []string{"projects/login-flow"}, res.BrokeLinksIn)
 	_, err = os.Stat(filepath.Join(root, "decisions"))
@@ -195,7 +195,7 @@ B
 	require.NoError(t, err)
 	_, err = Write(root, env, WriteOpts{Title: "Scratch", Obs: []string{"a: b"}})
 	require.NoError(t, err)
-	_, err = Delete(root, env, "notes/scratch")
+	_, err = Delete(root, env, "notes/scratch", "")
 	require.NoError(t, err)
 	_, err = Write(root, env, WriteOpts{Title: "Mover", Obs: []string{"a: b"}})
 	require.NoError(t, err)
@@ -235,7 +235,7 @@ func TestRefreshTouchedAfterLaterChanges(t *testing.T) {
 
 	nextDay := env
 	nextDay.Now = func() time.Time { return testNow.AddDate(0, 0, 1) }
-	_, err = Delete(root, nextDay, "notes/gone")
+	_, err = Delete(root, nextDay, "notes/gone", "")
 	require.NoError(t, err)
 	_, err = SetArchived(root, nextDay, "notes/shelved", true)
 	require.NoError(t, err)

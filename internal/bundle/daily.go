@@ -135,6 +135,7 @@ func (b *Bundle) writeDaily(env Env, id, date string, o DailyOpts) (Event, error
 type touchedEntry struct {
 	id, title, action string
 	deleted           bool
+	mergedInto        string // with deleted, when a merge removed it
 }
 
 // touchedEntries projects a day's log events onto one entry per concept (§7).
@@ -160,8 +161,12 @@ func touchedEntries(events []Event, dailyID string) []*touchedEntry {
 			byID[e.ID] = t
 			order = append(order, t)
 		}
-		if e.Action == ActDelete {
+		if e.Action == ActDelete || e.Action == ActMerge {
 			t.deleted = true
+			t.mergedInto, _ = strings.CutPrefix(e.Detail, "into ")
+			if e.Action == ActDelete {
+				t.mergedInto = ""
+			}
 			continue
 		}
 		if e.Title != "" {
@@ -205,7 +210,14 @@ func RefreshTouched(root, id, date string) (int, error) {
 	var lines []string
 	for _, t := range touchedEntries(LogEvents(text, date), id) {
 		if t.deleted {
-			lines = append(lines, "- "+t.id+" — deleted")
+			switch into, ok := b.Get(t.mergedInto); {
+			case t.mergedInto == "":
+				lines = append(lines, "- "+t.id+" — deleted")
+			case ok:
+				lines = append(lines, "- "+t.id+" — merged into ["+escapeLinkText(into.Title())+"](/"+into.ID+".md)")
+			default:
+				lines = append(lines, "- "+t.id+" — merged into "+t.mergedInto)
+			}
 			continue
 		}
 		if _, ok := b.Get(t.id); !ok {

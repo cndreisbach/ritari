@@ -22,7 +22,8 @@ type NoteCmd struct {
 	Move      NoteMoveCmd      `cmd:"" help:"Relocate a note, rewriting links to it."`
 	Archive   NoteArchiveCmd   `cmd:"" help:"Retire a note into its directory's archive/ (keeps it linkable)."`
 	Unarchive NoteUnarchiveCmd `cmd:"" help:"Restore an archived note out of archive/."`
-	Delete    NoteDeleteCmd    `cmd:"" help:"Remove a note, reporting broken links."`
+	Delete    NoteDeleteCmd    `cmd:"" help:"Remove a note, reporting broken links (or redirecting them)."`
+	Merge     NoteMergeCmd     `cmd:"" help:"Fold one note into another, redirect links to it, and delete it."`
 }
 
 // NoteWriteCmd is `note write`.
@@ -369,7 +370,8 @@ func setArchived(c *Ctx, ref string, archive bool) error {
 
 // NoteDeleteCmd is `note delete`.
 type NoteDeleteCmd struct {
-	Ref string `arg:"" help:"Note ID, path, or title."`
+	Ref        string `arg:"" help:"Note ID, path, or title."`
+	RedirectTo string `help:"Point links and sources that name the note at this note instead."`
 }
 
 // Run executes `note delete`.
@@ -382,15 +384,67 @@ func (cmd *NoteDeleteCmd) Run(c *Ctx) error {
 	if err != nil {
 		return err
 	}
-	res, err := bundle.Delete(root, env, cmd.Ref)
+	res, err := bundle.Delete(root, env, cmd.Ref, cmd.RedirectTo)
 	if err != nil {
 		return err
 	}
 	c.Printf("Deleted %s\n", res.ID)
+	if n := len(res.RedirectedLinksIn); n > 0 {
+		c.Printf("Redirected links to %s in %d note(s): %s\n", res.RedirectedTo, n, strings.Join(res.RedirectedLinksIn, ", "))
+	}
 	if n := len(res.BrokeLinksIn); n > 0 {
 		c.Printf("Broke %d inbound link(s): %s\n", n, strings.Join(res.BrokeLinksIn, ", "))
 		c.Printf("(rit note archive keeps a retired note linkable.)\n")
 	}
-	return c.Emit(output.New().Set("success", true).Set("status", res.Status).Set("id", res.ID).Set("path", res.Path).
-		Set("broke_links_in", output.ExplicitList(res.BrokeLinksIn)))
+	d := output.New().Set("success", true).Set("status", res.Status).Set("id", res.ID).Set("path", res.Path).
+		Set("broke_links_in", output.ExplicitList(res.BrokeLinksIn))
+	if res.RedirectedTo != "" {
+		d.Set("redirected_to", res.RedirectedTo).Set("redirected_links_in", output.ExplicitList(res.RedirectedLinksIn))
+	}
+	return c.Emit(d)
+}
+
+// NoteMergeCmd is `note merge`.
+type NoteMergeCmd struct {
+	From   string `arg:"" help:"The note to fold in and delete (ID, path, or title)."`
+	Into   string `arg:"" help:"The note that receives it (ID, path, or title)."`
+	DryRun bool   `help:"Show the merged note without writing."`
+}
+
+// Run executes `note merge`.
+func (cmd *NoteMergeCmd) Run(c *Ctx) error {
+	root, err := c.Root()
+	if err != nil {
+		return err
+	}
+	env, err := c.Env()
+	if err != nil {
+		return err
+	}
+	res, err := bundle.Merge(root, env, cmd.From, cmd.Into, cmd.DryRun)
+	if err != nil {
+		return err
+	}
+	if res.Warning != "" {
+		c.Printf("warning: %s\n", res.Warning)
+	}
+	d := output.New().Set("success", true).Set("status", res.Status).Set("from", res.From).Set("into", res.Into)
+	if res.Status == "dry-run" {
+		c.Printf("--- dry-run (%s) ---\n%s", res.Into, res.Rendered)
+		if n := len(res.RewroteLinksIn); n > 0 {
+			c.Printf("Would rewrite links in %d note(s): %s\n", n, strings.Join(res.RewroteLinksIn, ", "))
+		}
+	} else {
+		c.Printf("Merged %s into %s (+%d obs, +%d rel, +%d sources)\n", res.From, res.Into, res.AddedObs, res.AddedRels, res.AddedSources)
+		if n := len(res.RewroteLinksIn); n > 0 {
+			c.Printf("Rewrote links in %d note(s): %s\n", n, strings.Join(res.RewroteLinksIn, ", "))
+		}
+		d.Set("path", res.Path)
+	}
+	d.Set("added_observations", res.AddedObs).Set("added_relations", res.AddedRels).Set("added_sources", res.AddedSources).
+		Set("rewrote_links_in", output.ExplicitList(res.RewroteLinksIn)).Set("warning", res.Warning)
+	if res.Status == "dry-run" {
+		d.Set("rendered", res.Rendered)
+	}
+	return c.Emit(d)
 }

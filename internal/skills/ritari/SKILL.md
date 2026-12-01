@@ -195,8 +195,17 @@ by hand.
 
 Retire notes with `rit note archive`: it moves the note into its directory's
 `archive/` (`decisions/archive/…`), rewrites links to it, and takes it out of
-search. Its old ID still resolves. Use `rit note delete` only for mistakes — it
-breaks inbound links.
+search. Its old ID still resolves.
+
+Two notes about the same thing become one with
+`rit note merge <from> <into>`. It moves everything in `from` into `into`:
+observations keep their own sources, and prose goes under a heading with
+`from`'s title. Links to `from` then point at `into`, and `from` is deleted.
+Preview with `--dry-run`, then condense `into` with `note edit`. Ask before
+merging notes the user wrote or reviewed.
+
+Use `rit note delete` only for mistakes — it breaks inbound links, unless you
+pass `--redirect-to <ref>` to point them at a replacement.
 
 ## Projects
 

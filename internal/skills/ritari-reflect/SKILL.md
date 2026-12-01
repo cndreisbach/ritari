@@ -48,7 +48,9 @@ out — promote by *adding* to typed notes and leave the day as it was.
 
 - Distil: one fact per observation, in your own words.
 - Be selective: most of a day doesn't need promoting.
-- Prefer updating an existing note over creating a new one.
+- Prefer updating an existing note over creating a new one. When two notes
+  already cover the same thing, propose merging them
+  (`rit note merge <from> <into>`).
 - Flag uncertainty: "(inferred)", "(unconfirmed)".
 - Archive what is superseded (`rit note archive`) instead of leaving
   contradictions in search.
