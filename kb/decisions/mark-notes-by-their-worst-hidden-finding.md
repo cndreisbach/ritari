@@ -12,6 +12,6 @@ generated: {by: claude-code, at: 2026-11-01T14:45:56Z}
 - [rationale] One plain field gives a strong signal for instructions while still telling an agent about harmless hidden content [^1]
 
 # Relations
-- relates_to [Screen notes for hidden instructions](/ideas/screen-notes-for-hidden-instructions.md)
+- relates_to [Screen notes for hidden instructions](/ideas/archive/screen-notes-for-hidden-instructions.md)
 
 [^1]: Clinton, development session 2026-11-01

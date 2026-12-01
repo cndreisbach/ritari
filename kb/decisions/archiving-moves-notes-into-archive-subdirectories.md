@@ -17,7 +17,7 @@ generated: {by: claude-code, at: 2026-12-01T17:19:28Z}
 - [decision] Title resolution prefers live notes, and a missing <dir>/<slug> falls back to <dir>/archive/<slug> [^1]
 
 # Relations
-- decides [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
+- decides [Archive into a subdirectory](/ideas/archive/archive-into-a-subdirectory.md)
 - supports [Ritari dream skill](/ideas/ritari-dream-skill.md)
 
 [^1]: Clinton, development session 2026-12-01

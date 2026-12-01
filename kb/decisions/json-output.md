@@ -21,6 +21,6 @@ state: accepted
 
 # Relations
 - affects [Build the pi-ritari package](/tasks/archive/build-the-pi-ritari-package.md)
-- affects [Pi extension](/ideas/pi-extension.md)
+- affects [Pi extension](/ideas/archive/pi-extension.md)
 
 [^1]: Clinton, development session 2026-10-31

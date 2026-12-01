@@ -19,7 +19,7 @@ generated: {by: claude-code, at: 2026-11-06T15:41:14Z}
 - [outcome] Also applied to AGENTS.md, README.md, and the ritari-ingest action-items rule, at Clinton's request [^2]
 
 # Relations
-- relates_to [Reserve task notes for ongoing efforts](/tasks/reserve-task-notes-for-ongoing-efforts.md)
+- relates_to [Reserve task notes for ongoing efforts](/tasks/archive/reserve-task-notes-for-ongoing-efforts.md)
 
 [^1]: [GitHub issue 12](https://github.com/cndreisbach/ritari/issues/12)
 [^2]: Clinton's request in this session, 2026-11-06

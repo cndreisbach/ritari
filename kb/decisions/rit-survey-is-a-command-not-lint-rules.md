@@ -18,7 +18,7 @@ generated: {by: claude-code, at: 2026-12-01T18:22:57Z}
 - [constraint] No stemming, as in search: 'skills' and 'skill' are different words [^1]
 
 # Relations
-- decides [rit survey](/ideas/rit-survey.md)
+- decides [rit survey](/ideas/archive/rit-survey.md)
 - supports [Ritari dream skill](/ideas/ritari-dream-skill.md)
 
 [^1]: Clinton, development session 2026-12-01

@@ -15,6 +15,7 @@ sources:
   - id: "4"
     resource: Branch claude/wonderful-feynman-mres83
 generated: {by: claude-code, at: 2026-11-01T15:09:15Z}
+archived: true
 priority: high
 state: done
 ---

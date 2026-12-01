@@ -39,6 +39,21 @@
 * **Create**: [Write the ritari-dream skill](/tasks/write-the-ritari-dream-skill.md)
 * **Update**: [Write the ritari-dream skill](/tasks/write-the-ritari-dream-skill.md)
 * **Update**: [ritari-dream replaces ritari-reflect](/decisions/ritari-dream-replaces-ritari-reflect.md)
+* **Update**: [Skill routing](/ideas/skill-routing.md)
+* **Update**: [Pi extension](/ideas/pi-extension.md)
+* **Update**: [pi-ritari lives in this repo](/decisions/pi-ritari-lives-in-this-repo.md)
+* **Update**: [The package owns brief injection](/decisions/the-package-owns-brief-injection.md)
+* **Update**: [OKF structure lint rules](/ideas/okf-structure-lint-rules.md)
+* **Update**: [Reserve task notes for ongoing efforts](/tasks/reserve-task-notes-for-ongoing-efforts.md)
+* **Archive**: [Reserve task notes for ongoing efforts](/tasks/archive/reserve-task-notes-for-ongoing-efforts.md) (was tasks/reserve-task-notes-for-ongoing-efforts)
+* **Archive**: [Implement archive subdirectories](/tasks/archive/implement-archive-subdirectories.md) (was tasks/implement-archive-subdirectories)
+* **Archive**: [Implement note merge and delete redirect](/tasks/archive/implement-note-merge-and-delete-redirect.md) (was tasks/implement-note-merge-and-delete-redirect)
+* **Archive**: [Implement rit survey](/tasks/archive/implement-rit-survey.md) (was tasks/implement-rit-survey)
+* **Archive**: [Screen notes for hidden instructions](/ideas/archive/screen-notes-for-hidden-instructions.md) (was ideas/screen-notes-for-hidden-instructions)
+* **Archive**: [Archive into a subdirectory](/ideas/archive/archive-into-a-subdirectory.md) (was ideas/archive-into-a-subdirectory)
+* **Archive**: [Note merge and delete with redirect](/ideas/archive/note-merge-and-delete-with-redirect.md) (was ideas/note-merge-and-delete-with-redirect)
+* **Archive**: [rit survey](/ideas/archive/rit-survey.md) (was ideas/rit-survey)
+* **Archive**: [Pi extension](/ideas/archive/pi-extension.md) (was ideas/pi-extension)
 
 ## 2026-11-06
 

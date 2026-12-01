@@ -37,7 +37,7 @@ state: done
 
 # Relations
 
-- implements [Screen notes for hidden instructions](/ideas/screen-notes-for-hidden-instructions.md)
+- implements [Screen notes for hidden instructions](/ideas/archive/screen-notes-for-hidden-instructions.md)
 
 [^1]: Clinton, development session 2026-11-01
 [^2]: Branch claude/wonderful-feynman-mres83

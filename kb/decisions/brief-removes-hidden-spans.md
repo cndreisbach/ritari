@@ -12,6 +12,6 @@ generated: {by: claude-code, at: 2026-11-01T14:45:56Z}
 - [rationale] The brief is injected into a session automatically, before anyone reviews it, so hidden text there should never reach the agent [^1]
 
 # Relations
-- relates_to [Screen notes for hidden instructions](/ideas/screen-notes-for-hidden-instructions.md)
+- relates_to [Screen notes for hidden instructions](/ideas/archive/screen-notes-for-hidden-instructions.md)
 
 [^1]: Clinton, development session 2026-11-01

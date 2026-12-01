@@ -21,7 +21,7 @@ sources:
   - id: "6"
     resource: https://docs.openclaw.ai/concepts/dreaming
     title: OpenClaw, Dreaming
-generated: {by: claude-code, at: 2026-12-01T18:30:29Z}
+generated: {by: claude-code, at: 2026-12-01T18:44:26Z}
 priority: high
 state: accepted
 ---
@@ -100,12 +100,15 @@ do this).
 - [outcome] All three CLI prerequisites shipped: archive subdirectories (v5.0.0), note merge and delete --redirect-to (v5.1.0), rit survey (v5.2.0) [^2]
 - [next-step] Write the ritari-dream skill; first settle the open thread on renaming ritari-reflect versus a fourth skill [^2]
 - [outcome] Clinton chose to rename ritari-reflect to ritari-dream, resolving the open thread [^2]
+- [outcome] First deep pass over this kb (2026-12-01): 3 notes condensed, 8 settled threads closed, 9 notes archived; survey went from 21 findings to 7 [^2]
+- [context] Closing a settled thread takes note edit --op find_replace with the exact line and its newline; an op to remove or recategorize one observation would make it easier [^2]
+- [context] replace_section writes a blank line after the Observations heading, unlike note write [^2]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
-- depends_on [Note merge and delete with redirect](/ideas/note-merge-and-delete-with-redirect.md)
-- depends_on [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
-- depends_on [rit survey](/ideas/rit-survey.md)
+- depends_on [Note merge and delete with redirect](/ideas/archive/note-merge-and-delete-with-redirect.md)
+- depends_on [Archive into a subdirectory](/ideas/archive/archive-into-a-subdirectory.md)
+- depends_on [rit survey](/ideas/archive/rit-survey.md)
 - revisits [Skill set after routing review](/decisions/skill-set-after-routing-review.md)
 - relates_to [Provenance and lifecycle lint rules](/ideas/provenance-and-lifecycle-lint-rules.md)
 - decided_by [ritari-dream replaces ritari-reflect](/decisions/ritari-dream-replaces-ritari-reflect.md)

@@ -6,6 +6,7 @@ sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
 generated: {by: claude-code, at: 2026-12-01T18:29:08Z}
+archived: true
 priority: medium
 state: done
 ---
@@ -20,7 +21,7 @@ state: done
 - [outcome] PR 29 merged into main (v5.2.0) [^1]
 
 # Relations
-- implements [rit survey](/ideas/rit-survey.md)
+- implements [rit survey](/ideas/archive/rit-survey.md)
 - decided_by [rit survey is a command, not lint rules](/decisions/rit-survey-is-a-command-not-lint-rules.md)
 
 [^1]: Clinton, development session 2026-12-01
