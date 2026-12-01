@@ -5,7 +5,7 @@ description: Make note archive move notes into <dir>/archive/, with resolution, 
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T17:25:40Z}
+generated: {by: claude-code, at: 2026-12-01T17:45:30Z}
 priority: high
 state: open
 ---
@@ -34,6 +34,8 @@ state: open
 - [decision] A daily refresh links a touched note that was archived since, via the archive fallback, keeping archived notes linked as the Touched decision requires [^1]
 - [decision] A relation target written as a path or ID also falls back to archive/, so --rel to an old ID links the archived note [^1]
 - [next-step] Clinton reviews the branch; open a PR only when asked [^1]
+- [outcome] Opened PR 27 https://github.com/cndreisbach/ritari/pull/27 [^1]
+- [next-step] Review and merge PR 27; merging releases v5.0.0, then mark this task and the Archive into a subdirectory idea done [^1]
 
 # Relations
 - implements [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
