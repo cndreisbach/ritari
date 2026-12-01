@@ -5,7 +5,7 @@ description: Add rit note merge <from> <into> and rit note delete --redirect-to,
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T18:15:14Z}
+generated: {by: claude-code, at: 2026-12-01T18:16:05Z}
 priority: high
 state: open
 ---
@@ -30,6 +30,8 @@ state: open
 - [decision] Merging a live note into an archived one is refused; restore the target first [^1]
 - [decision] delete's broke_links_in stays graph-based; --redirect-to also rewrites notes that cite the deleted note only as a source [^1]
 - [next-step] Clinton reviews; open a PR when asked. Then rit survey, then the ritari-dream skill [^1]
+- [outcome] Opened PR 28 https://github.com/cndreisbach/ritari/pull/28 [^1]
+- [next-step] Review and merge PR 28 (releases v5.1.0), then mark this task and the merge idea done [^1]
 
 # Relations
 - implements [Note merge and delete with redirect](/ideas/note-merge-and-delete-with-redirect.md)
