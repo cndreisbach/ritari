@@ -26,7 +26,7 @@ state: done
 - [state] done [^3]
 
 # Relations
-- relates_to [Stop flagging links to index files as dangling](/tasks/stop-flagging-links-to-index-files-as-dangling.md)
+- relates_to [Stop flagging links to index files as dangling](/tasks/archive/stop-flagging-links-to-index-files-as-dangling.md)
 - part_of [Roadmap](/projects/roadmap.md)
 
 [^1]: Clinton, development session 2026-10-18

@@ -2,6 +2,7 @@
 
 * [Agent and model in the actor](/decisions/agent-and-model-in-the-actor.md) - Stamp an agent as <agent>/<model> when the model is known; humans never carry a model.
 * [Archived notes are screened like live ones](/decisions/archived-notes-are-screened-like-live-ones.md) - Archived notes are screened like live ones.
+* [Archiving moves notes into archive subdirectories](/decisions/archiving-moves-notes-into-archive-subdirectories.md) - note archive moves a note to <dir>/archive/, released as a breaking change; collisions are errors and writes skip archived notes.
 * [Brief removes hidden spans](/decisions/brief-removes-hidden-spans.md) - brief removes hidden spans and invisible characters from what it prints, and marks the notes it changed.
 * [Escape invisible characters in text output](/decisions/escape-invisible-characters-in-text-output.md) - Invisible characters are escaped in text-mode output only; note view and read stay raw.
 * [JSON output](/decisions/json-output.md) - Add rit --output json as newline-delimited JSON documents mirroring the flat YAML stream.

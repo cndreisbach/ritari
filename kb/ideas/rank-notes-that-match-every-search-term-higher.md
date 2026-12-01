@@ -16,6 +16,6 @@ state: proposed
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
-- relates_to [Test against the upstream OKF example bundles](/tasks/test-against-the-upstream-okf-example-bundles.md)
+- relates_to [Test against the upstream OKF example bundles](/tasks/archive/test-against-the-upstream-okf-example-bundles.md)
 
 [^1]: Upstream OKF bundle test, development session 2026-10-18 (cloud)

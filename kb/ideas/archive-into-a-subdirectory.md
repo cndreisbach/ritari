@@ -6,7 +6,7 @@ tags: [lifecycle, archive, navigation]
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T17:14:22Z}
+generated: {by: claude-code, at: 2026-12-01T17:19:28Z}
 priority: high
 state: accepted
 ---
@@ -59,10 +59,12 @@ rewritten exactly as `rit note move` rewrites them today.
 - [open-thread] Archiving now changes a note's ID; release it as a breaking change (v5) or as a feature? [^1]
 - [open-thread] Archiving onto an existing archive/<slug>: refuse, or add a suffix? [^1]
 - [open-thread] Should note write's title lookup skip archived notes, so a new note can reuse a retired title instead of adding to the archived one? [^1]
+- [outcome] Clinton resolved the open threads: breaking change, collisions error, writes skip archived notes [^1]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
 - relates_to [Allow nested type directories](/ideas/allow-nested-type-directories.md)
 - supports [Ritari dream skill](/ideas/ritari-dream-skill.md)
+- decided_by [Archiving moves notes into archive subdirectories](/decisions/archiving-moves-notes-into-archive-subdirectories.md)
 
 [^1]: Clinton, development session 2026-12-01

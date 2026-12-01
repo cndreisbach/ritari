@@ -19,6 +19,6 @@ generated: {by: pi/~deepseek/deepseek-flash-latest, at: 2026-10-18T19:57:35Z}
 - [constraint] When no model is known the actor stays the bare agent name, so existing stamps and every other agent are unaffected [^1]
 
 # Relations
-- affects [Detect Pi as an agent](/tasks/detect-pi-as-an-agent.md)
+- affects [Detect Pi as an agent](/tasks/archive/detect-pi-as-an-agent.md)
 
 [^1]: [Branch feat/detect-pi-and-model, 2026-10-18](/daily/2026-10-18.md)
