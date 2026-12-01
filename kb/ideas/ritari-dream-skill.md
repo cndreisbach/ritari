@@ -21,7 +21,7 @@ sources:
   - id: "6"
     resource: https://docs.openclaw.ai/concepts/dreaming
     title: OpenClaw, Dreaming
-generated: {by: claude-code, at: 2026-12-01T18:44:26Z}
+generated: {by: claude-code, at: 2026-12-01T18:48:36Z}
 priority: high
 state: accepted
 ---
@@ -101,8 +101,7 @@ do this).
 - [next-step] Write the ritari-dream skill; first settle the open thread on renaming ritari-reflect versus a fourth skill [^2]
 - [outcome] Clinton chose to rename ritari-reflect to ritari-dream, resolving the open thread [^2]
 - [outcome] First deep pass over this kb (2026-12-01): 3 notes condensed, 8 settled threads closed, 9 notes archived; survey went from 21 findings to 7 [^2]
-- [context] Closing a settled thread takes note edit --op find_replace with the exact line and its newline; an op to remove or recategorize one observation would make it easier [^2]
-- [context] replace_section writes a blank line after the Observations heading, unlike note write [^2]
+- [outcome] Both CLI annoyances from the first dream are fixed: note edit --op remove_observation closes one observation by its --obs text, and replace_section writes Observations and Relations without a blank line under the heading [^2]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)

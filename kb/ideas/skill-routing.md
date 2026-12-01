@@ -14,12 +14,11 @@ sources:
     resource: Clinton, development session 2026-10-31
   - id: "5"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T18:43:08Z}
+generated: {by: claude-code, at: 2026-12-01T18:48:22Z}
 state: done
 ---
 
 # Observations
-
 - [idea] Collapse the seven skills, whose descriptions overlapped and competed for the same requests, into fewer distinct ones so the model routes reliably [^1]
 - [constraint] Agent Skills implementations advertise only a skill's name and description, and the description alone decides whether it loads; every advertised skill competes for the same requests [^1]
 - [constraint] Shipped skills stay portable (they install to ~/.agents/skills for any Agent Skills implementation), so no agent-specific frontmatter such as disable-model-invocation [^1]

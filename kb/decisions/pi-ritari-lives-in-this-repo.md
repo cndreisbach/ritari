@@ -6,12 +6,11 @@ tags: [pi, extension, npm, packaging]
 sources:
   - id: "1"
     resource: Clinton, development session 2026-10-31
-generated: {by: claude-code, at: 2026-12-01T18:43:51Z}
+generated: {by: claude-code, at: 2026-12-01T18:48:23Z}
 state: accepted
 ---
 
 # Observations
-
 - [decision] the package lives at pi-ritari/ in this repo and publishes to npm as pi-ritari, not a separate repo [^1]
 - [decision] its version matches the CLI version from the same release tag (pi-ritari 3.1.0 pairs with rit 3.1.0), and it publishes only when pi-ritari/ changed since the previous tag [^1]
 - [rationale] npm tarballs pack only the package directory, Go tooling ignores directories with no Go files, and one release keeps the wrapper and the CLI in lockstep [^1]

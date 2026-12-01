@@ -54,6 +54,7 @@
 * **Archive**: [Note merge and delete with redirect](/ideas/archive/note-merge-and-delete-with-redirect.md) (was ideas/note-merge-and-delete-with-redirect)
 * **Archive**: [rit survey](/ideas/archive/rit-survey.md) (was ideas/rit-survey)
 * **Archive**: [Pi extension](/ideas/archive/pi-extension.md) (was ideas/pi-extension)
+* **Update**: [Pi extension](/ideas/archive/pi-extension.md)
 
 ## 2026-11-06
 

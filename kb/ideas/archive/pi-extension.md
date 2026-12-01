@@ -13,13 +13,12 @@ sources:
   - id: "4"
     resource: /daily/2026-10-30.md
     title: Daily note 2026-10-30
-generated: {by: claude-code, at: 2026-12-01T18:43:24Z}
+generated: {by: claude-code, at: 2026-12-01T18:48:22Z}
 archived: true
 state: done
 ---
 
 # Observations
-
 - [idea] Integrate Ritari with Pi through its extension mechanism, limited to what a skill cannot do: a typed tool surface, deterministic session-start injection, and enforcement of write and move policy [^1]
 - [constraint] Pi already discovers ~/.agents/skills, the default target of rit install skills, and loads AGENTS.md, so using rit and reading open threads first need no extension [^1]
 - [constraint] rit under an agent is a CLI with edges (flat-YAML streams, --flag=value for values starting with a dash, --content - for multi-line bodies, project resolution); a registered tool with a schema removes that friction [^1]
