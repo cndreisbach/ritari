@@ -5,9 +5,9 @@ description: Make note archive move notes into <dir>/archive/, with resolution, 
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-01
-generated: {by: claude-code, at: 2026-12-01T17:45:30Z}
+generated: {by: claude-code, at: 2026-12-01T18:01:10Z}
 priority: high
-state: open
+state: done
 ---
 
 # Steps
@@ -36,6 +36,8 @@ state: open
 - [next-step] Clinton reviews the branch; open a PR only when asked [^1]
 - [outcome] Opened PR 27 https://github.com/cndreisbach/ritari/pull/27 [^1]
 - [next-step] Review and merge PR 27; merging releases v5.0.0, then mark this task and the Archive into a subdirectory idea done [^1]
+- [state] done [^1]
+- [outcome] PR 27 merged into main; the release workflow publishes it as v5.0.0 [^1]
 
 # Relations
 - implements [Archive into a subdirectory](/ideas/archive-into-a-subdirectory.md)
