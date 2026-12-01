@@ -13,10 +13,10 @@ is computed from the files on demand. The files are the source of truth.
 ## Native tools first
 
 If your agent has native Ritari tools (for example `ritari_search`,
-`ritari_read`, `ritari_write`, and `ritari_edit` in Pi), prefer them over
+`ritari_read`, `ritari_daily`, `ritari_write`, and `ritari_edit` in Pi), prefer them over
 running `rit` in a shell whenever they support the operation. Use the CLI for
-operations or options those tools do not expose: daily notes, listings,
-metadata filters, moving and archiving, projects, and maintenance. Both go
+operations or options those tools do not expose: writing daily notes, listings,
+moving and archiving, projects, and maintenance. Both go
 through Ritari, so never edit knowledge-base files directly either way, and
 search before you write.
 

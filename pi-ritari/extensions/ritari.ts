@@ -1,7 +1,7 @@
 /**
  * pi-ritari: Ritari long-term memory for Pi.
  *
- * Registers four typed tools over the `rit` CLI and adds `rit brief` to the
+ * Registers five typed tools over the `rit` CLI and adds `rit brief` to the
  * start of a session. Requires `rit` on PATH; see the README.
  */
 

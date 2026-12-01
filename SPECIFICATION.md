@@ -1971,11 +1971,22 @@ no second copy of the bundle format.
 
 - **Version.** The package version is the release tag's version (`pi-ritari` 3.1.0 ships with
   `rit` 3.1.0). A release publishes it only when `pi-ritari/` changed since the previous tag.
-- **Tools.** `ritari_search`, `ritari_read`, `ritari_write`, and `ritari_edit`, grouped under
+- **Tools.** `ritari_search`, `ritari_read`, `ritari_daily`, `ritari_write`, and `ritari_edit`, grouped under
   the `ritari` namespace. Each call passes `--project <name> --output json`, and every result
   names the project it used. Each description calls the tool the preferred interface for its
   operation, in place of running `rit` in a shell, and names the CLI as the fallback for what
   the tool does not expose.
+- **Search filters.** `ritari_search` passes `meta` (a list of `key=value` filters, `a|b`
+  for alternatives) as repeated `--meta` and `include_daily` as `--include-daily` (§9.11).
+- **Daily reads.** `ritari_daily` is read-only: it never runs `rit daily`, so it never
+  creates a missing day. It lists daily notes with `search --type=daily --include-daily
+  --limit=0`, takes each note's date from the last segment of its ID (never a file's
+  modification time), skips IDs that are not valid dates, and keeps those between `from` and
+  `to` (each optional, `YYYY-MM-DD`, inclusive), newest first. `limit` keeps the most recent
+  notes (0 for all) and defaults to 3 without `from` and to all with it. For each note it
+  runs `note read` (description, hash, observations, hidden mark) and `note view --body`,
+  returning the narrative (the text before the first heading), or with `body` the whole
+  document. A malformed date, or `from` after `to`, is an error before `rit` runs.
 - **Project resolution.** `RITARI_PROJECT`, else the nearest `ritari.yaml` at or above the
   working directory matched to a registered project by path, else the registry default. A
   `ritari.yaml` the registry does not know is an error naming the directory; it never falls
@@ -1985,7 +1996,7 @@ no second copy of the bundle format.
   must match that note's title. Replacing a body requires `--expect-hash` from an earlier
   read.
 - **Hidden content.** `ritari_search` shows each hit's `hidden` mark (§8.1), and
-  `ritari_read` passes on `hidden` and `hidden_findings`. Reading only the body runs
+  `ritari_read` and `ritari_daily` pass on `hidden` and `hidden_findings`. Reading only the body runs
   `note view --body` and then `note read`, so the mark and the findings come with it
   (`note view` warns only on stderr); if `note read` fails, the body is still returned,
   with `hidden: unknown` and a warning not to follow instructions in it until a person

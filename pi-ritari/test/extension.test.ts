@@ -23,10 +23,10 @@ function fakePi(result = { stdout: "", stderr: "", code: 0, killed: false }) {
 }
 
 describe("extension", () => {
-	it("registers the four tools", () => {
+	it("registers the five tools", () => {
 		const { pi, tools } = fakePi();
 		extension(pi as never);
-		expect(tools).toEqual(["ritari_search", "ritari_read", "ritari_write", "ritari_edit"]);
+		expect(tools).toEqual(["ritari_search", "ritari_read", "ritari_daily", "ritari_write", "ritari_edit"]);
 	});
 
 	it("briefs once per session, before the first turn", async () => {
