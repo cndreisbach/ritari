@@ -69,16 +69,21 @@ func (r reported) Error() string { return r.msg }
 
 type exitCode int
 
-// Main runs the CLI and returns the process exit status.
-func Main(args []string, io IO) (code int) {
-	var cli CLI
-	parser, err := kong.New(&cli,
+// NewParser builds the parser for the command tree without running anything.
+func NewParser(target *CLI, stdout, stderr io.Writer) (*kong.Kong, error) {
+	return kong.New(target,
 		kong.Name("rit"),
 		kong.Description("Ritari: a long-term memory for AI agents, kept as OKF markdown files."),
-		kong.Writers(io.Stdout, io.Stderr),
+		kong.Writers(stdout, stderr),
 		kong.Exit(func(c int) { panic(exitCode(c)) }),
 		kong.UsageOnError(),
 	)
+}
+
+// Main runs the CLI and returns the process exit status.
+func Main(args []string, io IO) (code int) {
+	var cli CLI
+	parser, err := NewParser(&cli, io.Stdout, io.Stderr)
 	if err != nil {
 		warn(io, err)
 		return 2
