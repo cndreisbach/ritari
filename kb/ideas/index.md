@@ -9,6 +9,7 @@
 * [Rank notes that match every search term higher](/ideas/rank-notes-that-match-every-search-term-higher.md) - search sums per-term scores, so a note that repeats one term can outrank a note whose title holds every term.
 * [rit fmt](/ideas/rit-fmt.md) - Rewrite hand-edited notes into rit's canonical form, with a --check mode for CI.
 * [Ritari dream skill](/ideas/ritari-dream-skill.md) - A skill that consolidates the knowledge base: merges redundant notes, condenses overgrown ones, and archives what they replace.
+* [Ritari website](/ideas/ritari-website.md) - A public site that explains what Ritari is, why an agent wants it, and how to install, use, and maintain a knowledge base.
 * [Skill routing](/ideas/skill-routing.md) - Collapsed seven overlapping skills into three (now ritari, ritari-ingest, ritari-dream); one measurement thread remains.
 * [stale_after support](/ideas/stale-after-support.md) - Let notes declare when they expire (OKF stale_after) and surface expired ones.
 

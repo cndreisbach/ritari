@@ -2,6 +2,8 @@ module github.com/cndreisbach/ritari
 
 go 1.26.9
 
+toolchain go1.27.5
+
 require (
 	github.com/stretchr/testify v1.12.1
 	github.com/yuin/goldmark v1.8.6

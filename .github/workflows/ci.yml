@@ -33,3 +33,12 @@ jobs:
         run: npm run typecheck --prefix pi-ritari
       - name: Test pi-ritari
         run: npm test --prefix pi-ritari
+
+      - name: Install website dependencies
+        run: npm ci --prefix docs
+      - name: Check the command reference is current
+        run: |
+          mise run docs:cli
+          git diff --exit-code -- docs/src/content/docs/reference/cli.md
+      - name: Build website
+        run: npm run build --prefix docs

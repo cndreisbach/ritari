@@ -1,5 +1,5 @@
 [tools]
-go = "1.27.2"
+go = "1.27.5"
 golangci-lint = "2.15.0"
 "go:golang.org/x/vuln/cmd/govulncheck" = "1.9.0"
 svu = "3.4.1"
@@ -26,6 +26,29 @@ run = "go test ./..."
 [tasks."test:pi"]
 description = "Typecheck and test the pi-ritari package"
 run = "npm --prefix pi-ritari run typecheck && npm --prefix pi-ritari test"
+
+[tasks."docs:cli"]
+description = "Regenerate the website's command reference from the command tree"
+run = "go run ./cmd/rit-docs > docs/src/content/docs/reference/cli.md"
+
+[tasks."docs:install"]
+description = "Install the website's dependencies"
+run = "npm --prefix docs ci"
+
+[tasks."docs:dev"]
+description = "Serve the website locally"
+depends = ["docs:cli"]
+run = "npm --prefix docs run dev"
+
+[tasks."docs:build"]
+description = "Build the website"
+depends = ["docs:cli"]
+run = "npm --prefix docs run build"
+
+[tasks."docs:preview"]
+description = "Preview the built website"
+depends = ["docs:build"]
+run = "npm --prefix docs run preview"
 
 [tasks.tidy]
 description = "Tidy modules"

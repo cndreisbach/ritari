@@ -1,0 +1,196 @@
+/* Ritari docs: warm ink-on-parchment palette, serif headings, mono accents. */
+
+:root {
+	--rite-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
+		Georgia, 'Times New Roman', serif;
+	--rite-rule: #e4dac6;
+	--rite-paper: #fdfaf3;
+	--rite-paper-edge: #f2ead9;
+
+	--sl-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+		'Helvetica Neue', Arial, sans-serif;
+	--sl-font-mono: ui-monospace, 'SFMono-Regular', 'SF Mono', Menlo, Consolas,
+		'Liberation Mono', monospace;
+
+	--sl-content-width: 48rem;
+	--sl-sidebar-width: 18rem;
+
+	/* Dark mode: ink on near-black, rust accent. */
+	--sl-color-white: #fdf8ee;
+	--sl-color-gray-1: #ece3d2;
+	--sl-color-gray-2: #c8bda8;
+	--sl-color-gray-3: #93866f;
+	--sl-color-gray-4: #6a5f4d;
+	--sl-color-gray-5: #3d362b;
+	--sl-color-gray-6: #241f19;
+	--sl-color-gray-7: #1a1611;
+	--sl-color-black: #12100d;
+
+	--sl-color-accent-low: #3a1d10;
+	--sl-color-accent: #e0703f;
+	--sl-color-accent-high: #f2a882;
+
+	--sl-color-text: #d9cfbc;
+	--sl-color-text-accent: #e0703f;
+	--sl-color-text-invert: #17120e;
+	--sl-color-bg: #12100d;
+	--sl-color-bg-nav: #181410;
+	--sl-color-bg-sidebar: #161310;
+	--sl-color-bg-inline-code: #241f19;
+	--sl-color-bg-accent: #e0703f;
+	--sl-color-hairline: #2a241c;
+	--sl-color-hairline-light: #3d362b;
+	--sl-color-hairline-shade: #0c0a08;
+
+	--rite-rule: #2f281f;
+	--rite-paper: #191511;
+	--rite-paper-edge: #221d17;
+}
+
+:root[data-theme='light'] {
+	--sl-color-white: #1b1611;
+	--sl-color-gray-1: #2a231b;
+	--sl-color-gray-2: #3a3127;
+	--sl-color-gray-3: #5c5142;
+	--sl-color-gray-4: #8a7c68;
+	--sl-color-gray-5: #c9bda8;
+	--sl-color-gray-6: #ece4d3;
+	--sl-color-gray-7: #f6f0e4;
+	--sl-color-black: #fbf7ee;
+
+	--sl-color-accent-low: #f3ddcf;
+	--sl-color-accent: #a8410f;
+	--sl-color-accent-high: #7c2f0a;
+
+	--sl-color-text: #332b21;
+	--sl-color-text-accent: #a8410f;
+	--sl-color-text-invert: #fbf7ee;
+	--sl-color-bg: #fbf7ee;
+	--sl-color-bg-nav: #f4eee0;
+	--sl-color-bg-sidebar: #fbf7ee;
+	--sl-color-bg-inline-code: #f1e9d8;
+	--sl-color-bg-accent: #a8410f;
+	--sl-color-hairline: #e4dac6;
+	--sl-color-hairline-light: #ece4d3;
+	--sl-color-hairline-shade: #d8ccb4;
+
+	--rite-rule: #e4dac6;
+	--rite-paper: #fdfaf3;
+	--rite-paper-edge: #f2ead9;
+}
+
+/* A faint paper grain, so the page reads as stock rather than screen. */
+body {
+	background-image:
+		radial-gradient(circle at 18% -10%, color-mix(in srgb, var(--sl-color-accent) 7%, transparent), transparent 55%),
+		radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--sl-color-accent) 4%, transparent), transparent 45%);
+	background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title,
+.hero h1 {
+	font-family: var(--rite-serif);
+	font-weight: 600;
+	letter-spacing: -0.015em;
+}
+
+.sl-markdown-content h2 {
+	padding-top: 0.4rem;
+	border-top: 1px solid var(--sl-color-hairline);
+}
+
+.sl-markdown-content h2::before,
+.sl-markdown-content h3::before {
+	content: '';
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-inline-end: 0.6rem;
+	background: var(--sl-color-accent);
+	transform: translateY(-0.1em) rotate(45deg);
+}
+
+.sl-markdown-content h3::before {
+	width: 0.35rem;
+	height: 0.35rem;
+	opacity: 0.7;
+}
+
+.sl-markdown-content a:not(:where(.not-content *)) {
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 3px;
+}
+
+.sl-markdown-content pre:not(:where(.not-content *)) {
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 4px;
+	background: var(--rite-paper-edge);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+	border-collapse: collapse;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-xs);
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Sidebar and top nav: mono, uppercase group labels, rust active rule. */
+.sidebar-content summary .group-label > span,
+.sidebar-content summary > span:not(.caret) {
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-2xs);
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+}
+
+.sidebar-content a[aria-current='page'] {
+	border-inline-start: 2px solid var(--sl-color-accent);
+	margin-inline-start: -2px;
+	font-weight: 600;
+}
+
+header.header {
+	border-bottom: 1px solid var(--sl-color-hairline);
+	background: color-mix(in srgb, var(--sl-color-bg-nav) 88%, transparent);
+	backdrop-filter: blur(6px);
+}
+
+.site-title {
+	font-size: var(--sl-text-lg);
+	letter-spacing: 0.01em;
+}
+
+.site-title img {
+	transition: transform 200ms ease;
+}
+
+.site-title:hover img {
+	transform: rotate(-4deg);
+}
+
+/* Larger, quieter footer line under the content. */
+footer .meta {
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-2xs);
+}
+
+/* Splash pages drop the right-hand rule. */
+[data-page-type='splash'] .sl-markdown-content h2 {
+	border-top: none;
+}

@@ -56,6 +56,16 @@ Workflow:
 - **Skills are part of the product.** Any change to how an agent should drive
   the CLI must update the matching `internal/skills/*/SKILL.md` in the same
   change (spec §11).
+- **`docs/` is the user documentation.** The website's prose is canonical there;
+  `README.md` is a short pitch plus links. `docs/src/content/docs/reference/cli.md`
+  is generated from the command tree (`mise run docs:cli`) and must never be
+  edited by hand. The site links to `SPECIFICATION.md` rather than restating it,
+  so a behavior change means a spec change, not a second copy of the contract.
+- **Links in `docs/` are relative to the page's own URL.** A page served at
+  `start/install/` reaches its sibling as `../quick-start/`, not `quick-start/`,
+  because the page URL is the last path segment. `npm run build` (and so
+  `mise run docs:build`) fails on an internal link that resolves to nothing
+  (`docs/scripts/check-links.mjs`), and on a stale generated command reference.
 
 ## Layout
 
@@ -75,7 +85,10 @@ Workflow:
 | `internal/cli` | kong command tree; text and machine output |
 | `internal/skills` | Embedded agent skills, installed by `rit install skills` |
 | `internal/hooks` | Project-scoped Claude Code session hooks, installed by `rit install hooks` |
+| `internal/clidoc` | The command tree rendered as markdown, for the site's reference page |
 | `pi-ritari` | The Pi package (npm `pi-ritari`): typed tools over the CLI plus the session brief; versioned with the CLI |
+| `cmd/rit-docs` | Writes `docs/src/content/docs/reference/cli.md`; run by `mise run docs:cli` |
+| `docs` | The website (Astro + Starlight): canonical user documentation |
 
 ## Tooling
 
@@ -95,6 +108,10 @@ mise run build                        # go build -o bin/rit ./cmd/rit (bin/ is g
 mise run test                         # go test ./...
 mise run test:pi                      # typecheck and test pi-ritari
 mise run tidy                         # go mod tidy
+mise run docs:install                 # npm ci --prefix docs
+mise run docs:dev                     # serve the site locally
+mise run docs:build                   # generate the CLI reference, build the site
+mise run docs:cli                     # regenerate docs/.../reference/cli.md only
 mise run archive-tasks                # archive task notes whose state is done (--dry-run to preview)
 mise exec -- golangci-lint run ./...
 mise exec -- go vet ./...
@@ -102,13 +119,20 @@ mise exec -- rit search roadmap       # the project knowledge base
 ```
 
 Before finishing any change, `gofmt`, `go vet ./...`, `go test ./...`, and
-`golangci-lint run ./...`, each run through mise, must all be clean.
+`golangci-lint run ./...`, each run through mise, must all be clean. A change to
+the command tree or to `docs/` also needs `mise run docs:build`.
 
 ## CI and releases
 
 - `.github/workflows/ci.yml` runs on every PR: `go test ./...`,
   `golangci-lint`, and `govulncheck` on Linux, with okflint installed and
-  `RITARI_REQUIRE_OKFLINT=1` so a missing okflint fails the run.
+  `RITARI_REQUIRE_OKFLINT=1` so a missing okflint fails the run. It also builds
+  `pi-ritari`, and checks that the generated command reference is current and
+  that the site builds.
+- `.github/workflows/docs.yml` publishes the website to GitHub Pages on every
+  push to `main` that touches `docs/`, the command tree, or the prose it links
+  to. `docs/astro.config.mjs` sets `site` and `base`; a custom domain changes
+  those two lines and nothing else.
 - `.github/workflows/release.yml` runs on every push to `main`: the CI job,
   then the release. The next version comes from the Conventional Commits since
   the last `v*` tag (via `svu`): a breaking change bumps major, `feat` bumps

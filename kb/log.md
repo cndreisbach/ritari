@@ -1,5 +1,19 @@
 # Update Log
 
+## 2026-12-12
+
+* **Update**: [Write the ritari-dream skill](/tasks/write-the-ritari-dream-skill.md)
+* **Update**: [Ritari dream skill](/ideas/ritari-dream-skill.md)
+* **Create**: [2026-12-12](/daily/2026-12-12.md)
+* **Update**: [2026-12-12](/daily/2026-12-12.md)
+* **Create**: [Ritari website](/ideas/ritari-website.md)
+* **Update**: [Roadmap](/projects/roadmap.md)
+* **Create**: [Build the Ritari website](/tasks/build-the-ritari-website.md)
+* **Create**: [Website built with Astro Starlight](/decisions/website-built-with-astro-starlight.md)
+* **Update**: [Website built with Astro Starlight](/decisions/website-built-with-astro-starlight.md)
+* **Update**: [Ritari website](/ideas/ritari-website.md)
+* **Update**: [Build the Ritari website](/tasks/build-the-ritari-website.md)
+
 ## 2026-12-01
 
 * **Create**: [2026-12-01](/daily/2026-12-01.md)
