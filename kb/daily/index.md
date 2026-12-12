@@ -1,5 +1,6 @@
 # 2026
 
+* [2026-12-12](/daily/2026-12-12.md) - Verified the ritari-dream skill shipped as v6.0.0 and closed its task and idea.
 * [2026-12-01](/daily/2026-12-01.md) - Fixed issue 18 and implemented issues 19 and 20, one PR each.
 * [2026-11-06](/daily/2026-11-06.md) - Narrowed the skill guidance on when to create task notes.
 * [2026-11-01](/daily/2026-11-01.md) - Hidden-content screening: phases 1 and 2.

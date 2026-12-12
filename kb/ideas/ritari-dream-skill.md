@@ -21,9 +21,12 @@ sources:
   - id: "6"
     resource: https://docs.openclaw.ai/concepts/dreaming
     title: OpenClaw, Dreaming
-generated: {by: claude-code, at: 2026-12-01T18:48:36Z}
+  - id: "7"
+    resource: https://github.com/cndreisbach/ritari/releases/tag/v6.0.0
+    title: v6.0.0
+generated: {by: human:cndreisbach, at: 2026-12-12T15:19:49Z}
 priority: high
-state: accepted
+state: done
 ---
 
 A skill that consolidates the knowledge base the way the "dream" skills in other
@@ -93,15 +96,16 @@ do this).
 - [idea] Rewrite notes forward-facing (current state, decisions, open threads); history stays in archived notes, sources, log.md, and git [^1] [^2]
 - [context] ideas/skill-routing is an example: 20 observations of history, an open thread recorded twice, outcomes repeated in its decision note [^1] [^2]
 - [fact] Condensing in place already works with note edit --op replace_section --section Observations, but provenance has to be carried by hand [^1] [^2]
-- [open-thread] Keep ritari-dream as a separate fourth skill instead, as the issue names it? Its description would then have to exclude daily notes [^1] [^2]
 - [context] Prior art splits into generative dreaming (affect-weighted narratives that save nothing) and consolidation dreaming (orient, gather, consolidate, prune) [^3] [^4] [^5] [^6]
 - [idea] Borrowed — recurrence across notes as the gate, a cheap survey before deep reads, decisions banked, deletion only on a second pass, a run budget, a record the next dream reads [^3] [^4] [^5] [^6]
 - [idea] Borrowed from generative dreaming — association: link notes that share themes but aren't linked [^3] [^4] [^5] [^6]
 - [outcome] All three CLI prerequisites shipped: archive subdirectories (v5.0.0), note merge and delete --redirect-to (v5.1.0), rit survey (v5.2.0) [^2]
-- [next-step] Write the ritari-dream skill; first settle the open thread on renaming ritari-reflect versus a fourth skill [^2]
 - [outcome] Clinton chose to rename ritari-reflect to ritari-dream, resolving the open thread [^2]
 - [outcome] First deep pass over this kb (2026-12-01): 3 notes condensed, 8 settled threads closed, 9 notes archived; survey went from 21 findings to 7 [^2]
 - [outcome] Both CLI annoyances from the first dream are fixed: note edit --op remove_observation closes one observation by its --obs text, and replace_section writes Observations and Relations without a blank line under the heading [^2]
+- [state] done [^7]
+- [outcome] Shipped in v6.0.0 (2026-12-01): ritari-dream replaces ritari-reflect in internal/skills, with the light pass in SKILL.md and the deep pass in references/deep.md [^7]
+- [fact] On 2026-12-12 the Homebrew rit on PATH was 4.3.0, missing remove_observation and other recent ops; Clinton upgraded it during the session, so check rit version before relying on a newer op [^7]
 
 # Relations
 - part_of [Roadmap](/projects/roadmap.md)
@@ -118,3 +122,4 @@ do this).
 [^4]: [AR Labs, Dream](https://arlabs.tech/skills/dream)
 [^5]: [ahaaiclub, Agent Dream](https://clawhub.ai/ahaaiclub/skills/agent-dream)
 [^6]: [OpenClaw, Dreaming](https://docs.openclaw.ai/concepts/dreaming)
+[^7]: [v6.0.0](https://github.com/cndreisbach/ritari/releases/tag/v6.0.0)

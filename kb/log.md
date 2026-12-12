@@ -1,5 +1,12 @@
 # Update Log
 
+## 2026-12-12
+
+* **Update**: [Write the ritari-dream skill](/tasks/write-the-ritari-dream-skill.md)
+* **Update**: [Ritari dream skill](/ideas/ritari-dream-skill.md)
+* **Create**: [2026-12-12](/daily/2026-12-12.md)
+* **Update**: [2026-12-12](/daily/2026-12-12.md)
+
 ## 2026-12-01
 
 * **Create**: [2026-12-01](/daily/2026-12-01.md)
