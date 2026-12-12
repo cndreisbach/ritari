@@ -22,4 +22,5 @@
 * [The package owns brief injection](/decisions/the-package-owns-brief-injection.md) - The pi-ritari package injects rit brief; the generated .pi/extensions hook is the no-npm fallback, never both.
 * [Touched names targets that no longer exist](/decisions/touched-names-targets-that-no-longer-exist.md) - A daily refresh keeps a touched entry whose target is gone as plain text with its historical action, rather than dropping it.
 * [Two hidden-content lint rules](/decisions/two-hidden-content-lint-rules.md) - hidden-content warns on hidden content; hidden-instruction warns when hidden text matches the pattern bank. Both are warnings.
+* [Website built with Astro Starlight](/decisions/website-built-with-astro-starlight.md) - The public site is an Astro Starlight project in docs/, with a custom theme, a generated command reference, and GitHub Pages deployment.
 * [Writes warn only about hidden content they add](/decisions/writes-warn-only-about-hidden-content-they-add.md) - note write, note edit, and daily report only the screen findings a write introduces; lint reports everything.

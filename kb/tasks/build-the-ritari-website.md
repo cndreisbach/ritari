@@ -1,0 +1,29 @@
+---
+type: task
+title: Build the Ritari website
+description: "A public docs site for Ritari: what it is, why, install, everyday use, maintenance, and reference, built with Astro Starlight in docs/."
+sources:
+  - id: "1"
+    resource: Clinton, development session 2026-12-12
+generated: {by: human:cndreisbach, at: 2026-12-12T15:49:40Z}
+priority: high
+state: open
+---
+
+# Observations
+- [state] open
+- [context] docs/ is canonical for prose; README.md shrinks to a pitch plus links; SPECIFICATION.md stays at the repo root as the contract and the site links to it
+- [decision] Astro Starlight for the generator, because a custom landing page and theme can make it distinctive and Node is already pinned for pi-ritari
+- [context] Homebrew and go install are the two install paths; rit install skills and hooks are how an agent gets the workflow
+- [idea] Generate the CLI reference from the kong command tree so flags cannot drift
+- [outcome] docs/ scaffolds Astro 7 + Starlight 0.43 with a custom Hero, warm ink palette, serif headings, and a rune mark; landing plus seven pages and the generated command reference build clean under mise run docs:build [^1]
+- [outcome] cmd/rit-docs and internal/clidoc render the kong tree to markdown, with tests; mise tasks docs:cli, docs:install, docs:dev, docs:build, docs:preview; CI checks the generated page and builds the site; docs.yml deploys to Pages [^1]
+- [outcome] README trimmed to a pitch, install, quick start, and links; AGENTS.md records docs/ as canonical and the docs tasks; all Go tests, vet, gofmt, and golangci-lint are clean [^1]
+- [next-step] Review the site locally with mise run docs:dev, then commit on feat/website and open a PR [^1]
+- [outcome] Review fixes: pronunciation on the landing and on why-ritari with the scribe etymology, all in-content links corrected to resolve against the page URL, and docs/scripts/check-links.mjs failing the build on broken internal links [^1]
+
+# Relations
+- implements [Ritari website](/ideas/ritari-website.md)
+- part_of [Roadmap](/projects/roadmap.md)
+
+[^1]: Clinton, development session 2026-12-12
