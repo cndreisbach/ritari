@@ -1,0 +1,65 @@
+---
+title: Ritari
+description: Long-term memory for AI agents, kept as plain OKF markdown files you can read, diff, and commit.
+template: splash
+hero:
+  title: Your agent forgets. Ritari doesn't.
+  tagline: A knowledge base of plain markdown files that an agent searches, links, and adds to as it works. No database, no server, no lock-in, nothing to export. The memory is a directory you can read, diff, and commit.
+  actions:
+    - text: Install
+      link: start/install/
+      variant: primary
+    - text: Why Ritari
+      link: start/why-ritari/
+      variant: secondary
+---
+
+## Memory an agent can actually use
+
+Every session starts cold. Ritari gives the agent a place to put what it learned
+and a way to find it again: a directory of markdown notes, one file per fact or
+decision or task, with YAML frontmatter on top. The agent searches it before
+working, writes to it as it goes, and reads it at the start of the next session.
+
+It is the [Open Knowledge Format (OKF)
+v0.2](https://github.com/GoogleCloudPlatform/open-knowledge-format/blob/main/SPEC.md),
+so any OKF-aware tool can read what Ritari writes.
+
+## Three commands, no ceremony
+
+```bash
+rit note write --title "Auth uses JWT" --type decision \
+  --obs "decision: Use JWT for stateless auth" \
+  --source "PR #1234 https://github.com/acme/api/pull/1234"
+
+rit search jwt
+
+rit note read "Auth uses JWT"
+```
+
+The first command creates `decisions/auth-uses-jwt.md`. Writing to the same
+title again adds to the note instead of duplicating it.
+
+## Built for agents first
+
+- **Output is a contract.** Without a terminal, `rit` prints flat YAML, so an
+  agent parses it without asking for a flag. In a terminal you get prose.
+- **Skills ship with it.** `rit install skills` teaches an agent to search
+  before writing, keep daily notes, track ongoing work, and consolidate what it
+  learned.
+- **A session starts briefed.** `rit brief` hands over the latest daily notes
+  and every open task; install a hook and the agent runs it before its first
+  turn.
+- **Writes are additive and convergent.** The same fact twice is one line; the
+  second write's source joins the first's citation.
+
+## Files you already know how to handle
+
+There is no index to rebuild and no cache to drift. Listings, the link graph,
+and search results are computed from the files on every command. Commit the
+bundle to git, edit it in your editor, `grep` it, keep it on a filesystem
+instead of in someone's service. If Ritari disappeared tomorrow, you would still
+have every note.
+
+[Install it](start/install/) in a minute, or read [why it is built this
+way](start/why-ritari/).
