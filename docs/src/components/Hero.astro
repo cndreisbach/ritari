@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import mark from '../assets/mark.svg';
+import markLight from '../assets/mark-light.svg';
+import markDark from '../assets/mark-dark.svg';
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { tagline, actions = [] } = data.hero || {};
@@ -29,8 +30,9 @@ const title = data.hero?.title ?? data.title;
 		}
 		<p class="rite-say">Pronounced like “Italy”: rit-ari.</p>
 		<p class="rite-foot">
-			<Image src={mark} alt="" width={18} height={18} /> One directory of files. Search, listings, and links
-			recomputed from them, every time.
+			<Image src={markLight} alt="" width={18} height={18} class="dark:sl-hidden" />
+			<Image src={markDark} alt="" width={18} height={18} class="light:sl-hidden" /> One directory of files.
+			Search, listings, and links recomputed from them, every time.
 		</p>
 	</div>
 	<figure class="rite-note" aria-hidden="true">
@@ -133,9 +135,9 @@ const title = data.hero?.title ?? data.title;
 	}
 
 	.rite-button.is-solid {
-		background: var(--sl-color-accent);
-		border-color: var(--sl-color-accent);
-		color: var(--sl-color-black);
+		background: var(--sl-color-bg-accent);
+		border-color: var(--sl-color-bg-accent);
+		color: var(--sl-color-text-invert);
 	}
 
 	.rite-button.is-quiet {
@@ -185,6 +187,10 @@ const title = data.hero?.title ?? data.title;
 		border-radius: 50%;
 		background: var(--rite-rule);
 	}
+
+	.rite-note header i:nth-child(1) { background: var(--rite-red-bright); }
+	.rite-note header i:nth-child(2) { background: var(--rite-moss-bright); }
+	.rite-note header i:nth-child(3) { background: var(--rite-sky); }
 
 	.rite-note header code {
 		margin-left: 0.5rem;
