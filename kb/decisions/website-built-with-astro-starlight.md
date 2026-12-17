@@ -6,7 +6,10 @@ tags: [docs, website, astro]
 sources:
   - id: "1"
     resource: Clinton, development session 2026-12-12
-generated: {by: human:cndreisbach, at: 2026-12-12T15:49:34Z}
+  - id: "2"
+    resource: https://coolors.co/e63946-736f4e-fbfff1-998fc7-1d3557
+    title: Palette
+generated: {by: human:cndreisbach, at: 2026-12-12T21:54:53Z}
 state: accepted
 ---
 
@@ -20,8 +23,12 @@ state: accepted
 - [constraint] Markdown links resolve against the page's own URL, so a page at start/install/ reaches its sibling as ../quick-start/ and a cross-tree target as ../../guides/x; npm run build fails on a link that resolves to nothing (docs/scripts/check-links.mjs) [^1]
 - [fact] Starlight 0.43 does not run astro.config's markdown.rehypePlugins on docs pages, and Astro 7 moved its default processor to Sätteri, so link rewriting needs a script rather than a rehype plugin [^1]
 - [outcome] Clinton's review picked the rune mark and asked for a pronunciation guide; the landing says pronounced like Italy: rit-ari, and why-ritari explains the name (Icelandic rita, to write, plus -ari: a scribe) and the r-rune [^1]
+- [decision] Recolor the site with Clinton's Iceland palette (red e63946, moss 736f4e, snow fbfff1, lilac 998fc7, navy 1d3557): snow and navy by day, a navy fjord under a lilac sky by night; the rune mark has light and dark variants and the favicon follows prefers-color-scheme [^1] [^2]
+- [constraint] Solid buttons use d62839 rather than e63946 so white labels clear WCAG AA (4.9:1); every text pair in both themes measures at least 4.5:1 [^1] [^2]
+- [fact] Custom Expressive Code themes under Astro 7 + Starlight 0.43 emit a stylesheet the pages do not link to (pages reference the default-theme hash), so code blocks keep Starlight's defaults until that is fixed upstream [^1] [^2]
 
 # Relations
 - relates_to [Ritari website](/ideas/ritari-website.md)
 
 [^1]: Clinton, development session 2026-12-12
+[^2]: [Palette](https://coolors.co/e63946-736f4e-fbfff1-998fc7-1d3557)

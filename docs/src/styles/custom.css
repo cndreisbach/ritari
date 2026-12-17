@@ -1,11 +1,15 @@
-/* Ritari docs: warm ink-on-parchment palette, serif headings, mono accents. */
+/* Ritari docs: Iceland palette. Red e63946, moss 736f4e, snow fbfff1,
+   lilac 998fc7, navy 1d3557. Serif headings, mono accents. */
 
 :root {
 	--rite-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
 		Georgia, 'Times New Roman', serif;
-	--rite-rule: #e4dac6;
-	--rite-paper: #fdfaf3;
-	--rite-paper-edge: #f2ead9;
+
+	--rite-red: #e63946;
+	--rite-moss: #736f4e;
+	--rite-snow: #fbfff1;
+	--rite-lilac: #998fc7;
+	--rite-navy: #1d3557;
 
 	--sl-font: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
 		'Helvetica Neue', Arial, sans-serif;
@@ -15,76 +19,84 @@
 	--sl-content-width: 48rem;
 	--sl-sidebar-width: 18rem;
 
-	/* Dark mode: ink on near-black, rust accent. */
-	--sl-color-white: #fdf8ee;
-	--sl-color-gray-1: #ece3d2;
-	--sl-color-gray-2: #c8bda8;
-	--sl-color-gray-3: #93866f;
-	--sl-color-gray-4: #6a5f4d;
-	--sl-color-gray-5: #3d362b;
-	--sl-color-gray-6: #241f19;
-	--sl-color-gray-7: #1a1611;
-	--sl-color-black: #12100d;
+	/* Dark mode: purple sky over a navy fjord. */
+	--sl-color-white: #f3f5ea;
+	--sl-color-gray-1: #e2e6d6;
+	--sl-color-gray-2: #bcc3ae;
+	--sl-color-gray-3: #8d957f;
+	--sl-color-gray-4: #5f6a56;
+	--sl-color-gray-5: #33405f;
+	--sl-color-gray-6: #1b2a42;
+	--sl-color-gray-7: #142233;
+	--sl-color-black: #0e1a2a;
 
-	--sl-color-accent-low: #3a1d10;
-	--sl-color-accent: #e0703f;
-	--sl-color-accent-high: #f2a882;
+	--sl-color-accent-low: #2a2f4a;
+	--sl-color-accent: #998fc7;
+	--sl-color-accent-high: #c3bce0;
 
-	--sl-color-text: #d9cfbc;
-	--sl-color-text-accent: #e0703f;
-	--sl-color-text-invert: #17120e;
-	--sl-color-bg: #12100d;
-	--sl-color-bg-nav: #181410;
-	--sl-color-bg-sidebar: #161310;
-	--sl-color-bg-inline-code: #241f19;
-	--sl-color-bg-accent: #e0703f;
-	--sl-color-hairline: #2a241c;
-	--sl-color-hairline-light: #3d362b;
-	--sl-color-hairline-shade: #0c0a08;
+	--sl-color-text: #d4d9c9;
+	--sl-color-text-accent: #b7aede;
+	--sl-color-text-invert: #101a2a;
+	--sl-color-bg: #0e1a2a;
+	--sl-color-bg-nav: #13223a;
+	--sl-color-bg-sidebar: #101d30;
+	--sl-color-bg-inline-code: #1b2a42;
+	--sl-color-bg-accent: #998fc7;
+	--sl-color-hairline: #1f2f49;
+	--sl-color-hairline-light: #2b3d59;
+	--sl-color-hairline-shade: #0a1420;
 
-	--rite-rule: #2f281f;
-	--rite-paper: #191511;
-	--rite-paper-edge: #221d17;
+	--rite-rule: #24344d;
+	--rite-paper: #14233a;
+	--rite-paper-edge: #1b2a42;
+	--rite-moss-bright: #9aa377;
+	--rite-red-bright: #ff6b74;
+	--rite-sky: #998fc7;
 }
 
 :root[data-theme='light'] {
-	--sl-color-white: #1b1611;
-	--sl-color-gray-1: #2a231b;
-	--sl-color-gray-2: #3a3127;
-	--sl-color-gray-3: #5c5142;
-	--sl-color-gray-4: #8a7c68;
-	--sl-color-gray-5: #c9bda8;
-	--sl-color-gray-6: #ece4d3;
-	--sl-color-gray-7: #f6f0e4;
-	--sl-color-black: #fbf7ee;
+	--sl-color-white: #12263f;
+	--sl-color-gray-1: #1d3557;
+	--sl-color-gray-2: #2c4564;
+	--sl-color-gray-3: #5a6b82;
+	--sl-color-gray-4: #8a97a8;
+	--sl-color-gray-5: #c3ccb2;
+	--sl-color-gray-6: #eef2e4;
+	--sl-color-gray-7: #f5f8ec;
+	--sl-color-black: #fbfff1;
 
-	--sl-color-accent-low: #f3ddcf;
-	--sl-color-accent: #a8410f;
-	--sl-color-accent-high: #7c2f0a;
+	--sl-color-accent-low: #f6d8da;
+	--sl-color-accent: #e63946;
+	--sl-color-accent-high: #b32633;
 
-	--sl-color-text: #332b21;
-	--sl-color-text-accent: #a8410f;
-	--sl-color-text-invert: #fbf7ee;
-	--sl-color-bg: #fbf7ee;
-	--sl-color-bg-nav: #f4eee0;
-	--sl-color-bg-sidebar: #fbf7ee;
-	--sl-color-bg-inline-code: #f1e9d8;
-	--sl-color-bg-accent: #a8410f;
-	--sl-color-hairline: #e4dac6;
-	--sl-color-hairline-light: #ece4d3;
-	--sl-color-hairline-shade: #d8ccb4;
+	--sl-color-text: #22364d;
+	--sl-color-text-accent: #c62f3c;
+	--sl-color-text-invert: #fbfff1;
+	--sl-color-bg: #fbfff1;
+	--sl-color-bg-nav: #f2f6e8;
+	--sl-color-bg-sidebar: #fbfff1;
+	--sl-color-bg-inline-code: #eef2e4;
+	--sl-color-bg-accent: #d62839;
+	--sl-color-hairline: #dde3cf;
+	--sl-color-hairline-light: #e8edda;
+	--sl-color-hairline-shade: #cdd5bd;
 
-	--rite-rule: #e4dac6;
-	--rite-paper: #fdfaf3;
-	--rite-paper-edge: #f2ead9;
+	--rite-rule: #dde3cf;
+	--rite-paper: #fdfff6;
+	--rite-paper-edge: #eef2e4;
+	--rite-moss-bright: #736f4e;
+	--rite-red-bright: #e63946;
+	--rite-sky: #998fc7;
 }
 
-/* A faint paper grain, so the page reads as stock rather than screen. */
+/* Snow in daylight, lilac sky at dusk. */
 body {
 	background-image:
-		radial-gradient(circle at 18% -10%, color-mix(in srgb, var(--sl-color-accent) 7%, transparent), transparent 55%),
-		radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--sl-color-accent) 4%, transparent), transparent 45%);
+		radial-gradient(circle at 15% -12%, color-mix(in srgb, var(--rite-sky) 14%, transparent), transparent 58%),
+		radial-gradient(circle at 92% 8%, color-mix(in srgb, var(--rite-moss-bright) 10%, transparent), transparent 48%),
+		radial-gradient(circle at 60% 110%, color-mix(in srgb, var(--rite-red-bright) 6%, transparent), transparent 60%);
 	background-repeat: no-repeat;
+	background-attachment: fixed;
 }
 
 h1,
@@ -119,7 +131,7 @@ h6,
 .sl-markdown-content h3::before {
 	width: 0.35rem;
 	height: 0.35rem;
-	opacity: 0.7;
+	background: var(--rite-moss-bright);
 }
 
 .sl-markdown-content a:not(:where(.not-content *)) {
@@ -149,7 +161,7 @@ h6,
 	text-transform: uppercase;
 }
 
-/* Sidebar and top nav: mono, uppercase group labels, rust active rule. */
+/* Sidebar and top nav: mono, uppercase group labels, moss active rule. */
 .sidebar-content summary .group-label > span,
 .sidebar-content summary > span:not(.caret) {
 	font-family: var(--sl-font-mono);
@@ -160,7 +172,7 @@ h6,
 }
 
 .sidebar-content a[aria-current='page'] {
-	border-inline-start: 2px solid var(--sl-color-accent);
+	border-inline-start: 2px solid var(--rite-moss-bright);
 	margin-inline-start: -2px;
 	font-weight: 600;
 }

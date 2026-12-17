@@ -1,8 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <rect width="24" height="24" rx="4" fill="#faf6ee" />
-  <g fill="none" stroke="#a8410f" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M7 3v18" />
-    <path d="M7 4 16 8.6 7 13.2" />
-    <path d="M7 13.2 16 21" />
+  <style>
+    .stem { stroke: #1d3557; }
+    .loop { stroke: #e63946; }
+    .leg  { stroke: #736f4e; }
+    @media (prefers-color-scheme: dark) {
+      .plate { fill: #0e1a2a; }
+      .stem { stroke: #998fc7; }
+      .loop { stroke: #ff6b74; }
+      .leg  { stroke: #9aa377; }
+    }
+  </style>
+  <rect class="plate" width="24" height="24" rx="4" fill="#fbfff1" />
+  <g fill="none" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter">
+    <path class="stem" d="M7 3v18" />
+    <path class="loop" d="M7 4 16 8.6 7 13.2" />
+    <path class="leg" d="M7 13.2 16 21" />
   </g>
 </svg>

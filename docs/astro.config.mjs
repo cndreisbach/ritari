@@ -11,7 +11,11 @@ export default defineConfig({
       title: 'Ritari',
       description:
         'Long-term memory for AI agents, kept as plain OKF markdown files that you own.',
-      logo: { src: './src/assets/mark.svg', alt: 'Ritari' },
+      logo: {
+        light: './src/assets/mark-light.svg',
+        dark: './src/assets/mark-dark.svg',
+        alt: 'Ritari',
+      },
       favicon: '/favicon.svg',
       social: [
         {
